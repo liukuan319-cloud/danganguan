@@ -672,7 +672,7 @@
     var comment = prompt(action === 'approve' ? '审核意见（通过可留空）' : '审核退回原因（必填）', '');
     if(comment === null) return;
     comment = comment.trim(); if(action === 'return' && comment.length < 2){ toast('退回必须填写原因'); return; }
-    try{ var d = await wsApi('/api/collect-tasks/' + S.taskId + '/targets/' + encodeURIComponent(no) + '/review', {method:'POST', body:{action:action, comment:comment}}); toast(action === 'approve' ? '审核通过' : '审核已退回并回滚写回'); await refreshAll(); }
+    try{ var d = await wsApi('/api/collect-tasks/' + S.taskId + '/targets/' + encodeURIComponent(no) + 'review.html', {method:'POST', body:{action:action, comment:comment}}); toast(action === 'approve' ? '审核通过' : '审核已退回并回滚写回'); await refreshAll(); }
     catch(e){ toast(e.message); }
   }
 

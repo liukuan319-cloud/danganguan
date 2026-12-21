@@ -26,42 +26,50 @@
   }
 
   window.wspSideHtml = function(active){
-    var items = [
-      ['/workbench','工作台','workbench',''],
-      ['/collect-center','信息采集','collect','navCollect'],
-      ['/collect','台账补录','fill',''],
-      ['/review','审核中心','review','navRevPending'],
-      ['/materials','生成党建活动','materials','navMaterials'],
-      ['/roster','名册','roster','navPersons'],
-      ['/rules','规则卡','rules',''],
-      ['/notices','通知','notices','navNotices'],
-      ['/archive','归档','archive',''],
-      ['__divider__'],
-      ['/activities','活动与红色资源','activities',''],
-      ['/data-out','数据出口','dataout',''],
-      ['/accounts','账号与组织','accounts',''],
-      ['/me','我的档案','me',''],
-      ['/settings','设置','settings',''],
-      ['/help','帮助与反馈','help','']
+    var core = [
+      ['workbench.html','工作台','workbench','','',''],
+      ['collect_center.html','信息采集','collect','navCollect','manage|branch_manage|export',''],
+      ['collect.html','台账补录','fill','','',''],
+      ['review.html','审核中心','review','navRevPending','',''],
+      ['materials.html','生成党建活动','materials','navMaterials','','']
     ];
-    var html = '';
-    items.forEach(function(it){
-      if(it[0] === '__divider__'){ html += '<div class="divider"></div>'; return; }
+    var more = [
+      ['roster.html','名册','roster','navPersons','',''],
+      ['notices.html','通知','notices','navNotices','',''],
+      ['rules.html','规则卡','rules','','',''],
+      ['activities.html','活动与红色资源','activities','','',''],
+      ['archive.html','归档','archive','','',''],
+      ['data_out.html','数据出口','dataout','','manage|export',''],
+      ['accounts.html','账号与组织','accounts','','manage',''],
+      ['me.html','我的档案','me','','',''],
+      ['settings.html','设置','settings','','',''],
+      ['help.html','帮助与反馈','help','','','']
+    ];
+    function navLink(it){
       var on = it[0] === active ? ' class="on"' : '';
+      var cap = it[4] ? ' data-cap="' + it[4] + '"' : '';
       var bdg = it[3] ? '<span class="bdg" id="' + it[3] + '" hidden></span>' : '';
-      html += '<a' + on + ' href="' + it[0] + '">' + icon(it[2]) + it[1] + bdg + '</a>';
-    });
+      return '<a' + on + ' href="' + it[0] + '"' + cap + '>' + icon(it[2]) + it[1] + bdg + '</a>';
+    }
+    var moreActive = more.some(function(it){ return it[0] === active; });
+    var html = core.map(function(it){
+      if(it[0] === 'review.html' && it[4] === ''){ return navLink(it); }
+      return navLink(it);
+    }).join('') +
+      '<button type="button" class="nav-more-btn' + (moreActive ? ' open' : '') + '" id="navMoreBtn" aria-expanded="' + (moreActive ? 'true' : 'false') + '">' +
+        '<span class="caret">▾</span>更多功能</button>' +
+      '<div class="nav-more" id="navMoreGroup"' + (moreActive ? '' : ' hidden') + '>' + more.map(navLink).join('') + '</div>';
     return '' +
-      '<a class="brand" href="/workbench" title="返回工作台" style="text-decoration:none">' +
-        '<div class="blogo"><img src="/assets/img/brand/dangan-icon.svg" alt="党案馆"></div><div class="bname"><b>党案馆</b><small>支部事务工作台</small></div></a>' +
-      ((['/collect','/roster','/rules','/notices','/archive','/settings','/help'].indexOf(active) > -1)
+      '<a class="brand" href="workbench.html" title="返回工作台" style="text-decoration:none">' +
+        '<div class="blogo"><img src="assets/img/brand/dangan-icon.svg" alt="党案馆"></div><div class="bname"><b>党案馆</b><small>支部事务工作台</small></div></a>' +
+      ((['collect.html','roster.html','rules.html','notices.html','archive.html','settings.html','help.html'].indexOf(active) > -1)
         ? '<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="搜索本页…" aria-label="搜索本页"></div>'
         : '<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索模块…</div>') +
       '<nav class="nav">' + html + '</nav>' +
       '<span id="navGap" hidden></span><span id="navBatchActive" hidden></span><span id="alertTitle" hidden></span><span id="alertSub" hidden></span><span id="alertNote" hidden></span><span id="alertBar" hidden></span>' +
       '<div class="alert" id="sideAlert" style="margin-top:12px"><img class="rb" src="assets/img/ribbon_full.jpg" alt="">' +
         '<h4 id="sideAlertTitle">学院级信息采集</h4><p id="sideAlertSub">发布任务、生成支部专属链接，收齐后自动校验写回台账。</p>' +
-        '<div class="arow"><a class="go" href="/collect-center" style="text-decoration:none">进入采集</a></div></div>' +
+        '<div class="arow"><a class="go" href="collect_center.html" style="text-decoration:none">进入采集</a></div></div>' +
       '<div class="user"><div class="uav">党</div><div class="uname"><b>当前用户</b><small>正在读取登录信息</small></div>' +
         '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></div>';
   };
@@ -72,6 +80,16 @@
       var active = el.getAttribute('data-active') || location.pathname;
       el.innerHTML = window.wspSideHtml(active);
       el.dataset.ready = '1';
+      var moreBtn = document.getElementById('navMoreBtn');
+      var moreGroup = document.getElementById('navMoreGroup');
+      if(moreBtn && moreGroup){
+        moreBtn.addEventListener('click', function(){
+          var open = moreGroup.hidden;
+          moreGroup.hidden = !open;
+          moreBtn.classList.toggle('open', open);
+          moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
     }
   }
   ensureSide();
@@ -100,8 +118,8 @@
     var res;
     try{ res = await fetch(url, init); }
     catch(e){ throw new Error('网络连接失败，请检查服务是否在线'); }
-    if(res.status === 401 && location.pathname.indexOf('/fill') !== 0){
-      location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search);
+    if(res.status === 401 && location.pathname.indexOf('fill.html') !== 0){
+      location.href = 'login.html?next=' + encodeURIComponent(location.pathname + location.search);
       throw new Error('登录已失效');
     }
     var j = null;
@@ -195,20 +213,25 @@
     var mask = document.getElementById('wspWizMask'); if(mask) setTimeout(function(){ mask.classList.remove('show'); }, 180);
   };
 
+  function legacyCaps(u){
+    var admin = u.role === 'director' || u.role === 'secretary' || u.role === 'coordinator' || u.role_code === 'coordinator';
+    return { manage: admin, branch_manage: u.role_code === 'branch_committee' && !!u.branch_id,
+             export: admin || u.role === 'statistician' || !!u.can_export,
+             self_service: true, view_sensitive: !!u.can_view_sensitive, review_legacy: admin };
+  }
+  function capMatch(expr, caps){
+    // 「|」表示任选其一，「+」表示同时具备；老写法 manage 等价于单个条件
+    return String(expr || '').split('|').some(function(group){
+      var need = group.split('+').map(function(x){ return x.trim(); }).filter(Boolean);
+      return need.length > 0 && need.every(function(c){ return !!caps[c]; });
+    });
+  }
   function applyCaps(u){
     if(!u) return;
-    var caps = u.capabilities || {};
+    var caps = u.capabilities || legacyCaps(u);
     document.querySelectorAll('[data-cap]').forEach(function(el){
-      var need = (el.getAttribute('data-cap') || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
-      var ok = need.every(function(c){ return !!caps[c]; });
-      if(!ok && el.tagName === 'A' && el.closest('.nav')){ el.style.display = 'none'; return; }
-      if(!ok){ el.style.display = 'none'; }
+      if(!capMatch(el.getAttribute('data-cap') || '', caps)){ el.style.display = 'none'; }
     });
-    // 旧接口兼容：capabilities 兜底
-    if(u.role && !u.capabilities){
-      var admin = u.role === 'director' || u.role === 'secretary' || u.role === 'coordinator';
-      document.querySelectorAll('[data-cap="manage"]').forEach(function(el){ if(!admin) el.style.display = 'none'; });
-    }
   }
   document.addEventListener('dz:auth', function(e){ applyCaps(e.detail); });
   if(window.__dzUser) applyCaps(window.__dzUser);

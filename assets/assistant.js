@@ -5,7 +5,7 @@
   window.__dzAssistantLoaded = true;
   if(!document.querySelector('.app')) return;
 
-  var MARK = '<img class="dzai-mark" src="/assets/img/brand/dangan-icon.svg" alt="" aria-hidden="true">';
+  var MARK = '<img class="dzai-mark" src="assets/img/brand/dangan-icon.svg" alt="" aria-hidden="true">';
   var BOOK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M8 7h8M8 11h6"/></svg>';
   var BACK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var RESET_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.8 10A8 8 0 1 1 6 17.6"/></svg>';
@@ -13,9 +13,9 @@
   var DEFAULT_SUGGESTIONS = ['各阶段人数分布', '采集填报还缺什么？', '转正申请提前多久提出？', '怎么生成党建活动？'];
   var STORE_KEY = 'dangan_assistant_session_v1';
   var PAGE_LABELS = {
-    '/workbench': '工作台', '/collect': '采集填报', '/review': '审核中心', '/batches': '批次排期',
-    '/materials': '生成党建活动', '/roster': '名册', '/rules': '规则卡', '/notices': '通知',
-    '/archive': '归档', '/settings': '设置', '/help': '帮助与反馈'
+    'workbench.html': '工作台', 'collect.html': '采集填报', 'review.html': '审核中心', 'batches.html': '批次排期',
+    'materials.html': '生成党建活动', 'roster.html': '名册', 'rules.html': '规则卡', 'notices.html': '通知',
+    'archive.html': '归档', 'settings.html': '设置', 'help.html': '帮助与反馈'
   };
 
   document.documentElement.classList.add('dzai-ready');
@@ -209,7 +209,7 @@
       if(ev.excerpt) item.appendChild(el('p', 'dzai-ev-ex', ev.excerpt));
       var foot = el('div', 'dzai-ev-foot');
       foot.appendChild(el('span', 'dzai-ev-src', ev.source || ''));
-      var path = ev.path || '/help';
+      var path = ev.path || 'help.html';
       var a = el('a', 'dzai-ev-link', '去' + pageLabel(path, ev.path_label) + '核对 →');
       a.href = path;
       foot.appendChild(a);
@@ -402,7 +402,7 @@
     } else {
       foot.appendChild(el('span', 'dzai-kb-src', (item.chunks || 0) + ' 个片段 · ' + (item.source || '')));
     }
-    var path = item.path || '/help';
+    var path = item.path || 'help.html';
     var a = el('a', 'dzai-kb-link', '去' + pageLabel(path) + ' →');
     a.href = path;
     foot.appendChild(a);

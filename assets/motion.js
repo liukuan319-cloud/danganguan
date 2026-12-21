@@ -73,9 +73,9 @@
 
   function logoutAndGo(){
     var done = function(){
-      if(reduce){ location.href = '/login'; return; }
+      if(reduce){ location.href = 'login.html'; return; }
       if(root()) root().classList.add('leaving');
-      setTimeout(function(){ location.href = '/login'; }, 120);
+      setTimeout(function(){ location.href = 'login.html'; }, 120);
     };
     fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
       .then(function(){ done(); })
@@ -87,7 +87,7 @@
     var isLink = !!el.closest('a');
     if(isLink){
       var a = el.closest('a');
-      a.setAttribute('href', '/login');
+      a.setAttribute('href', 'login.html');
       a.setAttribute('title', '切换账号');
       a.addEventListener('click', function(e){ e.preventDefault(); logoutAndGo(); });
       return;
@@ -175,12 +175,17 @@
         .then(function(j){
           if(!j || !j.ok || !j.data) return;
           var d = j.data;
-          setNavBadge('/collect', d.missing_items !== undefined ? d.missing_items : d.next_items);
-          setNavBadge('/collect-center', d.collect_pending !== undefined ? d.collect_pending : d.collect_active);
-          setNavBadge('/review', d.review_pending);
-          setNavBadge('/materials', d.generations);
-          setNavBadge('/roster', d.persons);
-          setNavBadge('/notices', d.notice_overdue);
+          setNavBadge('collect.html', d.missing_items !== undefined ? d.missing_items : d.next_items);
+          setNavBadge('collect_center.html', d.collect_pending !== undefined ? d.collect_pending : d.collect_active);
+          setNavBadge('review.html', d.review_pending);
+          var revLink = document.querySelector('.nav a[href="review.html"]');
+          if(revLink){
+            var hideRev = !d.review_pending && location.pathname !== 'review.html';
+            revLink.style.display = hideRev ? 'none' : '';
+          }
+          setNavBadge('materials.html', d.generations);
+          setNavBadge('roster.html', d.persons);
+          setNavBadge('notices.html', d.notice_overdue);
         }).catch(function(){});
     });
   }
