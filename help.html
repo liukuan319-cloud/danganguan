@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 帮助与反馈</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+.wrap{flex:1;min-height:0;margin-top:13px;display:flex;gap:12px}
+.col{flex:1;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+.card{flex:none;background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 14px 13px;box-shadow:0 10px 22px -20px rgba(40,40,90,.32)}
+.chd{display:flex;align-items:center}
+.chd b{font-size:12.5px;font-weight:700;color:#1B1C2B;letter-spacing:.4px}
+.chd .tag{margin-left:auto;font-size:10.5px;font-weight:700;color:#8B8EA2;background:#F4F4F9;border-radius:999px;padding:3px 7px}
+
+/* 五步 */
+.steps{margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.step{display:flex;flex-direction:column;gap:4px;border:1px solid #F0F0F7;background:#FCFCFE;border-radius:12px;padding:9px 10px 10px;text-decoration:none;transition:border-color .16s,box-shadow .16s}
+.step:hover{border-color:#F0D8D3;box-shadow:0 10px 20px -18px rgba(180,60,50,.4)}
+.step i{width:20px;height:20px;border-radius:7px;background:#FDECEA;color:#C92B22;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:normal}
+.step b{font-size:11px;font-weight:700;color:#25273B}
+.step small{font-size:10.5px;color:#8D90A4;line-height:1.55}
+.step em{margin-top:auto;font-style:normal;font-size:10.5px;font-weight:700;color:#C92B22}
+
+/* 常见问题 */
+.faq{margin-top:8px}
+.qa{border-top:1px solid #F3F3F8}
+.qa:first-child{border-top:none}
+.qa .q{display:flex;align-items:center;gap:8px;padding:9px 0;cursor:pointer;font-size:11.5px;font-weight:600;color:#2A2C40}
+.qa .q .ar{margin-left:auto;font-size:10.5px;color:#A0A3B6;transition:transform .16s}
+.qa.on .q .ar{transform:rotate(90deg)}
+.qa .a{display:none;padding:0 0 10px;font-size:10.5px;color:#6E7186;line-height:1.8;max-width:680px}
+.qa.on .a{display:block}
+.qa .a code{font-family:Consolas,monospace;font-size:10.5px;color:#5B5675;background:#F6F6FA;border-radius:4px;padding:1px 4px}
+
+/* 反馈 */
+.fchips{display:flex;gap:5px;margin-top:9px}
+.fchips button{height:26px;border-radius:999px;padding:0 11px;font-size:10.5px;color:#6A6D82;background:#fff;border:1px solid #E8E8F2;white-space:nowrap}
+.fchips button.on{background:#FDECEA;border-color:#F6D2CC;color:#C92B22;font-weight:700}
+.fbox{margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.fbox textarea{flex:1;min-width:0;height:76px;resize:none;border:1px solid #ECECF4;border-radius:11px;background:#FCFCFE;padding:9px 11px;
+               font-family:inherit;font-size:11px;line-height:1.7;color:#33354A;outline:none}
+.fbox textarea:focus{border-color:#F0CFC9;background:#fff}
+.fside{width:150px;flex:none;display:flex;flex-direction:column;gap:6px}
+.fside input{height:30px;border:1px solid #ECECF4;border-radius:9px;background:#FCFCFE;padding:0 9px;font-family:inherit;font-size:10.5px;color:#33354A;outline:none}
+.fside input:focus{border-color:#F0CFC9;background:#fff}
+.fside button{height:34px;border-radius:999px;background:#D93A2E;color:#fff;font-size:11px;font-weight:700}
+.fside button:disabled{background:#E9B4AE}
+.flist{margin-top:10px;border-top:1px solid #F3F3F8}
+.fitem{padding:8px 0;border-bottom:1px solid #F6F6FA;display:flex;align-items:flex-start;gap:8px}
+.fitem .ft{margin-left:auto;font-size:10.5px;color:#A0A3B6;white-space:nowrap;flex:none}
+.fitem .fc{font-size:10.5px;font-weight:700;color:#6E52D9;background:#F4F1FE;border-radius:5px;padding:1px 6px;flex:none;margin-top:1px}
+.fitem p{font-size:10.5px;color:#4F5268;line-height:1.65;word-break:break-all}
+
+/* 右列 */
+.map{display:flex;flex-direction:column;gap:2px;margin-top:7px}
+.map a{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:9px;text-decoration:none;font-size:11px;color:#4F5268}
+.map a:hover{background:#FAFAFD}
+.map a i{width:6px;height:6px;border-radius:50%;background:#D93A2E;flex:none;opacity:.7}
+.map a small{margin-left:auto;font-size:10.5px;color:#A0A3B6}
+.stat{display:flex;gap:7px;margin-top:10px}
+.st{flex:1;border-radius:11px;background:#FAFAFD;border:1px solid #F0F0F7;padding:8px 9px}
+.st small{display:block;font-size:10.5px;color:#A0A3B6}
+.st b{display:block;margin-top:3px;font-family:Georgia,serif;font-size:17px;font-weight:400;color:#2A2B3D}
+.note{margin-top:8px;font-size:10.5px;color:#A0A3B6;line-height:1.7}
+
+.toast{position:fixed;left:50%;bottom:38px;transform:translate(-50%,16px);background:rgba(30,32,48,.92);color:#fff;font-size:11.5px;
+       padding:9px 16px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(20,20,40,.6);opacity:0;pointer-events:none;transition:all .22s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/assistant.css"><link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 帮助与反馈</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/help"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>帮助与反馈</h1>
+            <div class="sub">两条主线各走各的：一条把台账补准、审完归档；一条用一句话生成党建活动整稿。遇到对不上的地方，直接在下面写反馈。</div>
+          </div>
+          <div class="r"><span class="mav"><span>刘</span></span></div>
+        </div>
+
+        <div class="wrap">
+          <div class="col thin">
+            <div class="card">
+              <div class="chd"><b>上手五步</b><span class="tag">一轮台账</span></div>
+              <div class="steps">
+                <a class="step" href="/collect"><i>1</i><b>采集填报</b><small>只看当前阶段缺项，点人补录后直接提交审核</small><em>去填报 →</em></a>
+                <a class="step" href="/review"><i>2</i><b>审核归档</b><small>干事提交，部长、书记逐级审核后归档</small><em>去审核 →</em></a>
+                <a class="step" href="/materials"><i>3</i><b>生成党建活动</b><small>一句话说清活动 → 自动生成整稿 → 核对导出</small><em>去生成 →</em></a>
+                <a class="step" href="/rules"><i>4</i><b>规则口径与通知</b><small>25 张规则卡签字后生效，按规则算出逾期节点</small><em>看规则 →</em></a>
+                <a class="step" href="/archive"><i>5</i><b>归档留痕</b><small>五类台账一本目录，可导出核对</small><em>看归档 →</em></a>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="chd"><b>常见问题</b><span class="tag" id="faqTag">—</span></div>
+              <div class="faq" id="faq"></div>
+            </div>
+
+            <div class="card">
+              <div class="chd"><b>反馈箱</b><span class="tag">写在这里</span></div>
+              <div class="fchips" id="fchips"></div>
+              <div class="fbox">
+                <textarea id="ftext" placeholder="哪里对不上、哪里不好用，写清楚哪一页、哪一个人，方便定位。"></textarea>
+                <div class="fside">
+                  <input id="fcontact" placeholder="联系方式（选填）">
+                  <button id="fbtn" onclick="submitFeedback()">提交反馈</button>
+                </div>
+              </div>
+              <div class="flist" id="flist"></div>
+            </div>
+          </div>
+
+          <div class="col" style="flex:none;width:300px">
+            <div class="card">
+              <div class="chd"><b>页面地图</b><span class="tag">九页</span></div>
+              <div class="map">
+                <a href="/workbench"><i></i>工作台<small>今日该办</small></a>
+                <a href="/collect"><i></i>采集填报<small>补录字段</small></a>
+                <a href="/materials"><i></i>生成党建活动<small>一句话成稿</small></a>
+                <a href="/roster"><i></i>名册<small>一人一档</small></a>
+                <a href="/rules"><i></i>规则卡<small>时限口径</small></a>
+                <a href="/notices"><i></i>通知<small>逾期提醒</small></a>
+                <a href="/archive"><i></i>归档<small>材料台账</small></a>
+                <a href="/settings"><i></i>设置<small>组织与备份</small></a>
+                <a href="/help"><i></i>帮助与反馈<small>本页</small></a>
+              </div>
+            </div>
+            <div class="card">
+              <div class="chd"><b>反馈台账</b><span class="tag">本地</span></div>
+              <div class="stat">
+                <div class="st"><small>已收到</small><b id="sFb">0</b></div>
+                <div class="st"><small>待处理</small><b id="sTodo">0</b></div>
+              </div>
+              <div class="note" id="fbNote">反馈存在本机台账里，不联网、不外发。</div>
+            </div>
+            <div class="card">
+              <div class="chd"><b>三条口径</b><span class="tag">先记住</span></div>
+              <div class="note" style="margin-top:7px">
+                一、界面上的数字都从台账算，不手填；<br>
+                二、规则卡只列时限与材料要求，按规则提醒；<br>
+                三、补录和修改都会留痕，改错可回溯。
+              </div>
+              <div class="rc-foot"><a href="/settings">看设置 →</a></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script>
+(function(){
+  var FAQ=[
+    ['为什么「下一阶段待备」不算缺项？','当前阶段该有的字段齐了就算完整。「下一阶段待备」是按五阶段固定顺序，把下一步要用、现在还没有的字段提前列出来，属于备料提醒，不是缺件，也不拉低完整率。'],
+    ['补录数据会改坏原来的台账吗？','不会。补录只放开了各阶段的业务字段与备注类字段，阶段、初次记录、时间戳都改不了；每次保存会写一条变更留痕，并把这一人的修订序号加一，改错可以回看。'],
+    ['名册里点开一个人，看到的是全部记录吗？','是。详情抽屉里是这一个同志的身份信息、五个阶段各自的日期与经办人，以及变更轨迹；完整度按当前阶段的应备字段算。'],
+    ['规则卡怎么用？','规则卡把支部党务办理的时间节点和材料要求整理成一张张卡片，大字是规则本身，下面小字是具体要求；在顶部搜索框输入关键词就能找到对应规则。'],
+    ['通知页的提醒是谁算的？','按规则卡里的时限要求，从台账里的日期往后推算：比如预审合格满一个月还没开支部大会，就会出现在「已逾期」里。点「标记已通知」会记一笔，重复点不会多记。'],
+    ['规则卡怎么看？','每张卡只写一条规则：上来一行大字是规则本身，下面一行小字说明具体要求；在顶部搜索框输入关键词就能找到对应规则。'],
+    ['数据存在哪里？怎么备份？','数据保存在本机台账里。设置页有「下载台账快照」按钮，会把整份台账存一份到下载目录，交接与备份都用它。'],
+    ['采集填报、审核中心和生成党建活动是什么关系？','两条独立主线。采集填报—审核中心管的是党员台账信息：补当前阶段缺项、提交、逐级审核、归档；生成党建活动管的是支部办活动要用的整稿：党课讲稿、方案、通知、签到表、活动记录、新闻稿，不混在台账审核里。'],
+    ['生成党建活动里的「核对清单」怎么核对？','清单会核对四类内容：活动描述里的要求是否写进文稿、整套文稿是否齐备（活动类是党课讲稿套件，会议类是纪要套件）、人数日期是否与名册一致、是否出现不规范用语或【待补】。橙色「待核对」逐条看一眼，红色「必改」回到活动描述补充信息后重新生成，全部确认后复制或下载 Word。'],
+    ['生成党建活动能直接用吗？','只要用一句话把活动安排说清楚，系统会自动理解活动类型、主题、时间地点、人数、形式和时长，并起草整套文稿；定稿前仍要人工通读日期、地点、人数与落款，补齐【待补】项。']
+  ];
+  var state={cat:'使用问题',data:null};
+  var $=function(s){return document.querySelector(s);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},1800);}
+  function fmt(s){return (s||'').replace('T',' ').slice(0,16);}
+
+  function renderFaq(){
+    var q=($('#q').value||'').trim();
+    var list=FAQ.filter(function(x){return !q||x[0].indexOf(q)>=0||x[1].indexOf(q)>=0;});
+    $('#faqTag').textContent=list.length+' 条';
+    $('#faq').innerHTML=list.map(function(x){
+      return '<div class="qa"><div class="q">'+esc(x[0])+'<span class="ar">›</span></div><div class="a">'+esc(x[1])+'</div></div>';
+    }).join('')||'<div class="empty-note" style="margin-top:9px">没搜到，换个词，或者直接写反馈。</div>';
+    $('#faq').querySelectorAll('.qa').forEach(function(el){
+      el.querySelector('.q').onclick=function(){el.classList.toggle('on');};
+    });
+  }
+
+  function loadFeedback(){
+    fetch('/api/help/feedback').then(function(r){return r.json();}).then(function(j){
+      if(!j.ok){return;}
+      state.data=j.data;
+      var items=j.data.items||[];
+      $('#sFb').textContent=items.length;
+      $('#sTodo').textContent=items.filter(function(x){return x.status==='已收到';}).length;
+      $('#alertCnt').textContent=items.length;
+      $('#fchips').innerHTML=j.data.categories.map(function(c){
+        return '<button class="'+(state.cat===c?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';
+      }).join('');
+      $('#fchips').querySelectorAll('button').forEach(function(b){
+        b.onclick=function(){state.cat=b.getAttribute('data-c');loadFeedback();};
+      });
+      $('#flist').innerHTML=items.slice(0,4).map(function(x){
+        return '<div class="fitem"><span class="fc">'+esc(x.category)+'</span><p>'+esc(x.content)+'</p><span class="ft">'+fmt(x.created_at)+'</span></div>';
+      }).join('');
+    }).catch(function(){});
+  }
+
+  function submitFeedback(){
+    var txt=$('#ftext').value.trim();
+    if(txt.length<4){toast('内容太短，至少写 4 个字');return;}
+    var btn=$('#fbtn');btn.disabled=true;btn.textContent='提交中…';
+    fetch('/api/help/feedback',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({category:state.cat,content:txt,contact:$('#fcontact').value.trim()})})
+      .then(function(r){return r.json();}).then(function(j){
+        btn.disabled=false;btn.textContent='提交反馈';
+        if(!j.ok){toast(j.error&&j.error.message||'提交失败');return;}
+        $('#ftext').value='';$('#fcontact').value='';
+        toast('已收到，反馈记进台账了');
+        loadFeedback();
+      }).catch(function(){btn.disabled=false;btn.textContent='提交反馈';toast('提交失败，请检查本地服务');});
+  }
+  window.submitFeedback=submitFeedback;
+  window.focusFeedback=function(){document.getElementById('ftext').focus();window.scrollTo(0,0);document.querySelector('.col').scrollTop=9999;};
+
+  $('#q').addEventListener('input',renderFaq);
+  renderFaq();
+  loadFeedback();
+})();
+</script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</body>
+</html>

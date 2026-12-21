@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 通知提醒</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+.ntips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.ntip{display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 22px -24px rgba(60,40,30,.35)}
+.ntip i{flex:none;width:24px;height:24px;border-radius:50%;background:#FDECE9;color:#C92B22;font-style:normal;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ntip b{display:block;font-size:12px;font-weight:700;color:#25221F;line-height:1.4}
+.ntip small{display:block;font-size:10.5px;color:#8D8781;margin-top:1px;line-height:1.45}
+.ntools{display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap}
+.nchips{display:flex;gap:6px;flex-wrap:wrap}
+.nchips button{height:30px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #E7E0D9;font-size:11.5px;font-weight:600;color:#6E6761;transition:all .18s}
+.nchips button:hover{border-color:#E3B7B0;color:#C2352A}
+.nchips button.on{background:#25221F;color:#fff;border-color:#25221F}
+.nsearch{margin-left:auto;height:34px;border-radius:10px;background:#fff;border:1px solid #E7E0D9;display:flex;align-items:center;gap:6px;padding:0 10px;min-width:210px}
+.nsearch input{border:none;outline:none;background:transparent;font-family:inherit;font-size:11.5px;flex:1;min-width:0;color:#2B2D42}
+.ntoolbtn{height:34px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid #E7E0D9;font-size:11.5px;font-weight:700;color:#5B554F;display:inline-flex;align-items:center;gap:5px}
+.ntoolbtn:hover{border-color:#E3B7B0;color:#C2352A;background:#FFF8F6}
+.ngrid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:12px;margin-top:12px;flex:1;min-height:0}
+.nleft{display:flex;flex-direction:column;min-height:0;min-width:0}
+.nmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:11px;color:#8D8781}
+.nlist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.nrow{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 13px;border:1px solid var(--line);border-radius:15px;background:#fff;cursor:pointer;transition:transform .2s var(--ease-land,#22c55e),box-shadow .2s,border-color .2s}
+.nrow:hover{transform:translateY(-1.5px);border-color:#E8C5BE;box-shadow:0 12px 24px -20px rgba(180,60,45,.35)}
+.nrow.sel{border-color:#F2B7B1;background:#FFFBF9;box-shadow:0 10px 22px -18px rgba(217,58,46,.4)}
+.nrow.sent{opacity:.72}
+.nday{width:54px;height:54px;border-radius:14px;background:#FBF3EF;color:#9E463B;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.nday b{font-size:16px;font-weight:800}
+.nday small{font-size:9.5px;margin-top:2px}
+.nday.overdue{background:#FDECEA;color:#C92B22}
+.nday.soon{background:#FFF2DE;color:#B06B10}
+.nday.later{background:#F4F2EF;color:#7E7770}
+.nday.missing{background:#F1EEF8;color:#6557B8}
+.nmain{min-width:0}
+.nmain .t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nmain .t b{font-size:13px;color:#25221F;font-weight:700}
+.nmain .t span{font-size:10.5px;color:#8D8781}
+.nmain .lv{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.nmain .lv.overdue{background:#FDECEA;color:#C92B22}
+.nmain .lv.soon{background:#FFF2DE;color:#B06B10}
+.nmain .lv.done{background:#E6F5EF;color:#1C8764}
+.nmain p{margin-top:4px;font-size:11.5px;color:#6E6761;line-height:1.55;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.nmain .due{margin-top:4px;font-size:10.5px;color:#9A938C}
+.nact{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.ncopy{height:29px;padding:0 11px;border-radius:999px;background:#FDECE9;border:1px solid #F6D7D1;color:#C2352A;font-size:11px;font-weight:700;white-space:nowrap}
+.ncopy:hover{background:#FBDFDA}
+.ndone{font-size:10.5px;font-weight:700;color:#1C8764;background:#E6F5EF;padding:4px 9px;border-radius:999px;white-space:nowrap}
+
+/* 右侧通知文案 */
+.ncompose{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 28px -24px rgba(60,40,30,.35);padding:16px;display:flex;flex-direction:column;min-height:0;align-self:start;position:sticky;top:12px}
+.ncompose .chd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ncompose .chd b{font-size:14px;font-weight:800;color:#25221F}
+.ncompose .chd .tag{margin-left:auto;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F6F2EE;color:#7D766F}
+.cpwho{display:flex;gap:10px;align-items:center;padding-bottom:11px;border-bottom:1px dashed #EFEAE4}
+.cpav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#EE5A45,#C92B22);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.cpwho b{display:block;font-size:13px;color:#25221F}
+.cpwho small{display:block;font-size:10.5px;color:#8D8781;margin-top:2px}
+.cpmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:#6E6761}
+.cpmeta span{background:#FAF8F6;border:1px solid #EFEAE4;border-radius:8px;padding:4px 8px}
+.cpmeta b{color:#B52E26;font-weight:700}
+textarea.cptext{width:100%;margin-top:10px;min-height:170px;border:1px solid #E3DED8;border-radius:12px;padding:11px;font-family:inherit;font-size:12px;line-height:1.75;color:#2B2D42;resize:vertical;outline:none;background:#FCFCFB;flex:1}
+textarea.cptext:focus{border-color:#EFB1AA;box-shadow:0 0 0 3px rgba(217,58,46,.08)}
+.cprow{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:10.5px;color:#9A938C}
+.cpacts{display:flex;gap:7px;margin-top:10px}
+.cpacts button{flex:1;height:36px;border-radius:999px;font-size:12px;font-weight:700;transition:transform .2s}
+.cpacts button:active{transform:scale(.97)}
+.cpacts .copy{background:#fff;border:1px solid #E5DED7;color:#5B554F}
+.cpacts .copy:hover{background:#FAF9F7}
+.cpacts .send{background:linear-gradient(135deg,#EE5A45,#D23328);color:#fff;box-shadow:0 8px 16px -10px rgba(217,58,46,.65)}
+.cpnote{margin-top:9px;font-size:10.5px;color:#9A938C;line-height:1.65;background:#FAF8F6;border-radius:10px;padding:8px 10px}
+.nempty{padding:24px 12px;border:1px dashed #E1DCD5;border-radius:14px;color:#8D8781;font-size:12px;line-height:1.8;text-align:center;background:#FBFBF9}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#25221F;color:#fff;font-size:12px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1080px){.ngrid{grid-template-columns:minmax(0,1fr) 330px}.ntips{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .ngrid{grid-template-columns:1fr;flex:none}
+  .ncompose{position:static;order:-1}
+  .ntips{grid-template-columns:1fr;gap:6px}.ntip small{display:none}
+  .nsearch{margin-left:0;min-width:160px;flex:1}.ntoolbtn.flexhide{display:none}
+  .nlist{overflow:visible;max-height:none}
+  textarea.cptext{min-height:130px}
+}
+@media(max-width:520px){.nrow{grid-template-columns:46px minmax(0,1fr) auto;gap:8px;padding:10px}.nday{width:46px;height:46px}.nday b{font-size:14px}}
+</style>
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/assistant.css">
+<link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 通知提醒</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/notices"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>通知提醒</h1>
+            <div class="sub" id="pageSub">系统按台账日期和规则，自动替你列出该提醒谁、该说什么。</div>
+          </div>
+          <div class="r"><span class="mav"><span>刘</span></span></div>
+        </div>
+
+        <div class="ntips" aria-label="通知提醒怎么用">
+          <div class="ntip"><i>1</i><div><b>左边点一条提醒</b><small>系统已经按规则和台账日期排好了</small></div></div>
+          <div class="ntip"><i>2</i><div><b>右边文案可以直接改</b><small>时间、称呼不对都可以改，改完再复制</small></div></div>
+          <div class="ntip"><i>3</i><div><b>发出去后点「标记已通知」</b><small>系统会记下谁已经通知过</small></div></div>
+        </div>
+
+        <div class="ntools">
+          <div class="nchips" id="chips"></div>
+          <label class="nsearch"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8D8781" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="nq" type="search" placeholder="搜姓名 / 档案号 / 提醒类型" aria-label="搜索提醒"></label>
+          <button class="ntoolbtn" type="button" onclick="exportAll()" title="导出全部提醒清单为 Excel">导出清单</button>
+        </div>
+
+        <div class="ngrid">
+          <section class="nleft" aria-label="提醒列表">
+            <div class="nmeta"><span id="cnt">正在读取…</span><span id="asOf"></span></div>
+            <div class="nlist thin" id="list"></div>
+          </section>
+
+          <aside class="ncompose" aria-label="通知文案">
+            <div class="chd"><b>通知文案</b><span class="tag" id="cpTag">先选一条</span></div>
+            <div id="composer">
+              <div class="nempty">在左边点一条提醒，这里就会自动写好通知文案；<br>可以先改，再复制发给同学。</div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script>
+(function(){
+  var state={data:null,filter:'',selected:null,items:[]};
+  var $=function(s){return document.querySelector(s);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show');},1900);}
+  function fmtDate(s){if(!s)return '—';var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?(m[1]+'.'+m[2]+'.'+m[3]):s;}
+
+  function load(){
+    fetch('/api/notices',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){
+      if(!j.ok){toast('提醒读取失败');return;}
+      state.data=j.data; render();
+    }).catch(function(){toast('连不上本地服务');});
+  }
+
+  function render(){
+    var d=state.data,s=d.stats;
+    var nav=$('#navNotices'); if(nav){ var urgent=(s.overdue||0)+(s.soon||0); nav.textContent=urgent; nav.hidden=urgent<=0; }
+    $('#asOf').textContent='数据截至 '+d.today;
+
+    var chips=[{k:'',label:'全部',n:s.total},{k:'overdue',label:'已逾期',n:s.overdue},{k:'soon',label:'14 天内',n:s.soon},{k:'missing',label:'待补公示',n:s.missing||0},{k:'upcoming',label:'90 天内',n:s.upcoming},{k:'later',label:'更远节点',n:s.later}];
+    $('#chips').innerHTML=chips.map(function(c){
+      return '<button type="button" class="'+(state.filter===c.k?'on':'')+'" data-k="'+c.k+'"'+(c.k==='missing'?' title="台账里暂无公示记录，没有截止日期，不按今天到期计算"':'')+'>'+c.label+' '+c.n+'</button>';
+    }).join('');
+    $('#chips').querySelectorAll('button').forEach(function(b){b.onclick=function(){state.filter=b.getAttribute('data-k');render();};});
+
+    var q=(($('#nq')&&$('#nq').value)||'').trim();
+    var items=(d.items||[]).filter(function(i){
+      if(state.filter&&i.level!==state.filter)return false;
+      if(q&&!((i.name||'').indexOf(q)>=0||(i.student_no||'').indexOf(q)>=0||(i.kind_label||'').indexOf(q)>=0))return false;
+      return true;
+    });
+    state.items=items;
+    $('#cnt').textContent='当前显示 '+items.length+' 条，共 '+s.total+' 条';
+
+    if(!items.length){
+      $('#list').innerHTML='<div class="nempty">这个筛选下没有提醒。<br>可以换一个筛选，或到台账补录里补齐日期。</div>';
+    }else{
+      $('#list').innerHTML=items.map(function(i){
+        var miss=i.level==='missing';
+        var isToday=(!miss&&i.level!=='overdue'&&i.days===0);
+        var num=miss?'待补':(isToday?'今天':(i.level==='overdue'?Math.abs(i.days):i.days));
+        var unit=miss?'公示':(isToday?'到期':(i.level==='overdue'?'天已过':'天后'));
+        var lv=(miss?'':(i.level==='overdue'?'<span class="lv overdue">已逾期</span>':(i.level==='soon'?'<span class="lv soon">临近</span>':'')));
+        var sent=i.sent?'<span class="lv done" style="margin-left:2px">已通知</span>':'';
+        var dueLine=miss?('暂无截止日期 · 请先核对公示记录 · 档案号 '+esc(i.student_no)):('应于 '+fmtDate(i.due)+' 前完成 · 档案号 '+esc(i.student_no));
+        return '<div class="nrow '+i.level+(i.sent?' sent':'')+(state.selected&&state.selected.key===i.key?' sel':'')+'" data-key="'+esc(i.key)+'" tabindex="0" role="button">'
+          +'<div class="nday '+i.level+'"><b>'+num+'</b><small>'+unit+'</small></div>'
+          +'<div class="nmain"><div class="t"><b>'+esc(i.name)+'</b><span>'+esc(i.stage||'')+' · '+esc(i.kind_label)+'</span>'+lv+sent+'</div>'
+          +'<p>'+esc(i.text||'')+'</p>'
+          +'<div class="due">'+dueLine+'</div></div>'
+          +'<div class="nact">'+(i.sent?'<span class="ndone">已通知</span>':'<button type="button" class="ncopy" data-copy="'+esc(i.key)+'">复制文案</button>')+'</div>'
+          +'</div>';
+      }).join('');
+      $('#list').querySelectorAll('.nrow').forEach(function(el){
+        el.onclick=function(){select(el.getAttribute('data-key'));};
+        el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el.getAttribute('data-key'));}};
+      });
+      $('#list').querySelectorAll('.ncopy').forEach(function(b){
+        b.onclick=function(ev){ev.stopPropagation();select(b.getAttribute('data-copy'));setTimeout(copyText,30);};
+      });
+    }
+
+    var visSel=state.selected?items.filter(function(x){return x.key===state.selected.key;})[0]:null;
+    if(!visSel&&items.length) select(items[0].key);
+    else if(visSel) select(visSel.key);
+    else {state.selected=null; renderComposerEmpty();}
+  }
+
+  function renderComposerEmpty(){
+    $('#composer').innerHTML='<div class="nempty">在左边点一条提醒，这里就会自动写好通知文案；<br>可以先改，再复制发给同学。</div>';
+    $('#cpTag').textContent='先选一条';
+  }
+
+  function select(key){
+    var it=(state.data.items||[]).filter(function(x){return x.key===key;})[0];
+    if(!it)return;
+    state.selected=it;
+    $('#cpTag').textContent=it.sent?'已通知':'待通知';
+    $('#composer').innerHTML=
+      '<div class="cpwho"><span class="cpav">'+esc((it.name||'—').slice(0,1))+'</span><div><b>'+esc(it.name)+' · '+esc(it.student_no)+'</b><small>'+esc(it.stage||'')+' · '+esc(it.class_name||'—')+'</small></div></div>'
+      +'<div class="cpmeta"><span>'+esc(it.kind_label)+'</span>'+(it.due?'<span>应于 <b>'+fmtDate(it.due)+'</b> 前完成</span>':'<span>待补公示记录</span>')+(it.level==='overdue'?'<span style="color:#C92B22;font-weight:700">已逾期</span>':'')+'</div>'
+      +'<textarea class="cptext" id="cpText" aria-label="通知文案">'+esc(it.text||'')+'</textarea>'
+      +'<div class="cprow"><span id="cpLen">'+(it.text||'').length+' 字</span><span>可以直接修改文案</span></div>'
+      +'<div class="cpacts"><button type="button" class="copy" onclick="copyText()">复制文案</button><button type="button" class="send" id="cpSend">'+(it.sent?'已通知（可再次复制）':'标记已通知')+'</button></div>'
+      +'<div class="cpnote">系统不会自动发微信或短信：请复制文案发给同学，发完点「标记已通知」记一笔，之后这里会显示「已通知」。</div>';
+    $('#cpText').addEventListener('input',syncLen);
+    $('#cpSend').addEventListener('click',markSent);
+    document.querySelectorAll('.nrow').forEach(function(el){el.classList.toggle('sel',el.getAttribute('data-key')===key);});
+  }
+
+  function syncLen(){var el=$('#cpText');if(el)$('#cpLen').textContent=el.value.length+' 字';}
+
+  function legacyCopy(txt){
+    var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly','readonly');
+    ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0'; document.body.appendChild(ta);
+    ta.focus(); ta.select(); var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function copyText(){
+    var cp=$('#cpText'); if(!cp){toast('先选一条提醒');return;}
+    var txt=cp.value.trim(); if(!txt){toast('还没有文案');return;}
+    function fallback(){
+      if(legacyCopy(txt)){toast('已复制，可直接粘贴');return;}
+      cp.focus();cp.select(); toast('已选中文案，请按 Ctrl+C 复制');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('已复制，可直接粘贴');}).catch(fallback);
+    }else fallback();
+  }
+
+  function markSent(){
+    if(!state.selected)return;
+    if(state.selected.sent){toast('这条已经标记过了，可直接复制文案');return;}
+    var key=state.selected.key;
+    fetch('/api/notices/send',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(!j.ok){toast((j.error&&j.error.message)||'标记失败');return;}
+        toast('已记为已通知');
+        state.selected=Object.assign({},state.selected,{sent:true});
+        load();
+      }).catch(function(){toast('标记失败，请检查本地服务');});
+  }
+
+  function exportAll(){
+    fetch('/api/export/notices.xlsx',{credentials:'same-origin'}).then(function(r){
+      if(!r.ok)throw new Error('bad');
+      return r.blob();
+    }).then(function(blob){
+      var d=new Date(),tag=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='通知提醒清单_'+tag+'.xlsx';a.click();URL.revokeObjectURL(a.href);
+      toast('已导出通知提醒清单（Excel）');
+    }).catch(function(){toast('导出失败，请稍后重试');});
+  }
+  window.exportAll=exportAll; window.copyText=copyText;
+
+  var nq=$('#nq'); if(nq) nq.addEventListener('input',function(){clearTimeout(window._nt);window._nt=setTimeout(render,180);});
+  load();
+})();
+</script>
+</body>
+</html>

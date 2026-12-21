@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="wsp-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21">
+<title>党枢 · 数据出口</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<link rel="stylesheet" href="assets/workspace.css?v=0.17.6">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page wsp-page">
+  <div class="win">
+    <div class="chrome"><div class="d"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">党枢 · 数据出口</div></div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/data-out"></aside>
+      <main class="main">
+        <div class="mhead">
+          <div><h1>数据出口</h1><p class="sub">导出统计口径、党员e家表格，登记毕业后的少量变动；每一次改动都记在「设置 → 数据历史」。</p></div>
+          <div class="r"><span class="w-badge gray" id="outRole">读取权限中</span></div>
+        </div>
+        <div class="w-tabs" id="outTabs">
+          <div class="w-tab on" data-tab="snap">快照与口径</div>
+          <div class="w-tab" data-tab="efamily">党员e家对接</div>
+          <div class="w-tab" data-tab="incr">增量维护</div>
+        </div>
+
+        <section id="tabSnap">
+          <div class="w-card" style="padding:12px 14px"><div class="w-inline">
+            <label class="w-small" style="font-weight:700">统计年度</label><input class="w-input" id="snapYear" type="number" style="width:110px">
+            <button class="w-btn primary sm" id="snapRefresh" type="button">按年度重新计算</button>
+            <span class="w-muted" style="margin-left:auto" id="snapGenAt"></span>
+          </div></div>
+          <div id="presetList"><div class="w-empty"><span class="w-spin"></span>正在计算口径…</div></div>
+          <div class="w-card"><div class="w-card-hd"><h3>时间戳快照记录</h3><span class="hint">生成时冻结当期数据并保存内容校验码，可随时回看与导出，不随后续台账变动</span></div><div id="snapList"><div class="w-empty">加载中…</div></div></div>
+        </section>
+
+        <section id="tabEfamily" hidden>
+          <div class="w-card">
+            <div class="w-card-hd"><h3>导出与回读核对</h3><span class="hint">按模板表头列顺序导出，并通过校验模块回读同一份表格确认内容一致</span><div class="right"><button class="w-btn soft sm" id="efImportBtn" data-cap="manage" type="button">＋ 导入模板表头</button></div></div>
+            <div class="w-form"><div class="w-row">
+              <div class="w-field"><label>导出模板</label><select class="w-select" id="efTemplate"></select></div>
+              <div class="w-field"><label>限定支部</label><select class="w-select" id="efBranch"><option value="">全部支部</option></select></div>
+              <div class="w-field"><label>限定阶段</label><select class="w-select" id="efStage"><option value="">全部阶段</option></select></div>
+            </div>
+            <div class="w-inline"><label class="w-check" id="efRevealWrap"><input type="checkbox" id="efReveal"> 带敏感字段明文导出（需敏感字段权限，且导出留痕）</label>
+              <button class="w-btn primary sm" id="efExportBtn" type="button" style="margin-left:auto">导出党员e家表格</button></div></div>
+            <div id="efMeta" class="w-muted" style="margin-top:8px"></div>
+          </div>
+          <div id="efTemplates"></div>
+        </section>
+
+        <section id="tabIncr" hidden>
+          <div class="w-card">
+            <div class="w-card-hd"><h3>增量维护</h3><span class="hint">只处理毕业后阶段的少量新增变动，每次写入自动留痕、可回滚</span></div>
+            <div class="w-form" id="incrForm">
+              <div class="w-row"><div class="w-field"><label>变动类型 <em>*</em></label><select class="w-select" id="incType"></select><small id="incHint"></small></div>
+              <div class="w-field"><label>人员搜索 <em>*</em></label><input class="w-input" id="incPersonQ" placeholder="输入姓名、档案号或班级搜索"><div id="incPersonList" style="margin-top:5px"></div></div></div>
+              <div id="incSelected" class="w-muted"></div>
+              <div class="w-row"><div class="w-field" id="incPosWrap" hidden><label>新职务 <em>*</em></label><input class="w-input" id="incPosition" maxlength="50" placeholder="例如：组织委员"></div>
+              <div class="w-field" id="incDestWrap" hidden><label>去向 / 来源单位 <em>*</em></label><input class="w-input" id="incDest" maxlength="80" placeholder="例如：中共龙岩市委组织部"></div>
+              <div class="w-field"><label>生效日期 <em>*</em></label><input class="w-input" type="date" id="incDate"></div></div>
+              <div class="w-field"><label>备注（可选）</label><input class="w-input" id="incNote" maxlength="80" placeholder="例如：支部大会通过后登记"></div>
+              <div class="w-field"><label class="w-check"><input type="checkbox" id="incOverwrite"> 如档案已有日期，用本次生效日期覆盖</label></div>
+              <div class="w-branch-actions"><button class="w-btn primary" id="incSubmit" data-cap="manage" type="button">确认并写入台账（留痕）</button><span class="w-muted">写入后可在「设置 → 数据历史」查看记录并按需恢复</span></div>
+              <div id="incResult"></div>
+            </div>
+          </div>
+          <div class="w-card"><div class="w-card-hd"><h3>转出 / 转入登记记录</h3><span class="hint">流动党员口径来源</span></div><div id="transferList"><div class="w-empty">加载中…</div></div></div>
+        </section>
+
+        </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/controls.js?v=0.17.6"></script>
+<script src="assets/data_out.js?v=0.17.6"></script>
+</body>
+</html>

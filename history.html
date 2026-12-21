@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="wsp-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21">
+<title>党枢 · 数据历史</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<link rel="stylesheet" href="assets/workspace.css?v=0.17.6">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+<style>
+.h-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.h-chips{display:flex;gap:6px;flex-wrap:wrap}
+.h-chips button{height:29px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid #E7E0D9;font-size:11px;font-weight:600;color:#6E6761;transition:all .18s}
+.h-chips button:hover{border-color:#E3B7B0;color:#C2352A}
+.h-chips button.on{background:#25221F;color:#fff;border-color:#25221F}
+.h-search{margin-left:auto;height:34px;border-radius:10px;background:#fff;border:1px solid #E7E0D9;display:flex;align-items:center;gap:6px;padding:0 10px;min-width:230px}
+.h-search input{border:none;outline:none;background:transparent;font-family:inherit;font-size:11.5px;flex:1;min-width:0;color:#2B2D42}
+.rt-date span{display:block;margin-top:3px;font-size:10px;color:#9A8B83}
+.rt-chg{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:6px;font-size:11px;color:#6E6761;line-height:1.55}
+.rt-chg .ck{font-weight:700;color:#5D5751}
+.rt-chg .cb{color:#9B746D;text-decoration:line-through;text-decoration-color:#DFB7B0}
+.rt-chg .ca{color:#B32B21;font-weight:700}
+.rt-chg .car{color:#C3B6AD}
+.rt-badges{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center}
+.h-more{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:12px;margin-top:2px;border-top:1px dashed #EFEAE4}
+.h-more span{font-size:10.5px;color:#9A938C}
+.hd-grid{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 10px;font-size:11.5px;line-height:1.65;margin-bottom:4px}
+.hd-grid .k{color:#8D8781}
+.hd-grid .v{color:#2B2D42;word-break:break-word}
+.hd-summary{padding:10px 12px;border-radius:12px;background:#FDF7F5;border:1px solid #F3E1DC;color:#6B3A34;font-size:12px;line-height:1.7;margin-bottom:12px}
+.hk-type{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F4F1EE;color:#6E6761;white-space:nowrap}
+.hk-type.person{background:#FDECE9;color:#B52E26}
+.hk-type.review{background:#FFF2DE;color:#9C6411}
+.hk-type.account{background:#EFEBFD;color:#6350C9}
+.hk-type.notice{background:#E6F5EF;color:#1C8764}
+.hk-state{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#F4F1EE;color:#8D8781}
+.hk-state.ok{background:#E6F5EF;color:#1C8764}
+.hk-state.can{background:#FDECE9;color:#B52E26}
+@media(max-width:760px){
+  .h-search{margin-left:0;width:100%;min-width:0}
+  .h-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}
+  .h-chips button{flex:none}
+  .rt-date{width:62px}
+  .hd-grid{grid-template-columns:74px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="page wsp-page">
+  <div class="win">
+    <div class="chrome"><div class="d"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">党枢 · 数据历史</div></div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/history"></aside>
+      <main class="main">
+        <div class="mhead">
+          <div><h1>数据历史</h1><p class="sub">系统里每一次改动、审核、补录和导出都会记在这里：谁改的、什么时候、改了什么，一点就能看清楚。</p></div>
+          <div class="r"><button class="w-btn sm" type="button" onclick="location.href='/settings'">← 返回设置</button></div>
+        </div>
+
+        <div class="rt-stats" id="hStats">
+          <div class="rt-stat"><b>—</b><small>全部记录</small></div>
+          <div class="rt-stat red"><b>—</b><small>可恢复</small></div>
+          <div class="rt-stat green"><b>—</b><small>已恢复</small></div>
+          <div class="rt-stat"><b style="font-size:16px;padding-top:6px">—</b><small>最近更新</small></div>
+        </div>
+
+        <div class="w-tabs" id="hTabs">
+          <div class="w-tab on" data-tab="changes">数据变更</div>
+          <div class="w-tab" data-tab="exports">导出记录</div>
+        </div>
+
+        <section id="tabChanges" style="margin-top:12px">
+          <div class="h-toolbar">
+            <div class="h-chips" id="hChips"></div>
+            <label class="h-search"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8D8781" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hq" type="search" placeholder="搜姓名、账号、内容或操作人" aria-label="搜索历史记录"></label>
+          </div>
+          <div class="w-card" style="padding:14px 16px">
+            <div class="rt-list" id="hList"><div class="w-empty">正在读取数据历史…</div></div>
+            <div class="h-more" id="hMoreWrap" hidden><button class="w-btn sm" id="hMore" type="button">加载更多</button><span id="hNote"></span></div>
+          </div>
+        </section>
+
+        <section id="tabExports" hidden style="margin-top:12px">
+          <div class="w-card">
+            <div class="w-card-hd"><h3>导出记录</h3><span class="hint">每次导出 Excel 都会记下：谁导的、导了什么内容、什么时候、多少行</span></div>
+            <div id="exportList"><div class="w-empty">加载中…</div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/controls.js?v=0.17.6"></script>
+<script>
+(function(){
+  var S={tab:'changes',cat:'all',q:'',offset:0,limit:30,items:[],summary:{},counts:{},cats:[],hasMore:false,loading:false,exports:null};
+  function $(id){return document.getElementById(id);}
+  function esc(s){return window.wsEsc(s);}
+  function toast(m){window.wsToast(m);}
+  var KIND_TEXT={archive:'归档目录',collect:'缺项清单',roster:'名册导出',notices:'提醒清单',efamily:'党员e家导出',attachment:'附件下载',collect_template:'采集模板',collect_unsubmitted:'未交名单',collect_results:'采集结果',collect_attachments:'附件打包',snapshot:'快照导出',preset:'口径导出'};
+  var BADGE_CLS={person:'person',review:'review',account:'account',notice:'notice',other:''};
+
+  function parseTime(s){
+    var d=new Date(s);
+    if(isNaN(d.getTime())){
+      var t=String(s||'').replace('T',' ');
+      return {md:t.slice(5,10)||'—', hm:t.slice(11,16)||'', full:t.slice(0,16)||'—'};
+    }
+    function p(n){return String(n).padStart(2,'0');}
+    return {md:p(d.getMonth()+1)+'-'+p(d.getDate()), hm:p(d.getHours())+':'+p(d.getMinutes()), full:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
+  }
+  function cut(s,n){s=String(s==null?'':s); return s.length>n?(s.slice(0,n)+'…'):s;}
+
+  async function load(reset){
+    if(S.loading) return;
+    if(reset){S.offset=0;S.items=[];}
+    S.loading=true;
+    var url='/api/history?cat='+encodeURIComponent(S.cat)+'&q='+encodeURIComponent(S.q)+'&limit='+S.limit+'&offset='+S.offset;
+    try{
+      var d=await wsApi(url);
+      S.summary=d.summary||{}; S.counts=d.counts||{}; S.cats=d.categories||[];
+      S.items=reset?d.items:(S.items.concat(d.items||[]));
+      S.hasMore=!!d.has_more; S.offset=S.items.length;
+      paintStats(); paintChips(); paintList();
+    }catch(e){
+      if(reset||!S.items.length){
+        $('hList').innerHTML='<div class="w-empty">'+(e.status===403?'只有统筹管理员可以查看数据历史。':'数据历史读取失败：'+esc(e.message))+'</div>';
+        $('hMoreWrap').hidden=true;
+      }else toast(e.message||'加载失败');
+    }finally{S.loading=false;}
+  }
+
+  function paintStats(){
+    var s=S.summary||{};
+    var lt=s.last_at?parseTime(s.last_at):{full:'—'};
+    var vals=[
+      '<b>'+Number(s.total||0).toLocaleString('zh-CN')+'</b><small>全部记录</small>',
+      '<b>'+Number(s.recoverable||0).toLocaleString('zh-CN')+'</b><small>可恢复</small>',
+      '<b>'+Number(s.restored||0).toLocaleString('zh-CN')+'</b><small>已恢复</small>',
+      '<b style="font-size:16px;padding-top:6px">'+esc(lt.full)+'</b><small>最近更新</small>'
+    ];
+    var box=$('hStats').children;
+    for(var i=0;i<box.length;i++) box[i].innerHTML=vals[i];
+  }
+
+  function paintChips(){
+    var cats=S.cats.length?S.cats:[{key:'all',label:'全部'}];
+    $('hChips').innerHTML=cats.map(function(c){
+      var n=c.key==='all'?(S.counts.all||0):(S.counts[c.key]||0);
+      return '<button type="button" data-cat="'+esc(c.key)+'" class="'+(S.cat===c.key?'on':'')+'">'+esc(c.label)+' '+n+'</button>';
+    }).join('');
+    $('hChips').querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){S.cat=b.getAttribute('data-cat');load(true);};
+    });
+  }
+
+  function itemHtml(it){
+    var t=parseTime(it.created_at);
+    var cls=BADGE_CLS[it.category]||'';
+    var changes=it.changes||[];
+    var inline=changes.slice(0,2).map(function(c){
+      return '<span><span class="ck">'+esc(c.label)+'</span> <span class="cb">'+esc(cut(c.before,26))+'</span> <span class="car">→</span> <span class="ca">'+esc(cut(c.after,26))+'</span></span>';
+    }).join('');
+    var stateCls=it.rollbackable?'can':(it.status_label==='已恢复'?'ok':'');
+    return '<div class="rt-item" data-id="'+it.id+'" tabindex="0" role="button">'
+      +'<div class="rt-date"><b>'+t.md+'</b><span>'+t.hm+'</span></div>'
+      +'<div class="rt-main"><div class="rt-title"><span class="hk-type '+cls+'">'+esc(it.table_label)+'</span><span>'+esc(it.title)+'</span><span class="hk-state '+stateCls+'">'+esc(it.status_label||'仅留痕')+'</span></div>'
+      +'<div class="rt-sub" style="display:block">'+esc(it.summary)+'</div>'
+      +(inline?'<div class="rt-chg">'+inline+(changes.length>2?'<span style="color:#9A938C">还有 '+(changes.length-2)+' 项</span>':'')+'</div>':'')
+      +'</div>'
+      +'<div class="rt-side"><span class="rt-op">'+esc(it.operator)+'<br>'+t.full+'</span><button class="w-btn sm" type="button" data-open="'+it.id+'">查看</button></div>'
+      +'</div>';
+  }
+
+  function paintList(){
+    var box=$('hList');
+    if(!S.items.length){
+      box.innerHTML='<div class="w-empty">'+(S.q?'没有找到匹配的记录，换个姓名、账号或关键词试试。':'还没有历史记录。做一次补录、审核或修改后，这里就会自动出现。')+'</div>';
+      $('hMoreWrap').hidden=true; return;
+    }
+    box.innerHTML=S.items.map(itemHtml).join('');
+    box.querySelectorAll('.rt-item').forEach(function(el){
+      el.onclick=function(e){ if(e.target.closest('button')) return; openDetail(Number(el.getAttribute('data-id'))); };
+      el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(Number(el.getAttribute('data-id')));}};
+    });
+    box.querySelectorAll('[data-open]').forEach(function(b){
+      b.onclick=function(e){e.stopPropagation();openDetail(Number(b.getAttribute('data-open')));};
+    });
+    $('hMoreWrap').hidden=!S.hasMore;
+    $('hNote').textContent='已显示 '+S.items.length+' / '+(S.summary.total||S.items.length)+' 条';
+  }
+
+  function openDetail(id){
+    var it=S.items.filter(function(x){return x.id===id;})[0];
+    if(!it)return;
+    var t=parseTime(it.created_at);
+    var rows=(it.changes||[]).map(function(c){
+      return '<div class="rt-diff-row"><div class="k">'+esc(c.label)+'</div><div class="b">'+esc(c.before)+'</div><div class="ar">→</div><div class="a">'+esc(c.after)+'</div></div>';
+    }).join('');
+    var body='<div class="hd-summary">'+esc(it.summary)+'</div>'
+      +'<div class="hd-grid">'
+      +'<div class="k">记录类型</div><div class="v">'+esc(it.table_label)+' · '+esc(it.action_label||'')+'</div>'
+      +'<div class="k">涉及对象</div><div class="v">'+esc(it.title)+'</div>'
+      +'<div class="k">操作人</div><div class="v">'+esc(it.operator)+'</div>'
+      +'<div class="k">操作时间</div><div class="v">'+esc(t.full)+'</div>'
+      +'<div class="k">业务日期</div><div class="v">'+esc(it.as_of||'—')+'</div>'
+      +'<div class="k">留痕状态</div><div class="v">'+esc(it.status_label||'仅留痕')+'</div>'
+      +'</div>'
+      +'<div class="rt-detail-title">改了什么</div>'
+      +(rows?'<div class="rt-diff">'+rows+'</div>':'<div class="w-empty">这条记录只保留了操作信息，没有字段级前后对照。</div>');
+    var foot='<span class="w-muted" style="margin-right:auto;font-size:11px">每条记录都会永久保留</span>';
+    if(it.rollbackable){
+      foot+='<button class="w-btn primary sm" type="button" id="hRestoreBtn">恢复到修改前</button>';
+    }
+    window.wsOpenDrawer('历史详情 · '+it.table_label, t.full+' · '+it.operator, body, foot);
+    var rb=$('hRestoreBtn');
+    if(rb) rb.onclick=async function(){
+      if(!confirm('确认把这条记录涉及的信息恢复到修改前？恢复动作本身也会记入数据历史。')) return;
+      rb.disabled=true; rb.textContent='正在恢复…';
+      try{
+        var r=await wsApi('/api/dataout/changes/'+it.id+'/rollback',{method:'POST',body:{}});
+        window.wsCloseDrawer();
+        toast((r&&r.message)||'已恢复到修改前');
+        await load(true);
+      }catch(e){ toast(e.message||'恢复失败'); rb.disabled=false; rb.textContent='恢复到修改前'; }
+    };
+  }
+
+  async function loadExports(){
+    if(S.exports) return;
+    try{
+      var d=await wsApi('/api/dataout/exports?limit=100');
+      S.exports=d.items||[];
+      if(!S.exports.length){$('exportList').innerHTML='<div class="w-empty">还没有导出记录。每次导出 Excel 都会自动记在这里。</div>';return;}
+      $('exportList').innerHTML='<div class="w-table-wrap"><table class="w-table"><thead><tr><th>时间</th><th>导出内容</th><th>文件名</th><th>行数</th><th>校验码</th><th>导出人</th></tr></thead><tbody>'
+        +S.exports.map(function(e){
+          return '<tr><td>'+esc(parseTime(e.created_at).full)+'</td><td>'+esc(KIND_TEXT[e.kind]||e.kind||'导出')+'</td><td>'+esc(e.filename)+'</td><td>'+esc(e.row_count)+' 行</td><td title="'+esc(e.sha256||'')+'">'+esc(cut(e.sha256_short||'',12))+'</td><td>'+esc(e.operator||'')+'</td></tr>';
+        }).join('')+'</tbody></table></div>';
+    }catch(e){$('exportList').innerHTML='<div class="w-empty">导出记录读取失败：'+esc(e.message)+'</div>';}
+  }
+
+  $('hTabs').addEventListener('click',function(e){
+    var tab=e.target.closest('.w-tab'); if(!tab)return;
+    S.tab=tab.getAttribute('data-tab');
+    document.querySelectorAll('.w-tab').forEach(function(x){x.classList.toggle('on',x===tab);});
+    $('tabChanges').hidden=S.tab!=='changes';
+    $('tabExports').hidden=S.tab!=='exports';
+    if(S.tab==='exports') loadExports();
+  });
+  $('hq').addEventListener('input',function(){
+    clearTimeout(window._hqt);
+    var v=this.value||'';
+    window._hqt=setTimeout(function(){S.q=v.trim();load(true);},250);
+  });
+  $('hMore').addEventListener('click',function(){ if(!S.loading) load(false); });
+  load(true);
+})();
+</script>
+</body>
+</html>

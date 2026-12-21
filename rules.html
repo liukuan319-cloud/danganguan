@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 规则卡</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+.tools{flex:none;margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rule-search{position:relative;flex:1;min-width:200px;max-width:340px}
+.rule-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:none;stroke:#A29C96;stroke-width:1.8;stroke-linecap:round}
+.rule-search input{width:100%;height:36px;border-radius:999px;border:1px solid #E8E2DC;background:#fff;padding:0 14px 0 34px;font-family:inherit;font-size:12px;color:#3B3733;outline:none;transition:border-color .16s,box-shadow .16s}
+.rule-search input:focus{border-color:#E4A49A;box-shadow:0 0 0 3px rgba(217,58,46,.07)}
+.rule-search input::placeholder{color:#A8A29C}
+.count{margin-left:auto;font-size:11px;color:#99938D;letter-spacing:.2px}
+
+.wrap{flex:1;min-height:0;margin-top:14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.cards{flex:1;min-width:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-content:start;padding:1px 3px 8px 1px;scrollbar-width:thin;scrollbar-color:#DED8D2 transparent}
+.cards::-webkit-scrollbar{width:6px}
+.cards::-webkit-scrollbar-thumb{background:#DED8D2;border-radius:6px}
+.card{position:relative;background:linear-gradient(180deg,#FFFFFF,#FFFDFB);border:1px solid #ECE6E0;border-radius:20px;padding:22px 24px 22px;box-shadow:0 12px 26px -24px rgba(65,42,32,.38);transition:border-color .18s,box-shadow .18s,transform .18s;min-width:0;min-height:140px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.card::before{content:"";display:block;width:28px;height:3px;border-radius:99px;background:linear-gradient(90deg,#E66556,#C92B22);margin-bottom:14px;opacity:.85}
+.card::after{content:"";position:absolute;right:-30px;top:-30px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(217,58,46,.055),transparent 68%);pointer-events:none}
+.card:hover{border-color:#EBCBC4;box-shadow:0 16px 30px -22px rgba(150,55,40,.32);transform:translateY(-2px)}
+.card h3{font-size:21px;font-weight:800;color:#231F1C;line-height:1.48;letter-spacing:.3px;margin:0}
+.kw{margin-top:10px;font-size:13px;color:#7B746E;line-height:1.78;letter-spacing:.1px}
+.foot-note{flex:none;font-size:11px;color:#A39D97;letter-spacing:.2px;padding:2px 2px 0}
+.empty-note{grid-column:1/-1;padding:46px 16px;text-align:center;color:#9B958F;font-size:12.5px;border:1px dashed #E5DFD8;border-radius:18px;background:#FCFAF8}
+
+@media (max-width:1180px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card h3{font-size:19.5px}
+}
+@media (max-width:700px){
+  .tools{margin-top:10px;gap:8px}
+  .rule-search{max-width:none;width:100%}
+  .count{margin-left:0}
+  .wrap{overflow:visible}
+  .cards{grid-template-columns:1fr;overflow:visible;padding-right:0}
+  .card{padding:18px 18px 19px;border-radius:17px;min-height:0}
+  .card h3{font-size:18.5px;line-height:1.5}
+  .kw{font-size:12.5px;margin-top:8px}
+}
+</style><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/assistant.css"><link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 规则卡</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/rules"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>规则卡</h1>
+            <div class="sub">支部党务办理的时间节点和材料要求，一眼看清。</div>
+          </div>
+          <div class="r"><span class="mav"><span>党</span></span></div>
+        </div>
+
+        <div class="tools">
+          <div class="rule-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="ruleSearch" type="search" autocomplete="off" placeholder="搜索规则，如：谈话、公示、转正" aria-label="搜索规则">
+          </div>
+          <span class="count" id="ruleCount">正在读取…</span>
+        </div>
+
+        <div class="wrap">
+          <div class="cards" id="cards"></div>
+          <div class="foot-note">具体办理以党组织文件和会议决议为准。</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script>
+(function(){
+  var state={rules:[],q:''};
+  var $=function(s){return document.querySelector(s);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(t){var el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+  function render(){
+    var q=state.q.toLowerCase();
+    var list=state.rules.filter(function(r){
+      if(!q)return true;
+      return ((r.name||'')+' '+(r.keyword||'')).toLowerCase().indexOf(q)>=0;
+    });
+    $('#ruleCount').textContent='共 '+list.length+' 条'+(q?'匹配':'');
+    if(!list.length){$('#cards').innerHTML='<div class="empty-note">没有找到相关规则，换个关键词试试。</div>';return;}
+    $('#cards').innerHTML=list.map(function(r){
+      return '<div class="card"><h3>'+esc(r.name)+'</h3><div class="kw">'+esc(r.keyword||'')+'</div></div>';
+    }).join('');
+  }
+  function load(){
+    fetch('/api/rules').then(function(r){return r.json();}).then(function(j){
+      if(!j.ok){toast('规则读取失败');return;}
+      state.rules=(j.data&&j.data.rules)||[];
+      render();
+    }).catch(function(){toast('规则读取失败，请刷新重试');});
+  }
+  $('#ruleSearch').addEventListener('input',function(){
+    var v=this.value;clearTimeout(window._rt);window._rt=setTimeout(function(){state.q=v.trim();render();},140);
+  });
+  load();
+})();
+</script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</body></html>

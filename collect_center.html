@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="wsp-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21">
+<title>党枢 · 信息采集中心</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<link rel="stylesheet" href="assets/workspace.css?v=0.17.6">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page wsp-page">
+  <div class="win">
+    <div class="chrome"><div class="d"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">党枢 · 信息采集中心</div></div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/collect-center"></aside>
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>信息采集中心</h1>
+            <p class="sub">发布任务 → 支部专属链接填报 → 支委核对上交 → 学院收齐校验 → 写回台账；下一行「新任务」四步完成。</p>
+          </div>
+          <div class="r">
+            <span class="w-badge gray" id="viewerTag">读取权限中</span>
+            <button class="w-btn primary" id="newTaskBtn" data-cap="manage" type="button">＋ 新建采集任务</button>
+          </div>
+        </div>
+        <div class="w-stats" id="stats"></div>
+        <div class="w-tabs" id="topTabs">
+          <div class="w-tab on" data-tab="tasks">采集任务</div>
+          <div class="w-tab" data-tab="packages">字段包与字段库</div>
+        </div>
+        <section id="tabTasks">
+          <div class="w-card flat" style="padding:12px 14px">
+            <div class="w-inline">
+              <div class="w-seg" id="statusSeg">
+                <button type="button" data-st="" class="on">全部</button>
+                <button type="button" data-st="published">进行中</button>
+                <button type="button" data-st="overdue">已逾期</button>
+                <button type="button" data-st="draft">草稿</button>
+                <button type="button" data-st="closed">已关闭</button>
+              </div>
+              <input class="w-input" id="taskSearch" placeholder="搜索任务名称、支部或范围…" style="max-width:260px;margin-left:auto">
+            </div>
+          </div>
+          <div id="taskList"><div class="w-empty"><span class="w-spin"></span>正在读取采集任务…</div></div>
+        </section>
+        <section id="tabPackages" hidden>
+          <div class="w-card">
+            <div class="w-card-hd"><h3>字段包</h3><span class="hint">内置 4 个字段包；可新建自定义字段包，字段最小化校验自动拒绝身份证、住址、成绩</span><div class="right"><button class="w-btn soft sm" id="newPkgBtn" data-cap="manage" type="button">＋ 新建字段包</button></div></div>
+            <div id="pkgList"><div class="w-empty">加载中…</div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/controls.js?v=0.17.6"></script>
+<script src="assets/collect_center.js?v=0.17.6"></script>
+</body>
+</html>

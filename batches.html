@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 批次排期</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+.bstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;flex:none;margin-top:14px}
+.bs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:0 10px 22px -22px rgba(40,40,90,.35)}
+.bs small{display:block;font-size:10.5px;color:#8D90A4}
+.bs b{display:block;margin-top:4px;font-size:22px;font-weight:800;color:#1B1C2B;line-height:1.1}
+.bs.red b{color:#D93A2E}.bs.gold b{color:#C9861A}.bs.green b{color:#1E9C74}.bs.violet b{color:#6E52D9}
+.btools{display:flex;align-items:center;gap:7px;margin-top:11px;flex:none;flex-wrap:wrap}
+.btabs{display:flex;gap:5px;flex-wrap:wrap}
+.btabs button{height:29px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid #E7E7F0;font-size:11px;font-weight:600;color:#6E7186}
+.btabs button.on{background:#1B1C2B;color:#fff;border-color:#1B1C2B}
+.bcount{margin-left:auto;font-size:10.5px;color:#9A9DB0}
+.blist{flex:1;min-height:0;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:9px;padding-right:2px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px 12px;box-shadow:0 12px 26px -24px rgba(40,40,90,.4)}
+.bcard.done{opacity:.78;background:#FCFCFD}
+.bhd{display:flex;align-items:flex-start;gap:8px}
+.bhd h3{font-size:14.5px;font-weight:800;color:#1B1C2B;line-height:1.4;flex:1;min-width:0}
+.bbadge{font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;flex:none}
+.bbadge.active{background:#FFF2DE;color:#B06B10}
+.bbadge.overdue{background:#FDECEA;color:#C92B22}
+.bbadge.done{background:#E4F6EF;color:#16795B}
+.bbadge.paused{background:#F0F1F7;color:#6E7186}
+.bmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.bpill{font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:#F5F5FA;color:#686B81}
+.bpill.due{background:#FFF7EC;color:#A96812}
+.bpill.over{background:#FFF0EE;color:#C23A30}
+.bnote{margin-top:8px;font-size:11.5px;color:#5B5E74;line-height:1.7}
+.bprog{margin-top:10px;display:flex;align-items:center;gap:9px}
+.bprog .bar{flex:1;height:6px;border-radius:4px;background:#F0F0F6;overflow:hidden}
+.bprog .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#F26C56,#D93A2E)}
+.bprog b{font-size:11px;color:#3A3C50;font-weight:700;white-space:nowrap}
+.bprog small{font-size:10.5px;color:#9A9DB0;white-space:nowrap}
+.bfoot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #F2F2F7}
+.bfoot .who{font-size:10.5px;color:#9A9DB0;margin-right:auto;line-height:1.5}
+.bact{height:30px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid #E5E5F0;background:#fff;color:#5B5E74;transition:transform .22s var(--ease-land,#22c55e)}
+.bact:hover{transform:scale(.97);background:#FAFAFD}
+.bact.pri{background:linear-gradient(135deg,#EE5A45,#D23328);color:#fff;border:none;box-shadow:0 8px 16px -10px rgba(217,58,46,.55)}
+.bact.danger{color:#C92B22;border-color:#F2D2CE}
+.bempty{padding:26px 14px;text-align:center;border:1px dashed #E1E1EC;border-radius:14px;color:#8D90A4;font-size:11.5px;background:#FBFBFD;line-height:1.7}
+
+/* 右侧新建表单 */
+.bform{display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.bform label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;color:#7A7D92;font-weight:600;min-width:0}
+.bform input,.bform select,.bform textarea{font-family:inherit;font-size:11.5px;color:#2B2D42;border:1px solid #E3E3EE;border-radius:10px;padding:8px 9px;background:#FCFCFE;outline:none;width:100%;min-width:0;max-width:100%}
+.bform input:focus,.bform select:focus,.bform textarea:focus{border-color:#EFB1AA;box-shadow:0 0 0 3px rgba(217,58,46,.08)}
+.bform textarea{min-height:58px;resize:vertical}
+.bform .row2c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bsubmit{height:36px;border-radius:999px;background:linear-gradient(135deg,#EE5A45,#D23328);color:#fff;font-size:12px;font-weight:700;box-shadow:0 9px 18px -11px rgba(217,58,46,.65);transition:transform .22s var(--ease-land,#22c55e);margin-top:2px}
+.bsubmit:hover{transform:scale(.97)}
+.bsubmit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.brule{margin-top:8px;font-size:10.5px;color:#6E7186;line-height:1.8}
+
+/* 编辑弹层 */
+.emask{position:fixed;inset:0;background:rgba(24,26,42,.28);backdrop-filter:blur(2px);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.emask.on{display:flex}
+.emodal{width:min(430px,100%);background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:0 26px 60px -24px rgba(20,22,44,.5);animation:dzCardPop .32s var(--ease-land,#22c55e) both}
+.emodal h3{font-size:15px;font-weight:800;color:#1B1C2B}
+.emodal .esub{margin-top:4px;font-size:10.5px;color:#8D90A4}
+.emodal .bform{margin-top:11px}
+.emodal .efoot{display:flex;gap:8px;margin-top:12px}
+.emodal .efoot button{flex:1;height:35px;border-radius:999px;font-size:11.5px;font-weight:700}
+.emodal .efoot .cancel{border:1px solid #E5E5F0;color:#5B5E74;background:#fff}
+.emodal .efoot .save{background:linear-gradient(135deg,#EE5A45,#D23328);color:#fff}
+.rc-note{margin-top:7px;font-size:10.5px;color:#6E7186;line-height:1.75}
+</style>
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/assistant.css">
+<link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+<script src="assets/workspace.js?v=0.17.6" defer></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 批次排期</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/collect-center"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>批次排期</h1>
+            <div class="sub">按支部与阶段建采集批次，统一截止时间；逾期和完成进度一眼看清。</div>
+          </div>
+          <div class="r"><span class="mav"><span>刘</span></span></div>
+        </div>
+        <div class="bstats" id="bstats"></div>
+        <div class="btools">
+          <div class="btabs" id="btabs"></div>
+          <span class="bcount" id="bcount">—</span>
+        </div>
+        <div class="blist thin" id="blist"></div>
+      </main>
+
+      <aside class="right">
+        <div class="rc focus">
+          <div class="rc-hd"><b>新建采集批次</b><span class="tag">M2</span></div>
+          <form class="bform" id="createForm" autocomplete="off">
+            <label>批次名称<input id="cTitle" maxlength="60" placeholder="如：预备党员转正材料专项核对" required></label>
+            <div class="row2c">
+              <label>范围支部<select id="cBranch"><option value="">全部支部</option></select></label>
+              <label>范围阶段<select id="cStage"><option value="">全部阶段</option></select></label>
+            </div>
+            <label>截止日期<input id="cDue" type="date" required></label>
+            <label>排期说明<textarea id="cNote" maxlength="200" placeholder="说明本轮要收齐什么、交到哪一步"></textarea></label>
+            <button class="bsubmit" id="cSubmit" type="submit">创建批次</button>
+          </form>
+        </div>
+        <div class="rc">
+          <div class="rc-hd"><b>排期口径</b><span class="tag">两条线</span></div>
+          <div class="brule">
+            一、进度分子只算审核链状态为「已通过（已归档）」的人，分母是范围内在册人员。<br>
+            二、截止日期早于今天且仍「进行中」的批次自动标为已逾期，不自动改状态。<br>
+            三、干事可以建单与改排期；删除批次仅部长、书记可操作，删除会写入留痕。
+          </div>
+          <div class="rc-foot"><a href="/review">去审核中心看进度 →</a></div>
+        </div>
+        <div class="rc">
+          <div class="rc-hd"><b>提示</b><span class="tag">联动</span></div>
+          <div class="rc-note">批次本身不直接改人员台账；采集员在采集填报补录并提交审核，审核通过后这里的进度会自动前进。</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="emask" id="editMask">
+  <div class="emodal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <h3 id="editTitle">编辑排期</h3>
+    <div class="esub" id="editSub">调整截止时间、状态或说明</div>
+    <form class="bform" id="editForm" autocomplete="off">
+      <label>批次名称<input id="eTitle" maxlength="60" required></label>
+      <div class="row2c">
+        <label>截止日期<input id="eDue" type="date" required></label>
+        <label>状态<select id="eStatus"><option value="进行中">进行中</option><option value="已暂停">已暂停</option><option value="已完成">已完成</option></select></label>
+      </div>
+      <label>排期说明<textarea id="eNote" maxlength="200"></textarea></label>
+      <div class="efoot">
+        <button class="cancel" id="eCancel" type="button">取消</button>
+        <button class="save" id="eSave" type="submit">保存排期</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},2300);}
+  function api(url,opts){
+    return fetch(url,Object.assign({credentials:'same-origin'},opts||{})).then(function(r){
+      if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname);throw new Error('401');}
+      return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};});
+    });
+  }
+  var state={data:null,filter:'',editId:null,user:null,busy:false};
+  function defaultDue(){
+    var d=new Date(); d.setDate(d.getDate()+7);
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  function dueText(x){
+    if(x.status==='已完成') return '已完成';
+    if(x.is_overdue) return '已逾期 '+x.overdue_days+' 天';
+    if(x.days_left===0) return '今天截止';
+    return '还剩 '+x.days_left+' 天';
+  }
+  function load(){
+    return api('/api/batches').then(function(res){
+      if(!res.ok){toast((res.j.error&&res.j.error.message)||'批次读取失败');return;}
+      state.data=res.j.data;
+      var t=state.data.totals;
+      $('#navBatchActive').textContent=t.active;
+      $('#alertNote').textContent=t.active+' 个进行中 · '+t.overdue+' 个已逾期 · '+t.done+' 个已完成。';
+      $('#alertBar').style.width=Math.max(6,Math.round(t.done*100/(t.all||1)))+'%';
+      $('#alertSub').textContent='共 '+t.all+' 个批次';
+      if($('#cBranch').options.length<=1){
+        state.data.branches.forEach(function(b){var o=document.createElement('option');o.value=b.id;o.textContent=b.name;$('#cBranch').appendChild(o);});
+        state.data.stages.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;$('#cStage').appendChild(o);});
+      }
+      render();
+    }).catch(function(){});
+  }
+  function render(){
+    var d=state.data;
+    if(!d||!d.totals)return;
+    var t=d.totals;
+    $('#bstats').innerHTML=[
+      ['进行中',t.active,'gold'],['已逾期',t.overdue,'red'],['已完成',t.done,'green'],['批次总数',t.all,'violet']
+    ].map(function(x){return '<div class="bs '+x[2]+'"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>';}).join('');
+    var tabs=[['','全部'],['进行中','进行中'],['已逾期','已逾期'],['已暂停','已暂停'],['已完成','已完成']];
+    $('#btabs').innerHTML=tabs.map(function(x){return '<button type="button" data-f="'+x[0]+'" class="'+(state.filter===x[0]?'on':'')+'">'+x[1]+'</button>';}).join('');
+    $('#btabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){state.filter=b.getAttribute('data-f');render();};});
+    var items=d.items.filter(function(x){
+      if(!state.filter)return true;
+      if(state.filter==='已逾期')return x.is_overdue;
+      return x.status===state.filter;
+    });
+    $('#bcount').textContent='当前 '+items.length+' / '+d.totals.all+' 个批次';
+    if(!items.length){$('#blist').innerHTML='<div class="bempty">这个筛选下没有批次。<br>可在右侧新建一个采集批次，或切换到全部查看。</div>';return;}
+    var canDelete=state.user&&(state.user.role==='director'||state.user.role==='secretary');
+    $('#blist').innerHTML=items.map(function(x){
+      var bc=x.is_overdue?'overdue':(x.status==='已完成'?'done':(x.status==='已暂停'?'paused':'active'));
+      var badge=x.is_overdue?('已逾期 '+x.overdue_days+' 天'):x.status;
+      var acts='<button class="bact" data-act="edit" data-id="'+x.id+'">编辑排期</button>';
+      if(x.status!=='已完成') acts+='<button class="bact pri" data-act="done" data-id="'+x.id+'">标记完成</button>';
+      else acts+='<button class="bact" data-act="reopen" data-id="'+x.id+'">恢复进行中</button>';
+      if(canDelete) acts+='<button class="bact danger" data-act="del" data-id="'+x.id+'">删除</button>';
+      return '<div class="bcard '+(x.status==='已完成'?'done':'')+'" data-id="'+x.id+'">'
+        +'<div class="bhd"><h3>'+esc(x.title)+'</h3><span class="bbadge '+bc+'">'+esc(badge)+'</span></div>'
+        +'<div class="bmeta"><span class="bpill">'+esc(x.scope_label)+'</span><span class="bpill '+(x.is_overdue?'over':'due')+'">截止 '+esc(x.due_date)+' · '+esc(dueText(x))+'</span>'+(x.status==='已暂停'?'<span class="bpill">已暂停计时</span>':'')+'</div>'
+        +(x.note?'<div class="bnote">'+esc(x.note)+'</div>':'')
+        +'<div class="bprog"><div class="bar"><i style="width:'+x.percent+'%"></i></div><b>已通过 '+x.approved_count+' / '+x.scope_total+' 人</b><small>'+x.percent+'%</small></div>'
+        +'<div class="bfoot"><span class="who">'+esc(x.created_by||'')+' 创建于 '+esc((x.created_at||'').replace('T',' ').slice(5,16))+'</span>'+acts+'</div>'
+        +'</div>';
+    }).join('');
+    $('#blist').querySelectorAll('button[data-act]').forEach(function(btn){
+      btn.onclick=function(){var id=Number(btn.getAttribute('data-id')), act=btn.getAttribute('data-act');handleAct(id,act);};
+    });
+  }
+  function handleAct(id,act){
+    var x=state.data.items.filter(function(i){return i.id===id;})[0]; if(!x)return;
+    if(act==='edit'){openEdit(x);return;}
+    if(act==='done'||act==='reopen'){
+      if(state.busy)return; state.busy=true;
+      var status=act==='done'?'已完成':'进行中';
+      api('/api/batches/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:status})}).then(function(res){
+        state.busy=false;
+        if(res.ok){toast(act==='done'?'已标记完成':'已恢复进行中');load();}else{toast((res.j.error&&res.j.error.message)||'操作失败');}
+      }).catch(function(){state.busy=false;toast('网络异常，请稍后重试');});
+      return;
+    }
+    if(act==='del'){
+      if(!state.user||(state.user.role!=='director'&&state.user.role!=='secretary')){toast('只有部长或书记账号可以删除批次');return;}
+      if(!window.confirm('确认删除批次「'+x.title+'」？删除会写入审计留痕，不可在页面恢复。'))return;
+      api('/api/batches/'+id,{method:'DELETE'}).then(function(res){
+        if(res.ok){toast('批次已删除');load();}else{toast((res.j.error&&res.j.error.message)||'删除失败');}
+      }).catch(function(){toast('网络异常，请稍后重试');});
+    }
+  }
+  function openEdit(x){
+    state.editId=x.id;
+    $('#eTitle').value=x.title; $('#eDue').value=x.due_date; $('#eStatus').value=x.status; $('#eNote').value=x.note||'';
+    $('#editSub').textContent=x.scope_label+' · 进度 '+x.approved_count+'/'+x.scope_total+' 人';
+    $('#editMask').classList.add('on'); setTimeout(function(){$('#eTitle').focus();},30);
+  }
+  function closeEdit(){$('#editMask').classList.remove('on');state.editId=null;}
+  $('#eCancel').onclick=closeEdit;
+  $('#editMask').addEventListener('click',function(e){if(e.target===this)closeEdit();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#editMask').classList.contains('on'))closeEdit();});
+  $('#editForm').addEventListener('submit',function(e){
+    e.preventDefault(); if(!state.editId||state.busy)return;
+    var due=$('#eDue').value; if(!due){toast('请选择截止日期');return;}
+    state.busy=true; $('#eSave').disabled=true;
+    api('/api/batches/'+state.editId,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      title:$('#eTitle').value.trim(), due_date:due, status:$('#eStatus').value, note:$('#eNote').value.trim()
+    })}).then(function(res){
+      state.busy=false; $('#eSave').disabled=false;
+      if(res.ok){toast('排期已保存');closeEdit();load();}else{toast((res.j.error&&res.j.error.message)||'保存失败');}
+    }).catch(function(){state.busy=false;$('#eSave').disabled=false;toast('网络异常，请稍后重试');});
+  });
+  $('#createForm').addEventListener('submit',function(e){
+    e.preventDefault(); if(state.busy)return;
+    var title=$('#cTitle').value.trim(), due=$('#cDue').value;
+    if(title.length<2){toast('批次名称至少 2 个字');$('#cTitle').focus();return;}
+    if(!due){toast('请选择截止日期');$('#cDue').focus();return;}
+    state.busy=true; $('#cSubmit').disabled=true; $('#cSubmit').textContent='正在创建…';
+    api('/api/batches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      title:title, due_date:due, branch_id:$('#cBranch').value||null, stage:$('#cStage').value||'', note:$('#cNote').value.trim()
+    })}).then(function(res){
+      state.busy=false; $('#cSubmit').disabled=false; $('#cSubmit').textContent='创建批次';
+      if(res.ok){
+        toast('批次已创建：'+res.j.data.title);
+        $('#cTitle').value=''; $('#cNote').value=''; $('#cDue').value=defaultDue(); $('#cBranch').value=''; $('#cStage').value='';
+        load();
+      }else{toast((res.j.error&&res.j.error.message)||'创建失败');}
+    }).catch(function(){state.busy=false;$('#cSubmit').disabled=false;$('#cSubmit').textContent='创建批次';toast('网络异常，请稍后重试');});
+  });
+  function initUser(){
+    if(window.__dzUser){state.user=window.__dzUser;render();}
+  }
+  document.addEventListener('dz:auth',function(e){state.user=e.detail;render();});
+  api('/api/auth/me').then(function(res){if(res.ok){state.user=res.j.data;render();}}).catch(function(){});
+  $('#cDue').value=defaultDue();
+  load();
+})();
+</script>
+</body></html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21">
+<title>党枢 · 信息采集填报</title>
+<style>
+@font-face{font-family:"NotoSansSC";src:url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#D93A2E;--red2:#C92B22;--redsoft:#FDECE9;--ink:#26231F;--muted:#8E8882;--line:#ECE6DF;--bg:#F8F6F3}
+html,body{min-height:100%;background:var(--bg)}
+body{font-family:"NotoSansSC","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+.page{max-width:640px;margin:0 auto;padding:18px 14px 44px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.logo{width:38px;height:38px;border-radius:11px;display:block;flex:none;filter:drop-shadow(0 7px 11px rgba(176,36,26,.26))}
+.top b{font-size:19px;letter-spacing:1.5px;display:block;line-height:1.15}
+.top small{font-size:11px;color:#978F88;letter-spacing:.6px}
+.hero{background:linear-gradient(155deg,#FFFFFF,#FFF9F6 70%,#FFF1EE);border:1px solid #F0E5DF;border-radius:22px;padding:18px 17px 16px;box-shadow:0 16px 36px -28px rgba(150,60,40,.45);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:180px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,180,150,.3),rgba(255,180,150,0));pointer-events:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#C2352A;background:#FDECE9;border:1px solid #F6D4CE;border-radius:999px;padding:4px 10px}
+.hero h1{font-size:21px;font-weight:800;letter-spacing:.4px;margin-top:10px;line-height:1.35;position:relative}
+.hero .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;position:relative}
+.hero .meta span{font-size:11.5px;color:#6B625B;background:rgba(255,255,255,.8);border:1px solid #EFE5DF;border-radius:999px;padding:4px 10px}
+.hero p.desc{font-size:12.5px;color:#6F665E;line-height:1.75;margin-top:10px;position:relative;white-space:pre-wrap}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 15px;margin-top:12px;box-shadow:0 12px 28px -26px rgba(80,50,40,.4)}
+.card h2{font-size:15px;font-weight:800;color:#2B2622;display:flex;align-items:center;gap:7px}
+.card h2 i{width:22px;height:22px;border-radius:7px;background:#FDECE9;color:#C2352A;font-style:normal;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card .sub{font-size:11.5px;color:#948D87;margin-top:4px;line-height:1.65}
+.field{margin-top:13px}
+.field label{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#4D4640;margin-bottom:5px}
+.field label em{font-style:normal;color:#D93A2E}
+.field label small{font-weight:500;color:#A49D96;font-size:10.5px;margin-left:auto}
+.field input[type=text],.field input[type=date],.field input[type=number],.field select,.field textarea{width:100%;border:1px solid #E5DED7;border-radius:12px;background:#FCFBF9;padding:11px 12px;font-family:inherit;font-size:14px;color:#2B2622;outline:none;transition:all .16s}
+.field textarea{min-height:82px;resize:vertical;line-height:1.65}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#E39B92;background:#fff;box-shadow:0 0 0 3px rgba(217,58,46,.09)}
+.field .help{font-size:10.5px;color:#A19A94;margin-top:4px;line-height:1.55}
+.field .ms{display:flex;flex-wrap:wrap;gap:7px}
+.field .ms label{display:inline-flex;align-items:center;gap:6px;background:#FBF9F7;border:1px solid #E8E1DA;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:500;color:#4D4640;margin:0;cursor:pointer}
+.field .ms input{width:15px;height:15px;accent-color:#D93A2E}
+.field .ms label.on{background:#FDECE9;border-color:#F2C6BF;color:#C2352A;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 18px;border-radius:14px;border:1px solid #E5DED7;background:#fff;color:#4A433D;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .16s}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:linear-gradient(180deg,#E84B3E,#CB2D22);border-color:transparent;color:#fff;box-shadow:0 12px 22px -12px rgba(203,45,34,.7)}
+.btn.soft{background:#FDF1EE;border-color:#F5D5CF;color:#C2352A}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+.actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:120px}
+.callout{padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.7;margin-top:10px}
+.callout.red{background:#FFF3F1;border:1px solid #F4D3CC;color:#9D3A2F}
+.callout.green{background:#F1FAF6;border:1px solid #CFEBDF;color:#236B53}
+.callout.amber{background:#FFF8EC;border:1px solid #F1DFC1;color:#805B1F}
+.att{display:flex;align-items:center;gap:8px;background:#FBF9F7;border:1px solid #EBE3DC;border-radius:11px;padding:8px 10px;font-size:12px;margin-top:6px}
+.att span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.file-row input[type=file]{flex:1;min-width:0;font-size:12px;color:#6B625B}
+.errbox{background:#FFF4F2;border:1px solid #F3D2CC;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12px;color:#9D3A2F;line-height:1.7}
+.errbox b{display:block;margin-bottom:3px}
+.success{text-align:center;padding:12px 6px 4px}
+.success .orb{width:74px;height:74px;border-radius:50%;margin:4px auto 0;background:radial-gradient(circle at 35% 30%,#E8FBF2,#C8F0DE);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 8px rgba(255,255,255,.55)}
+.success .orb svg{width:34px;height:34px;stroke:#1E916B;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.success h2{font-size:19px;margin-top:14px;justify-content:center}
+.success p{font-size:12.5px;color:#7C746D;line-height:1.75;margin-top:7px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(203,45,34,.25);border-top-color:#CB2D22;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.foot{text-align:center;font-size:10.5px;color:#A8A19A;line-height:1.7;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:rgba(34,28,25,.92);color:#fff;font-size:12.5px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .22s;z-index:99;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.group-title{font-size:11px;font-weight:800;color:#B05A4D;letter-spacing:1px;margin:16px 0 2px;display:flex;align-items:center;gap:7px}
+.group-title:after{content:"";flex:1;height:1px;background:#F1E7E2}
+.readonly-tag{font-size:11px;color:#8D857E;background:#F3EFEA;border-radius:999px;padding:3px 9px;margin-left:6px}
+@media (max-width:420px){.page{padding:12px 10px 36px}.hero h1{font-size:19px}.card{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><img class="logo" src="/assets/img/brand/dangan-icon.svg" alt="党案馆图标"><div><b>党案馆</b><small>信息采集 · 支部专属填报</small></div></div>
+  <div id="app"><div class="card"><div style="text-align:center;padding:26px 0;color:#8E8882;font-size:13px"><span class="spin"></span>正在读取填报信息…</div></div></div>
+  <div class="foot">本页仅用于本次采集任务；链接含支部令牌，请勿转发给其他支部人员。<br>如遇问题，请联系所在支部负责人或学院党务部。</div>
+</div>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var TOKEN = params.get('t') || '';
+  var STATE = { info:null, session:'', data:null, files:{}, submitting:false };
+
+  function esc(s){ return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){ var t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; document.body.appendChild(t); } t.textContent=msg; t.className='toast show'; clearTimeout(t._tm); t._tm=setTimeout(function(){ t.className='toast'; },2400); }
+  async function api(url, opts){
+    opts=opts||{};
+    var init={method:opts.method||'GET',headers:Object.assign({},opts.headers||{})};
+    if(opts.body!==undefined){ if(opts.raw){ init.body=opts.body; } else { init.headers['Content-Type']='application/json'; init.body=JSON.stringify(opts.body); } }
+    var res=await fetch(url,init); var j=null; try{ j=await res.json(); }catch(e){}
+    if(!res.ok||!j||!j.ok){ var e=new Error((j&&j.error&&j.error.message)||('请求失败（'+res.status+'）')); e.detail=j&&j.error?j.error.detail:null; e.code=j&&j.error?j.error.code:''; throw e; }
+    return j.data;
+  }
+
+  function renderFatal(msg){
+    $('app').innerHTML = '<div class="card"><div class="callout red"><b>无法打开填报页</b><br>' + esc(msg) + '</div><div class="sub" style="margin-top:10px">请向支部负责人确认链接是否为最新版本，或等待学院重新发布后重试。</div></div>';
+  }
+
+  function renderVerify(){
+    var info = STATE.info;
+    $('app').innerHTML = '' +
+      '<div class="hero">' +
+        '<span class="kicker">● 支部专属填报通道</span>' +
+        '<h1>' + esc(info.title) + '</h1>' +
+        '<div class="meta"><span>' + esc(info.college) + '</span><span>' + esc(info.branch) + '</span><span>截止 ' + esc(info.due_date) + '</span></div>' +
+        (info.description ? '<p class="desc">' + esc(info.description) + '</p>' : '') +
+      '</div>' +
+      '<div class="card">' +
+        '<h2><i>1</i>学号 + 姓名核验</h2>' +
+        '<div class="sub">只允许本次任务名单内、本支部的人员填报；不需要注册账号，核验通过后直接进入信息表单。</div>' +
+        (info.notice_text ? '<div class="callout amber">' + esc(info.notice_text) + '</div>' : '') +
+        '<div class="field"><label>学号 <em>*</em><small>档案号或本人学号均可</small></label><input id="vNo" type="text" autocomplete="off" placeholder="例如：DA2026-0001" value="' + esc(params.get('no')||'') + '"></div>' +
+        '<div class="field"><label>姓名 <em>*</em></label><input id="vName" type="text" autocomplete="name" placeholder="请输入本人姓名" value="' + esc(params.get('name')||'') + '"></div>' +
+        '<div id="vErr"></div>' +
+        '<div class="actions"><button class="btn primary wide" id="vBtn" type="button">核验并开始填报</button></div>' +
+      '</div>';
+    $('vBtn').addEventListener('click', doVerify);
+    ['vNo','vName'].forEach(function(id){ $(id).addEventListener('keydown', function(e){ if(e.key==='Enter') doVerify(); }); });
+  }
+
+  async function doVerify(){
+    var no = ($('vNo').value||'').trim(), name = ($('vName').value||'').trim();
+    var err = $('vErr');
+    err.innerHTML = '';
+    if(!no || !name){ err.innerHTML = '<div class="errbox">请填写学号和姓名后再核验。</div>'; return; }
+    var btn = $('vBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>正在核验…';
+    try{
+      var data = await api('/api/fill/verify', {method:'POST', body:{token:TOKEN, student_no:no, name:name}});
+      STATE.session = data.session_token; STATE.data = data;
+      renderForm();
+    }catch(e){
+      err.innerHTML = '<div class="errbox"><b>核验未通过</b>' + esc(e.message) + '</div>';
+      btn.disabled = false; btn.textContent = '核验并开始填报';
+    }
+  }
+
+  function fieldInput(f, val){
+    var k = f.key, v = val;
+    if(v === null || v === undefined) v = '';
+    if(typeof v === 'string' && v.indexOf('*') > -1){ v = ''; }
+    var req = f.required ? '<em>*</em>' : '';
+    var label = '<label>' + esc(f.label) + req + (f.max_len ? '<small>不超过 ' + esc(f.max_len) + ' 字</small>' : '') + '</label>';
+    if(f.type === 'select'){
+      var opts = (f.options||[]).map(function(o){ return '<option value="' + esc(o) + '"' + (String(v)===String(o)?' selected':'') + '>' + esc(o) + '</option>'; }).join('');
+      return '<div class="field" data-key="' + esc(k) + '">' + label + '<select data-f="' + esc(k) + '"><option value="">请选择</option>' + opts + '</select>' + (f.help ? '<div class="help">' + esc(f.help) + '</div>' : '') + '</div>';
+    }
+    if(f.type === 'multiselect'){
+      var arr = Array.isArray(v) ? v : [];
+      var boxes = (f.options||[]).map(function(o){ return '<label class="' + (arr.indexOf(o)>-1?'on':'') + '"><input type="checkbox" data-ms="' + esc(k) + '" value="' + esc(o) + '"' + (arr.indexOf(o)>-1?' checked':'') + '>' + esc(o) + '</label>'; }).join('');
+      return '<div class="field" data-key="' + esc(k) + '">' + label + '<div class="ms">' + (boxes || '<span class="help">暂无可选项</span>') + '</div>' + (f.help ? '<div class="help">' + esc(f.help) + '</div>' : '') + '</div>';
+    }
+    if(f.type === 'textarea'){
+      return '<div class="field" data-key="' + esc(k) + '">' + label + '<textarea data-f="' + esc(k) + '" placeholder="' + esc(f.placeholder||'') + '">' + esc(v) + '</textarea>' + (f.help ? '<div class="help">' + esc(f.help) + '</div>' : '') + '</div>';
+    }
+    if(f.type === 'attachment'){
+      var atts = (STATE.data.attachments||[]).filter(function(a){ return a.field_key === k; });
+      var list = atts.map(function(a){ return '<div class="att"><span>' + esc(a.original_name) + '</span><a href="/api/fill/attachment/' + a.id + '?session_token=' + encodeURIComponent(STATE.session) + '" target="_blank">查看</a></div>'; }).join('');
+      return '<div class="field" data-key="' + esc(k) + '" data-att="' + esc(k) + '">' + label + list +
+        '<div class="file-row"><input type="file" data-file="' + esc(k) + '" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.txt"><button class="btn soft" type="button" data-upload="' + esc(k) + '">上传附件</button></div>' +
+        '<div class="help">' + esc(f.help || '支持 PDF、图片、Word、Excel、TXT，单个不超过 10MB') + '</div></div>';
+    }
+    var typ = f.type === 'date' ? 'date' : (f.type === 'number' ? 'number' : (f.type === 'phone' ? 'tel' : 'text'));
+    return '<div class="field" data-key="' + esc(k) + '">' + label + '<input data-f="' + esc(k) + '" type="' + typ + '" value="' + esc(v) + '" placeholder="' + esc(f.placeholder || (f.type==='date'?'请选择日期':'请输入')) + '"' + (f.type==='phone'?' maxlength="11"':'') + (f.type==='number'?' step="1"':'') + '>' + (f.help ? '<div class="help">' + esc(f.help) + '</div>' : '') + '</div>';
+  }
+
+  function collectAnswers(){
+    var fields = (STATE.info && STATE.info.fields) || [];
+    var out = {};
+    fields.forEach(function(f){
+      if(f.type === 'attachment') return;
+      if(f.type === 'multiselect'){
+        var vals = [];
+        document.querySelectorAll('[data-ms="' + f.key + '"]:checked').forEach(function(c){ vals.push(c.value); });
+        out[f.key] = vals; return;
+      }
+      var el = document.querySelector('[data-f="' + f.key + '"]');
+      if(el){
+        var v = (el.value || '').trim();
+        if(f.type === 'phone' && v && /\*/.test(v)) v = '';
+        out[f.key] = v;
+      }
+    });
+    return out;
+  }
+
+  function renderReadonly(){
+    var d = STATE.data;
+    var reason = '';
+    if(d.target.status === '已收齐'){ reason = '你的答卷已被学院确认收齐，不能再修改。如需更正，请联系支部负责人或学院党务部退回。'; }
+    else if(d.target.status === '已提交' && !d.allow_resubmit){ reason = '你的答卷已提交，本次任务不允许自行修改；如需更正请联系支部负责人退回后再改。'; }
+    return '' +
+      '<div class="hero"><span class="kicker">● 支部专属填报</span><h1>' + esc(d.title) + '</h1>' +
+        '<div class="meta"><span>' + esc(d.college) + '</span><span>' + esc(d.branch) + '</span><span>截止 ' + esc(d.due_date) + '</span></div></div>' +
+      '<div class="card"><div class="success"><div class="orb"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></div>' +
+        '<h2>' + (d.target.status === '已收齐' ? '答卷已收齐' : '已提交') + '</h2>' +
+        '<p>' + esc(d.target.name) + '（' + esc(d.target.student_no) + '）· ' + esc(d.branch) + '<br>' + (d.submitted_at ? '提交时间：' + esc(String(d.submitted_at).replace('T',' ').slice(0,19)) : '') + '</p></div>' +
+        '<div class="callout amber" style="margin-top:12px">' + esc(reason) + '</div></div>';
+  }
+
+  function renderForm(){
+    var d = STATE.data, info = STATE.info || {};
+    if(d.readonly){ $('app').innerHTML = renderReadonly(); return; }
+    var fields = d.fields || [];
+    var groups = [];
+    fields.forEach(function(f){ var g = f.group || '基本信息'; if(groups.indexOf(g) === -1) groups.push(g); });
+    var html = '' +
+      '<div class="hero"><span class="kicker">● 已通过学号姓名核验</span><h1>' + esc(d.title) + '</h1>' +
+        '<div class="meta"><span>' + esc(d.college) + '</span><span>' + esc(d.branch) + '</span><span>截止 ' + esc(d.due_date) + '</span><span>' + esc(d.target.name) + ' · ' + esc(d.target.student_no) + '</span></div>' +
+        (d.notice_text ? '<p class="desc">' + esc(d.notice_text) + '</p>' : '') +
+      '</div>';
+    if(d.target.return_reason){
+      html += '<div class="callout red" style="margin-top:12px"><b>学院退回补正：</b>' + esc(d.target.return_reason) + '<br>请按退回说明修改后重新提交。</div>';
+    }
+    if(d.already_submitted && d.allow_resubmit){
+      html += '<div class="callout amber" style="margin-top:12px">本答卷已提交，你可以继续修改并重新提交；重新提交后支部需重新核对上交。</div>';
+    }
+    if(d.fields && d.fields.length){
+      html += '<div class="card"><h2><i>2</i>核对并补全信息' + (d.already_submitted?'<span class="readonly-tag">可修改重交</span>':'') + '</h2>' +
+        '<div class="sub">系统已按名册带出可预填的信息，只需要核对并修改有变化的栏目。带 <em style="color:#D93A2E;font-style:normal">*</em> 的为必填项，缺项无法提交。</div>';
+      groups.forEach(function(g){
+        var fs = fields.filter(function(f){ return (f.group || '基本信息') === g; });
+        html += '<div class="group-title">' + esc(g) + '</div>';
+        fs.forEach(function(f){ html += fieldInput(f, (d.answers||{})[f.key]); });
+      });
+      html += '<div id="fErr"></div>' +
+        '<div class="actions"><button class="btn soft" id="draftBtn" type="button">保存草稿</button><button class="btn primary" id="submitBtn" type="button">提交给支部</button></div>' +
+        '<div class="sub" style="margin-top:10px">提交即按系统规则自动校验：必填项、日期合法性、学号/手机号格式、下拉选项；不合格不能提交。</div></div>';
+    } else {
+      html += '<div class="card"><div class="callout amber">本次任务没有需要填写的字段。</div></div>';
+    }
+    html += '<div class="foot">提交后由支部核对上交、学院收齐并做规则校验；如需更正可联系支部负责人退回。</div>';
+    $('app').innerHTML = html;
+    bindForm();
+  }
+
+  function bindForm(){
+    document.querySelectorAll('[data-ms]').forEach(function(cb){
+      cb.addEventListener('change', function(){ var lb = cb.closest('label'); if(lb) lb.classList.toggle('on', cb.checked); });
+    });
+    var draftBtn = $('draftBtn'), submitBtn = $('submitBtn');
+    if(draftBtn) draftBtn.addEventListener('click', function(){ saveDraft(draftBtn); });
+    if(submitBtn) submitBtn.addEventListener('click', function(){ submitAll(submitBtn); });
+    document.querySelectorAll('[data-upload]').forEach(function(btn){
+      btn.addEventListener('click', function(){ uploadAttachment(btn.getAttribute('data-upload'), btn); });
+    });
+  }
+
+  function showErrors(errors, message){
+    var box = $('fErr'); if(!box){ toast(message||'操作失败'); return; }
+    var items = (errors||[]).map(function(e){ return '<div>· ' + esc(e.label || e.field || '') + '：' + esc(e.message || '') + '</div>'; }).join('');
+    box.innerHTML = '<div class="errbox"><b>' + esc(message || '校验未通过') + '</b>' + items + '</div>';
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  async function saveDraft(btn){
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>保存中…';
+    try{
+      var data = await api('/api/fill/draft', {method:'POST', body:{session_token:STATE.session, answers:collectAnswers()}});
+      STATE.data.answers = data.answers || collectAnswers();
+      $('fErr').innerHTML = '<div class="callout green">草稿已保存，可稍后继续填写；草稿不算已提交。</div>';
+      toast('草稿已保存');
+    }catch(e){ showErrors(e.detail && e.detail.errors, e.message); if(!e.detail) toast(e.message); }
+    finally{ btn.disabled = false; btn.textContent = '保存草稿'; }
+  }
+
+  async function submitAll(btn){
+    if(STATE.submitting) return;
+    STATE.submitting = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>正在提交…';
+    try{
+      var data = await api('/api/fill/submit', {method:'POST', body:{session_token:STATE.session, answers:collectAnswers()}});
+      STATE.data.already_submitted = true; STATE.data.target.status = '已提交';
+      STATE.data.submitted_at = data.submitted_at;
+      if(!STATE.data.allow_resubmit){ STATE.data.readonly = true; renderForm(); return; }
+      renderForm();
+      var box = $('fErr'); if(box){ box.innerHTML = '<div class="callout green"><b>已提交成功：</b>' + esc(data.submitted_at) + '。支部核对上交、学院收齐前如需更正，仍可修改后重新提交。</div>'; }
+      toast('已提交给支部');
+    }catch(e){ showErrors(e.detail && e.detail.errors, e.message); if(!e.detail) toast(e.message); }
+    finally{ STATE.submitting = false; btn.disabled = false; btn.textContent = '提交给支部'; }
+  }
+
+  async function uploadAttachment(key, btn){
+    var inp = document.querySelector('[data-file="' + key + '"]');
+    if(!inp || !inp.files || !inp.files[0]){ toast('请先选择要上传的文件'); return; }
+    var file = inp.files[0];
+    if(file.size > 10 * 1024 * 1024){ toast('单个附件不超过 10MB'); return; }
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>上传中…';
+    try{
+      var data = await api('/api/fill/attachment', { method:'POST', raw:true, body:file, headers:{
+        'x-fill-session': STATE.session, 'x-field-key': key,
+        'x-file-name': encodeURIComponent(file.name), 'x-file-type': file.type || ''
+      }});
+      STATE.data.attachments = STATE.data.attachments || [];
+      STATE.data.attachments.unshift(data);
+      STATE.data.answers = Object.assign({}, STATE.data.answers, collectAnswers());
+      renderForm();
+      var box = $('fErr'); if(box){ box.innerHTML = '<div class="callout green">附件已上传：' + esc(data.original_name) + '</div>'; }
+      toast('附件已上传');
+    }catch(e){ toast(e.message || '上传失败'); btn.disabled = false; btn.textContent = '上传附件'; }
+  }
+
+  async function boot(){
+    if(!TOKEN){ renderFatal('链接缺少访问令牌，请使用支部负责人提供的完整专属链接打开本页。'); return; }
+    try{
+      STATE.info = await api('/api/fill/info?t=' + encodeURIComponent(TOKEN));
+      renderVerify();
+    }catch(e){ renderFatal(e.message); }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

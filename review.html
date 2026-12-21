@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 审核中心</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+.rtips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px;flex:none}
+.rtip{display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 22px -24px rgba(60,40,30,.35)}
+.rtip i{flex:none;width:24px;height:24px;border-radius:50%;background:#FDECE9;color:#C92B22;font-style:normal;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rtip b{display:block;font-size:12px;font-weight:700;color:#25221F;line-height:1.4}
+.rtip small{display:block;font-size:10.5px;color:#8D8781;margin-top:1px;line-height:1.45}
+.rbar{display:flex;align-items:center;gap:8px;margin-top:11px;flex:none;flex-wrap:wrap}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips button{height:30px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #E7E0D9;font-size:11.5px;font-weight:600;color:#6E6761;transition:all .18s}
+.fchips button:hover{border-color:#E3B7B0;color:#C2352A}
+.fchips button.on{background:#25221F;color:#fff;border-color:#25221F}
+.rsearch{margin-left:auto;height:34px;border-radius:10px;background:#fff;border:1px solid #E7E0D9;display:flex;align-items:center;gap:6px;padding:0 10px;min-width:200px}
+.rsearch input{border:none;outline:none;background:transparent;font-family:inherit;font-size:11.5px;flex:1;min-width:0;color:#2B2D42}
+.rlist{flex:1;min-height:0;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:7px;padding-right:2px}
+.rtask{display:grid;grid-template-columns:36px minmax(120px,1.15fr) minmax(100px,.9fr) auto;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;cursor:pointer;transition:transform .22s var(--ease-land,#22c55e),box-shadow .22s,border-color .22s}
+.rtask:hover{transform:translateY(-1.5px);box-shadow:0 12px 24px -18px rgba(40,40,90,.35);border-color:#E3D9DA}
+.rtask.on{border-color:#F2B7B1;background:#FFFBF9;box-shadow:0 10px 22px -18px rgba(217,58,46,.4)}
+.rav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:800}
+.rnm b{display:block;font-size:13px;font-weight:700;color:#25221F}
+.rnm small{display:block;font-size:10.5px;color:#8D8781;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsub b{display:block;font-size:11.5px;font-weight:600;color:#4B4E63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsub small{display:block;font-size:10.5px;color:#9A938C;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step{font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.step.pending{background:#FFF2DE;color:#B06B10}
+.step.approved{background:#E4F6EF;color:#16795B}
+.step.returned{background:#FDECEA;color:#C92B22}
+.step.draft{background:#F0F1F7;color:#6E7186}
+.rempty{padding:34px 16px;text-align:center;border:1px dashed #E1DCD5;border-radius:16px;color:#8D8781;font-size:12px;background:#FBFBF9;line-height:1.9}
+.rempty b{display:block;color:#3B3632;font-size:13.5px;margin-bottom:4px}
+
+/* 右侧审核卡 */
+.rc.focus{border-color:#F4DDD9;box-shadow:0 12px 26px -22px rgba(217,58,46,.35)}
+.sel-name{font-size:15px;font-weight:800;color:#25221F}
+.sel-sub{margin-top:3px;font-size:10.5px;color:#8D8781;line-height:1.7}
+.sel-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rulebox{margin-top:10px;padding:10px 11px;border-radius:12px;background:#FAF9F7;border:1px solid #EFEAE4}
+.rulebox .rhead{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700}
+.rulebox.ok .rhead{color:#16795B}.rulebox.bad .rhead{color:#C92B22}.rulebox.warn .rhead{color:#B06B10}
+.rulebox ul{margin:7px 0 0;padding-left:16px;font-size:11px;color:#5B554F;line-height:1.7}
+.rulebox li{margin-top:2px}
+.rulebox li.block{color:#C92B22;font-weight:600}
+.rulebox .rtext{margin-top:6px}
+.rtext{margin-top:8px;font-size:11px;color:#8D8781;line-height:1.7}
+.rguide{padding:4px 0}
+.rguide b{display:block;font-size:13px;color:#25221F;margin-bottom:8px}
+.rguide div{font-size:11.5px;color:#6E6761;line-height:1.8;padding:7px 0;border-top:1px dashed #EFEAE4}
+.rguide div:first-of-type{border-top:none}
+textarea.rcomment{width:100%;margin-top:10px;min-height:68px;border:1px solid #E3DED8;border-radius:11px;padding:9px 10px;font-family:inherit;font-size:12px;color:#2B2D42;resize:vertical;outline:none;background:#FCFCFB}
+textarea.rcomment:focus{border-color:#EFB1AA;box-shadow:0 0 0 3px rgba(217,58,46,.08)}
+.ract{display:flex;gap:7px;margin-top:10px}
+.pbtn{flex:1;height:36px;border-radius:999px;background:linear-gradient(135deg,#EE5A45,#D23328);color:#fff;font-size:12px;font-weight:700;box-shadow:0 8px 16px -10px rgba(217,58,46,.65);transition:transform .22s var(--ease-land,#22c55e),opacity .2s}
+.pbtn:hover{transform:scale(.97)}
+.pbtn:active{transform:scale(.94)}
+.pbtn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.sbtn{height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #E5DED7;color:#5B554F;font-size:12px;font-weight:700;transition:transform .22s var(--ease-land,#22c55e)}
+.sbtn:hover{transform:scale(.97);background:#FAF9F7}
+.sbtn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.rhint{margin-top:8px;font-size:10.5px;color:#9A938C;line-height:1.65;min-height:17px}
+@media(max-width:1080px){.rtips{grid-template-columns:1fr}.rtask{grid-template-columns:36px 1fr auto}.rsub{display:none}.rsearch{min-width:160px}}
+@media(max-width:720px){
+  .rtips{gap:6px}.rtip{padding:8px 10px}.rtip small{display:none}
+  .rbar{gap:6px}.fchips{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  .fchips button{flex:none}.rsearch{margin-left:0;width:100%;min-width:0}
+  .rtask{grid-template-columns:32px 1fr auto;padding:10px}
+  .rav{width:30px;height:30px;font-size:11.5px}
+  .rmeta{font-size:10px}
+}
+</style>
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/assistant.css">
+<link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+<script src="assets/workspace.js?v=0.17.6" defer></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 审核中心</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/review"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>审核中心</h1>
+            <div class="sub">核对大家提交的信息：没问题点通过，有问题写原因退回。</div>
+          </div>
+          <div class="r"><span class="mav"><span>刘</span></span></div>
+        </div>
+
+        <div class="rtips" aria-label="审核中心怎么用">
+          <div class="rtip"><i>1</i><div><b>左边点一个人</b><small>只看「待审核」里列出的就行</small></div></div>
+          <div class="rtip"><i>2</i><div><b>看右边自动检查结果</b><small>没有红字提醒，就说明日期和要件没冲突</small></div></div>
+          <div class="rtip"><i>3</i><div><b>点通过，或写明原因退回</b><small>退回后学生可以改完重新提交</small></div></div>
+        </div>
+
+        <div class="rbar">
+          <div class="fchips" id="revFilters" role="tablist" aria-label="筛选审核任务"></div>
+          <label class="rsearch"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8D8781" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="revSearch" type="search" placeholder="搜姓名 / 档案号 / 班级" aria-label="搜索人员"></label>
+        </div>
+        <div class="rlist thin" id="revList"></div>
+      </main>
+
+      <aside class="right">
+        <div class="rc focus" id="taskCard">
+          <div class="rc-hd"><b>审核操作</b><span class="tag" id="selTag">看这里</span></div>
+          <div id="selBody" style="margin-top:8px"></div>
+          <div id="actionArea">
+            <textarea class="rcomment" id="revComment" placeholder="如果要退回，请在这里写清楚要改哪里（至少 2 个字）" aria-label="退回原因"></textarea>
+            <div class="ract">
+              <button class="pbtn" id="approveBtn" type="button" disabled>通过</button>
+              <button class="sbtn" id="returnBtn" type="button" disabled>退回修改</button>
+            </div>
+          </div>
+          <div class="rhint" id="actionHint">先看左边有没有待审核的人。</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},2400);}
+  var AV=['#E85B4A','#E9943A','#3E9E93','#6E6BD8','#C75B9B','#4B86D9'];
+  function avc(name){var s=0;for(var i=0;i<(name||'').length;i++)s+=name.charCodeAt(i);return AV[s%AV.length];}
+  function api(url,opts){
+    return fetch(url,Object.assign({credentials:'same-origin'},opts||{})).then(function(r){
+      if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname);throw new Error('401');}
+      return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};});
+    });
+  }
+  function fmtAt(s){return (s||'').replace('T',' ').slice(5,16);}
+  var state={data:null,filter:'pending',q:'',selected:null,rule:null,task:null,ruleErr:'',busy:false};
+
+  function isPending(st){return ['已提交','干事一审','部长二审','书记终审'].indexOf(st)>=0;}
+
+  function loadReview(keep){
+    return api('/api/review').then(function(res){
+      if(!res.ok){toast((res.j.error&&res.j.error.message)||'审核任务读取失败');return;}
+      state.data=res.j.data;
+      var d=state.data;
+      var navP=$('#navRevPending'); if(navP) navP.textContent=d.pending;
+      var navT=$('#navPersons'); if(navT) navT.textContent=d.total;
+      var an=$('#alertNote'); if(an) an.textContent='待审 '+d.pending+' 人 · 已通过 '+d.approved+' 人 · 已退回 '+d.returned+' 人。';
+      var ab=$('#alertBar'); if(ab) ab.style.width=Math.max(6,Math.round(d.approved*100/(d.total||1)))+'%';
+      var as=$('#alertSub'); if(as) as.textContent='我的角色：'+(d.role_label||'—');
+      renderFilters(); renderList();
+      if(keep && state.selected){
+        var still=d.tasks.filter(function(x){return x.student_no===state.selected;})[0];
+        if(still){selectTask(still.student_no,true);}else{state.selected=null;state.task=null;state.rule=null;renderSide();}
+      }else{
+        var vis=visibleTasks();
+        if(vis.length){selectTask(vis[0].student_no,true);}else{state.selected=null;state.task=null;state.rule=null;renderSide();}
+      }
+    }).catch(function(){});
+  }
+
+  function counts(){
+    var d=state.data||{},c=d.counts||{};
+    return {
+      pending:(c['已提交']||0)+(c['干事一审']||0)+(c['部长二审']||0)+(c['书记终审']||0),
+      archived:c['已归档']||0, returned:c['退回']||0, draft:c['草稿']||0
+    };
+  }
+
+  function renderFilters(){
+    var c=counts();
+    var fs=[['pending','待审核 '+c.pending],['archived','已通过 '+c.archived],['returned','已退回 '+c.returned],['draft','未提交 '+c.draft]];
+    $('#revFilters').innerHTML=fs.map(function(x){
+      return '<button type="button" data-f="'+x[0]+'" class="'+(state.filter===x[0]?'on':'')+'" role="tab" aria-selected="'+(state.filter===x[0])+'">'+x[1]+'</button>';
+    }).join('');
+    $('#revFilters').querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){
+        state.filter=b.getAttribute('data-f');
+        renderFilters(); renderList();
+        var vis=visibleTasks();
+        if(vis.length){selectTask(vis[0].student_no,true);}
+        else{state.selected=null;state.task=null;state.rule=null;renderSide();}
+      };
+    });
+  }
+
+  function visibleTasks(){
+    if(!state.data) return [];
+    return state.data.tasks.filter(function(t){
+      if(state.filter==='pending' && !isPending(t.status)) return false;
+      if(state.filter==='archived' && t.status!=='已归档') return false;
+      if(state.filter==='returned' && t.status!=='退回') return false;
+      if(state.filter==='draft' && t.status!=='草稿') return false;
+      if(state.q){var k=(t.name+' '+t.student_no+' '+(t.class_name||'')+' '+(t.branch||'')).toLowerCase(); if(k.indexOf(state.q.toLowerCase())===-1) return false;}
+      return true;
+    });
+  }
+
+  function statusBadge(t){
+    if(isPending(t.status)) return '<span class="step pending">待审核</span>';
+    if(t.status==='已归档') return '<span class="step approved">已通过</span>';
+    if(t.status==='退回') return '<span class="step returned">已退回</span>';
+    return '<span class="step draft">未提交</span>';
+  }
+
+  function renderList(){
+    var list=visibleTasks();
+    var box=$('#revList');
+    if(!list.length){
+      var tips={
+        pending:'现在没有待审核的人。<br>学生提交后会自动出现在这里，不用一直盯着。',
+        archived:'还没有已通过的人员。',
+        returned:'还没有被退回的人员。',
+        draft:'没有未提交的人员。'
+      };
+      var head=state.q?'没有找到符合条件的人':'';
+      box.innerHTML='<div class="rempty">'+(head?('<b>'+head+'</b>换个名字或档案号试试。'):('<b>'+(state.filter==='pending'?'可以歇一会儿':'这里暂时是空的')+'</b>'+tips[state.filter]))+'</div>';
+      return;
+    }
+    box.innerHTML=list.slice(0,200).map(function(t){
+      var sub=(state.filter==='pending')?'待审核':(state.filter==='returned'?'已退回':(state.filter==='draft'?'未提交':'已通过'));
+      return '<div class="rtask'+(state.selected===t.student_no?' on':'')+'" data-no="'+esc(t.student_no)+'" tabindex="0" role="button" aria-label="审核 '+esc(t.name)+'">'
+        +'<span class="rav" style="background:'+avc(t.name)+'">'+esc((t.name||'—').slice(0,1))+'</span>'
+        +'<div class="rnm"><b>'+esc(t.name)+' <span style="font-weight:500;font-size:10.5px;color:#9A938C">'+esc(t.student_no)+'</span></b><small>'+esc(t.class_name||'—')+' · '+esc(t.stage||'')+'</small></div>'
+        +'<div class="rsub"><b>'+esc(t.branch||'—')+'</b><small>'+(t.submitted_at?('提交于 '+fmtAt(t.submitted_at)):'还没有提交记录')+'</small></div>'
+        +'<div style="text-align:right"><span class="step '+ (isPending(t.status)?'pending':(t.status==='已归档'?'approved':(t.status==='退回'?'returned':'draft'))) +'">'+sub+'</span></div>'
+        +'</div>';
+    }).join('');
+    box.querySelectorAll('.rtask').forEach(function(el){
+      el.onclick=function(){selectTask(el.getAttribute('data-no'),false,true);};
+      el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectTask(el.getAttribute('data-no'),false,true);}};
+    });
+  }
+
+  function selectTask(no, silent, jump){
+    var t=(state.data.tasks||[]).filter(function(x){return x.student_no===no;})[0];
+    if(!t) return;
+    state.selected=no; state.task=t; state.rule=null; state.ruleErr='';
+    renderList(); renderSide();
+    api('/api/rules/check/'+encodeURIComponent(no)).then(function(res){
+      if(state.selected!==no) return;
+      if(res.ok){state.rule=res.j.data;}else{state.ruleErr=(res.j.error&&res.j.error.message)||'自动检查暂时不可用';}
+      renderSide();
+    }).catch(function(){});
+    if(jump && window.innerWidth<=900 && (t.can_approve||t.can_return)){
+      setTimeout(function(){var card=$('#taskCard'); if(card&&card.scrollIntoView) card.scrollIntoView({block:'center',behavior:'smooth'});},80);
+    }else if(!silent){
+      var el=$('#revList').querySelector('.rtask.on'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }
+  }
+
+  function renderSide(){
+    var t=state.task, box=$('#selBody');
+    var ab=$('#approveBtn'), rb=$('#returnBtn'), hint=$('#actionHint'), tag=$('#selTag'), area=$('#actionArea');
+    if(!t){
+      box.innerHTML='<div class="rguide"><b>审核其实就三步</b>'
+        +'<div>① 在左边「待审核」里点一个人</div>'
+        +'<div>② 这里会自动检查材料有没有缺项</div>'
+        +'<div>③ 没问题点「通过」；有问题写原因再点「退回修改」</div></div>';
+      area.style.display='none';
+      ab.disabled=true; rb.disabled=true; ab.textContent='通过';
+      hint.textContent='不急，现在没有要处理的人。';
+      tag.textContent='看这里';
+      return;
+    }
+    area.style.display=(t.can_approve||t.can_return)?'block':'none';
+    var html='<div class="sel-name">'+esc(t.name)+' <span style="font-weight:500;font-size:10.5px;color:#9A938C">'+esc(t.student_no)+'</span></div>'
+      +'<div class="sel-sub">'+esc(t.stage||'')+' · '+esc(t.branch||'—')+'<br>'+(t.submitted_at?('提交于 '+esc(fmtAt(t.submitted_at))):'尚未提交')+'</div>'
+      +'<div class="sel-row">'+statusBadge(t)+'</div>';
+    if(t.comment){html+='<div class="rtext">上次退回原因：'+esc(t.comment)+'</div>';}
+    html+='<div class="rulebox" id="ruleBox">';
+    if(state.rule){
+      var s=state.rule.summary||{};
+      var blockers=(state.rule.blockers||[]);
+      var warns=(state.rule.reminders||[]);
+      if(blockers.length){
+        html+='<div class="rhead" style="color:#C92B22">有 '+blockers.length+' 处必须先改</div><ul>'
+          +blockers.slice(0,5).map(function(x){return '<li class="block">'+esc(x.name)+'：'+esc(x.message)+'</li>';}).join('')
+          +'</ul>';
+      }else if(warns.length){
+        html+='<div class="rhead" style="color:#B06B10">系统检查通过，有 '+warns.length+' 条提醒</div><ul>'
+          +warns.slice(0,4).map(function(x){return '<li>'+esc(x.name)+'：'+esc(x.message)+'</li>';}).join('')
+          +'</ul><div class="rtext">没有硬性缺项；确认一下提醒内容即可。</div>';
+      }else{
+        html+='<div class="rhead" style="color:#16795B">系统自动检查未发现异常</div><div class="rtext">日期和要件没有冲突；请再核对一下学生提交的内容。</div>';
+      }
+    }else if(state.ruleErr){
+      html+='<div class="rtext" style="color:#C92B22">'+esc(state.ruleErr)+'</div>';
+    }else{
+      html+='<div class="rtext">正在自动检查材料…</div>';
+    }
+    html+='</div>';
+    box.innerHTML=html;
+
+    var canApprove=!!t.can_approve && t.status!=='已归档' && !state.busy;
+    var canReturn=!!t.can_return && !state.busy;
+    ab.disabled=!canApprove; rb.disabled=!canReturn; ab.textContent='通过';
+    if(t.status==='已归档'){
+      tag.textContent='已通过';
+      hint.textContent='这位同学已经审核通过，记录已锁定。';
+    }else if(isPending(t.status)){
+      if(canApprove){
+        tag.textContent='待你处理';
+        hint.textContent='核对没问题就点「通过」；需要改就写原因再点「退回修改」。';
+      }else{
+        tag.textContent='等下一环节';
+        hint.textContent='当前环节由 '+(t.allowed_role_labels||[]).join('、')+' 处理，你这边先查看。';
+      }
+    }else if(t.status==='退回'){
+      tag.textContent='已退回';
+      hint.textContent='已退回给本人修改，改好后重新提交会再回到这里。';
+    }else{
+      tag.textContent='未提交';
+      hint.textContent='这位同学还没提交，提交后才会进入待审核。';
+    }
+  }
+
+  function doAction(kind){
+    var t=state.task; if(!t||state.busy) return;
+    var comment=($('#revComment').value||'').trim();
+    if(kind==='return' && comment.length<2){toast('退回修改时，请写清楚要改哪里（至少 2 个字）');$('#revComment').focus();return;}
+    if(kind==='approve' && !confirm('确认「'+t.name+'」的信息没问题，点击通过？')) return;
+    state.busy=true; renderSide();
+    var url='/api/review/'+encodeURIComponent(t.student_no)+(kind==='approve'?'/approve':'/return');
+    api(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_version:t.version,comment:comment})}).then(function(res){
+      state.busy=false;
+      if(res.ok){
+        $('#revComment').value='';
+        toast(kind==='approve'?'已通过':'已退回，学生可以修改后重新提交');
+        loadReview(false);
+      }else{
+        toast((res.j.error&&res.j.error.message)||'操作没有成功，请重试');
+        renderSide();
+      }
+    }).catch(function(){state.busy=false;renderSide();toast('网络有点慢，请再试一次');});
+  }
+
+  $('#revSearch').addEventListener('input',function(){
+    state.q=this.value||'';
+    renderList();
+    var vis=visibleTasks();
+    if(state.selected && !vis.some(function(x){return x.student_no===state.selected;})){
+      state.selected=null;state.task=null;state.rule=null;renderSide();
+    }
+  });
+  $('#approveBtn').addEventListener('click',function(){doAction('approve');});
+  $('#returnBtn').addEventListener('click',function(){doAction('return');});
+
+  renderSide();
+  loadReview(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="wsp-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21">
+<title>党枢 · 账号与组织</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<link rel="stylesheet" href="assets/workspace.css?v=0.17.6">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page wsp-page">
+  <div class="win">
+    <div class="chrome"><div class="d"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">党枢 · 账号与组织</div></div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/accounts"></aside>
+      <main class="main">
+        <div class="mhead">
+          <div><h1>账号与组织</h1><p class="sub">五类角色一人一号、支部绑定与初始密码一次性发放；组织树维护学院—支部—班级。</p></div>
+          <div class="r"><span class="w-badge gray" id="roleTag">读取权限中</span><button class="w-btn primary" id="newAccBtn" data-cap="manage" type="button">＋ 新建账号</button></div>
+        </div>
+        <div class="w-tabs" id="accTabs">
+          <div class="w-tab on" data-tab="accounts">账号管理</div>
+          <div class="w-tab" data-tab="org">组织架构</div>
+          <div class="w-tab" data-tab="matrix">角色权限矩阵</div>
+        </div>
+        <section id="tabAccounts">
+          <div class="w-card" style="padding:12px 14px"><div class="w-inline">
+            <div class="w-seg" id="accSeg"><button type="button" data-r="" class="on">全部</button><button type="button" data-r="coordinator">统筹管理员</button><button type="button" data-r="branch_committee">支委</button><button type="button" data-r="teacher">教师党员</button><button type="button" data-r="statistician">统计组</button><button type="button" data-r="student">普通学生</button></div>
+            <input class="w-input" id="accSearch" placeholder="搜索账号、姓名、部门…" style="max-width:220px;margin-left:auto">
+          </div></div>
+          <div id="accList"><div class="w-empty"><span class="w-spin"></span>加载中…</div></div>
+        </section>
+        <section id="tabOrg" hidden>
+          <div class="w-card">
+            <div class="w-card-hd"><h3>组织树</h3><span class="hint" id="orgHint"></span><div class="right"><button class="w-btn soft sm" id="addOrgBtn" data-cap="manage" type="button">＋ 新增支部或班级</button></div></div>
+            <div class="w-inline" style="margin-bottom:8px"><input class="w-input" id="orgSearch" placeholder="搜索支部、班级名称或编码…" style="max-width:280px"><button class="w-btn sm" id="orgSearchBtn" type="button">搜索</button></div>
+            <div id="orgResult"></div>
+            <div id="orgTree"><div class="w-empty">加载中…</div></div>
+          </div>
+        </section>
+        <section id="tabMatrix" hidden><div id="matrixList"></div></section>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/controls.js?v=0.17.6"></script>
+<script src="assets/accounts.js?v=0.17.6"></script>
+</body>
+</html>

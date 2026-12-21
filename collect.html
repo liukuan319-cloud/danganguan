@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 台账补录</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+/* 四格数字 */
+.kpis{flex:none;margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px 11px;position:relative;overflow:hidden;box-shadow:0 10px 22px -20px rgba(40,40,90,.34)}
+.kpi:after{content:"";position:absolute;right:-26px;top:-30px;width:86px;height:86px;border-radius:50%;opacity:.5}
+.kpi.k1:after{background:radial-gradient(closest-side,rgba(217,58,46,.22),rgba(217,58,46,0))}
+.kpi.k2:after{background:radial-gradient(closest-side,rgba(47,167,160,.22),rgba(47,167,160,0))}
+.kpi.k3:after{background:radial-gradient(closest-side,rgba(124,92,224,.20),rgba(124,92,224,0))}
+.kpi.k4:after{background:radial-gradient(closest-side,rgba(240,162,74,.22),rgba(240,162,74,0))}
+.kpi small{font-size:10.5px;color:#8D90A4;letter-spacing:.4px}
+.kpi b{display:block;margin-top:6px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:27px;line-height:1;color:#1B1C2B}
+.kpi b i{font-style:normal;font-family:"NotoSansSC",sans-serif;font-size:12px;color:#8D90A4;margin-left:3px}
+.kpi p{margin-top:6px;font-size:10.5px;color:#9A9DAF}
+.kpi p em{font-style:normal;font-weight:700;color:#C23429}
+
+/* 工具栏 */
+.tools{flex:none;margin-top:12px;display:flex;align-items:center;gap:8px}
+.stages{display:flex;gap:5px;min-width:0;flex-wrap:nowrap}
+.stages button{height:28px;border-radius:999px;padding:0 11px;font-size:11px;color:#6A6D82;background:#fff;border:1px solid #E8E8F2;white-space:nowrap;transition:all .16s}
+.stages button:hover{color:#C23429;border-color:#F3CDC7}
+.stages button.on{background:#FDECEA;border-color:#F6D2CC;color:#C92B22;font-weight:700}
+.tools .sp{margin-left:auto;display:flex;align-items:center;gap:7px}
+.sel{height:29px;border-radius:9px;border:1px solid #E6E6F0;background:#fff;font-family:inherit;font-size:11px;color:#4F5268;padding:0 8px;outline:none;max-width:150px}
+.ghost{height:29px;border-radius:999px;padding:0 11px;border:1px solid #E6E6F0;background:#fff;font-size:11px;font-weight:600;color:#5C5F75;display:flex;align-items:center;gap:5px;transition:all .16s}
+.ghost:hover{color:#C92B22;border-color:#F3CDC7;background:#FFF7F5}
+.ghost svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* 待备字段 */
+.taskwrap{flex:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 14px 12px;box-shadow:0 12px 26px -22px rgba(40,40,90,.36)}
+.tw-hd{display:flex;align-items:center}
+.tw-hd b{font-size:13px;font-weight:700;color:#1B1C2B;letter-spacing:.4px}
+.tw-hd span{margin-left:7px;font-size:10.5px;color:#9A9DAF}
+.tw-hd .cnt{margin-left:auto;font-size:10.5px;font-weight:700;color:#6E52D9;background:#F3F1FD;border-radius:999px;padding:3px 8px}
+.tasks{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.task{border:1px solid #F0F0F7;background:#FAFAFD;border-radius:11px;padding:9px 10px 8px;min-width:0;transition:all .16s;cursor:pointer}
+.task:hover{border-color:#E4DFF6;background:#F8F6FE}
+.task .tl{display:flex;align-items:center;gap:5px}
+.task .tl b{font-size:11px;font-weight:700;color:#2C2E44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .tl em{font-style:normal;margin-left:auto;font-family:Georgia,serif;font-size:13px;color:#6E52D9;flex:none}
+.task p{margin-top:4px;font-size:10.5px;color:#9699AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .bar{margin-top:6px;height:3px;border-radius:3px;background:#EFEFF6;overflow:hidden}
+.task .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#B7A8F6,#7C5CE0)}
+
+/* 人员清单 */
+.list{flex:1;min-height:0;margin-top:11px;background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px -22px rgba(40,40,90,.34)}
+.lhd,.lrow{display:grid;grid-template-columns:34px 1fr 92px 74px 96px 86px 66px;gap:10px;align-items:center;padding:0 14px}
+.lhd{flex:none;height:31px;background:#FAFAFD;border-bottom:1px solid #F1F1F7;font-size:10.5px;color:#9A9DAF;letter-spacing:.4px}
+.lbody{flex:1;min-height:0;overflow-y:auto}
+.lrow{min-height:52px;border-bottom:1px solid #F4F4F9;cursor:pointer;transition:background .14s}
+.lrow:hover{background:#FCFBFE}
+.lrow .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff}
+.lrow .nm b{display:block;font-size:12px;font-weight:700;color:#23243A}
+.lrow .nm small{display:block;margin-top:2px;font-size:10.5px;color:#9A9DAF}
+.lrow .st{font-size:10.5px;color:#5E6175}
+.lrow .num{font-family:Georgia,serif;font-size:14px;color:#2A2B3D}
+.lrow .num small{font-family:"NotoSansSC",sans-serif;font-size:10.5px;color:#9A9DAF;margin-left:2px}
+.pct{display:flex;align-items:center;gap:5px}
+.pct .pb{width:44px;height:4px;border-radius:3px;background:#EFEFF6;overflow:hidden}
+.pct .pb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5FC3B4,#1E9C74)}
+.pct .pb i.low{background:linear-gradient(90deg,#F2B36A,#D98A24)}
+.pct b{font-size:10.5px;font-weight:700;color:#4E5268}
+.act{justify-self:end}
+.mini{height:24px;border-radius:999px;padding:0 10px;border:1px solid #E6E6F0;background:#fff;font-size:10.5px;font-weight:600;color:#5C5F75}
+.mini:hover{border-color:#F3CDC7;color:#C92B22;background:#FFF7F5}
+.mini.pri{background:#D93A2E;border-color:#D93A2E;color:#fff}
+.mini.pri:hover{background:#C92B22;border-color:#C92B22;color:#fff}
+.listfoot{flex:none;height:30px;display:flex;align-items:center;padding:0 14px;border-top:1px solid #F1F1F7;background:#FCFCFE;font-size:10.5px;color:#9A9DAF}
+.listfoot span{margin-left:auto}
+
+/* 右列 */
+.bars{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.brow .bt{display:flex;align-items:center;font-size:10.5px;color:#5E6175}
+.brow .bt b{margin-left:auto;font-family:Georgia,serif;font-size:12px;font-weight:400;color:#2A2B3D}
+.brow .bb{margin-top:4px;height:5px;border-radius:3px;background:#F0F0F7;overflow:hidden}
+.brow .bb i{display:block;height:100%;border-radius:3px}
+.note{margin-top:9px;font-size:10.5px;color:#A0A3B6;line-height:1.65}
+.recent{margin-top:8px;display:flex;flex-direction:column;gap:0}
+.rline{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid #F3F3F8}
+.rline:first-child{border-top:none}
+.rline .rd{width:5px;height:5px;border-radius:50%;background:#D96A5E;margin-top:5px;flex:none}
+.rline .rt{min-width:0}
+.rline .rt b{display:block;font-size:10.5px;font-weight:600;color:#3A3C50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rline .rt small{display:block;margin-top:2px;font-size:10.5px;color:#A0A3B6}
+
+/* 抽屉 */
+.mask{position:fixed;inset:0;background:rgba(24,26,42,.24);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:452px;background:#fff;box-shadow:-18px 0 48px -26px rgba(20,22,44,.42);z-index:61;
+        transform:translateX(24px);opacity:0;pointer-events:none;transition:all .22s;display:flex;flex-direction:column}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.dr-hd{flex:none;padding:16px 18px 13px;border-bottom:1px solid #F0F0F7;display:flex;align-items:center;gap:10px}
+.dr-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,#FFB05C,#E8812B);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.dr-hd .dt b{display:block;font-size:15px;font-weight:800;color:#1B1C2B}
+.dr-hd .dt small{display:block;margin-top:3px;font-size:10.5px;color:#8D90A4}
+.dr-x{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#F5F5FA;display:flex;align-items:center;justify-content:center}
+.dr-x svg{width:13px;height:13px;stroke:#6E7186;fill:none;stroke-width:2;stroke-linecap:round}
+.dr-body{flex:1;min-height:0;overflow-y:auto;padding:14px 18px 62px}
+.dr-sec{margin-top:14px}
+.dr-sec:first-child{margin-top:0}
+.dr-sec h5{display:flex;align-items:center;font-size:10.5px;font-weight:700;color:#8D90A4;letter-spacing:.6px}
+.dr-sec h5 em{font-style:normal;margin-left:7px;font-size:10.5px;font-weight:600;color:#B7A8F6;background:#F6F4FE;border-radius:5px;padding:1px 5px}
+.grid2{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fld{min-width:0}
+.fld.full{grid-column:1/3}
+.fld label{display:block;font-size:10.5px;color:#9A9DAF;margin-bottom:4px;letter-spacing:.3px}
+.fld .ro{padding:7px 9px;border-radius:9px;background:#F7F7FB;border:1px solid #EFEFF6;font-size:11px;color:#3A3C50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld input,.fld select{width:100%;height:32px;border-radius:9px;border:1px solid #E4E4EF;background:#fff;padding:0 9px;font-family:inherit;font-size:11px;color:#2A2B3D;outline:none;transition:border-color .16s,box-shadow .16s}
+.fld input:focus,.fld select:focus{border-color:#E7A39B;box-shadow:0 0 0 3px rgba(217,58,46,.08)}
+.fld input.filled{border-color:#CFE9E1;background:#FAFEFC}
+.fld .hint{margin-top:3px;font-size:10.5px;color:#B0B3C4}
+.dr-foot{flex:none;padding:12px 18px 14px;border-top:1px solid #F0F0F7;display:flex;align-items:center;gap:8px;background:#FCFCFE}
+.dr-foot .tip{font-size:10.5px;color:#9A9DAF;line-height:1.5;max-width:210px}
+.savebtn{margin-left:auto;height:34px;border-radius:999px;padding:0 18px;background:linear-gradient(180deg,#E84B3E,#CB2D22);color:#fff;font-size:12px;font-weight:700;
+         box-shadow:0 9px 18px -10px rgba(217,58,46,.7);display:flex;align-items:center;gap:6px}
+.savebtn:disabled{opacity:.5;cursor:default}
+.cancelbtn{height:34px;border-radius:999px;padding:0 14px;border:1px solid #E6E6F0;background:#fff;font-size:11.5px;color:#5C5F75}
+.task.on{border-color:#7C5CE0;background:#F4F1FE;box-shadow:0 0 0 3px rgba(124,92,224,.10)}
+.task.on .tl b{color:#5B43CF}
+.task.on .tl em{color:#5B43CF}
+.task:active{transform:scale(.985)}
+.tw-hd .tclear{margin-left:8px;border:none;background:#F3F1FD;color:#6E52D9;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;cursor:pointer;font-family:inherit;transition:background .18s,transform .2s var(--ease-spring)}
+.tw-hd .tclear:hover{background:#E8E2FC;transform:translateY(-1px)}
+.tw-hd .tclear[hidden]{display:none}
+.dr-foot .tip{flex:1;max-width:none}
+#submitReviewBtn{background:#1B1C2B;color:#fff;border:none;font-weight:700;white-space:nowrap}
+#submitReviewBtn:disabled{opacity:.42;cursor:not-allowed}
+.savebtn{white-space:nowrap;padding:0 14px}
+
+.nextbox{margin-top:10px;border:1px solid #EFEFF6;border-radius:11px;background:#FAFAFD;padding:9px 10px}
+.nextbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#6C6F85}
+.nextbox summary::-webkit-details-marker{display:none}
+.nextbox summary:before{content:"▸";font-size:10px;color:#9A9DB0;transition:transform .2s}
+.nextbox[open] summary:before{transform:rotate(90deg)}
+.nextbox summary em{font-style:normal;margin-left:auto;font-size:9.5px;font-weight:600;color:#9A9DB0;background:#F0F0F6;border-radius:999px;padding:2px 7px}
+.nextbox .next-tip{margin-top:6px;font-size:10px;color:#9A9DB0;line-height:1.55}
+.curbox{margin-top:8px}
+</style><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/assistant.css"><link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 台账补录</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/collect"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>台账补录</h1>
+            <div class="sub">缺什么补什么：点任意一行开始补录，补齐后直接提交审核。</div>
+          </div>
+          <div class="r">
+            <button class="ghost" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m8 11 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>导出缺项清单</button>
+            <span class="mav"><span>刘</span></span>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi k1"><small>在册人员</small><b id="kPersons">—<i>人</i></b><p id="kPersonsSub">—</p></div>
+          <div class="kpi k2"><small>当前阶段信息完整率</small><b id="kFill">—<i>%</i></b><p id="kFillSub">—</p></div>
+          <div class="kpi k3"><small>当前阶段缺项</small><b id="kNext">—<i>项</i></b><p id="kNextSub">—</p></div>
+          <div class="kpi k4"><small>待审核</small><b id="kReview">—<i>人</i></b><p id="kReviewSub">—</p></div>
+        </div>
+
+        <div class="tools">
+          <div class="stages" id="stageChips"></div>
+          <div class="sp">
+            <select class="sel" id="branchSel"><option value="">全部支部</option></select>
+            <select class="sel" id="statusSel"><option value="">全部状态</option></select>
+          </div>
+        </div>
+
+        <div class="taskwrap">
+          <div class="tw-hd">
+            <b>当前阶段缺项字段</b><span>按人数排序，显示前 8 · 点卡片只看缺这项的人</span>
+            <span class="cnt" id="taskCnt">—</span>
+            <button class="tclear" id="taskClear" type="button" hidden>清除字段筛选 ×</button>
+          </div>
+          <div class="tasks" id="tasks"></div>
+        </div>
+
+        <div class="list">
+          <div class="lhd"><span></span><span>人员</span><span>阶段</span><span>完整度</span><span>当前阶段缺项</span><span>状态</span><span style="text-align:right">补录</span></div>
+          <div class="lbody thin" id="rows"></div>
+          <div class="listfoot"><span id="listNote">—</span></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="drawer" id="drawer">
+  <div class="dr-hd">
+    <div class="dr-av" id="drAv">—</div>
+    <div class="dt"><b id="drName">—</b><small id="drMeta">—</small></div>
+    <button class="dr-x" id="drClose" type="button" aria-label="关闭" title="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dr-body thin" id="drBody"></div>
+  <div class="dr-foot">
+    <div class="tip">保存后留痕并升版本。</div>
+    <button class="cancelbtn" id="drCancel" type="button">取消</button>
+    <button class="cancelbtn" id="submitReviewBtn" type="button">提交审核</button>
+    <button class="savebtn" id="saveBtn" type="button">保存补录</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script>
+(function(){
+  var state={stage:'',branch:'',status:'',q:'',taskField:'',data:null,person:null,dirty:{}};
+  var $=function(s){return document.querySelector(s);};
+  var AV=['#F2695C','#F0A24A','#4FB5AE','#6E8FE8','#8B75E0','#E97C9A'];
+  function av(name){var c=0;for(var i=0;i<name.length;i++)c+=name.charCodeAt(i);return AV[c%AV.length];}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+  function fmtDate(s){if(!s)return '—';var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?m[1]+'.'+m[2]+'.'+m[3]:s;}
+
+  function load(after){
+    var p=new URLSearchParams();
+    if(state.stage)p.set('stage',state.stage);
+    if(state.branch)p.set('branch',state.branch);
+    if(state.status)p.set('status',state.status);
+    if(state.q)p.set('q',state.q);
+    fetch('/api/collect/overview?'+p.toString()).then(function(r){return r.json();}).then(function(j){
+      if(!j.ok){toast('读取失败，请稍后再试');return;}
+      state.data=j.data;render();
+      if(typeof after==='function'){after();return;}
+      if(!state.booted){
+        state.booted=true;
+        var no=new URLSearchParams(location.search).get('no');
+        if(no)setTimeout(function(){openDrawer(no);},140);
+      }
+    }).catch(function(){toast('连不上本地服务');});
+  }
+
+  function render(){
+    var d=state.data,t=d.totals;
+    $('#kPersons').innerHTML=t.persons+'<i>人</i>';
+    $('#kPersonsSub').textContent=t.branches+' 个支部 · 当前筛选 '+t.visible+' 人';
+    $('#kFill').innerHTML=t.fill_rate+'<i>%</i>';
+    $('#kFillSub').textContent='当前阶段字段已齐 '+t.persons_complete+' 人';
+    $('#kNext').innerHTML=t.missing_items+'<i>项</i>';
+    var gapPersons=(typeof t.persons_gap==='number')?t.persons_gap:Math.max(0,t.persons-t.persons_complete);
+    $('#kNextSub').textContent='涉及 '+gapPersons+' 人 · 补齐即可提交审核';
+    var pend=(t.review['待审核']||0)+(t.review['审核中']||0);
+    $('#kReview').innerHTML=pend+'<i>人</i>';
+    $('#kReviewSub').textContent='待审核 '+(t.review['待审核']||0)+' · 审核中 '+(t.review['审核中']||0);
+    $('#navGap').textContent=t.missing_items;
+    $('#navPersons').textContent=t.persons;
+
+    $('#alertNote').textContent='当前阶段缺 '+t.missing_items+' 项；下一阶段提前备 '+t.next_items+' 项只作选填提醒。';
+    $('#alertBar').style.width=Math.max(6,t.fill_rate)+'%';
+    $('#alertSub').textContent='完整率 '+t.fill_rate+'%';
+
+    // 阶段筛选
+    var chips='<button class="'+(state.stage===''?'on':'')+'" data-s="">全部 '+t.persons+'</button>';
+    t.stage_rows.forEach(function(s){
+      chips+='<button class="'+(state.stage===s.stage?'on':'')+'" data-s="'+esc(s.stage)+'">'+esc(s.stage)+' '+s.persons+'</button>';
+    });
+    $('#stageChips').innerHTML=chips;
+    $('#stageChips').querySelectorAll('button').forEach(function(b){
+      b.onclick=function(){state.stage=b.getAttribute('data-s');state.taskField='';load();};
+    });
+
+    // 当前阶段缺项字段：点卡片只看缺该字段的人员，再点一次取消
+    var activeTask=null;
+    if(state.taskField){
+      activeTask=d.tasks.filter(function(x){return x.field===state.taskField;})[0]||null;
+      if(!activeTask) state.taskField='';
+    }
+    $('#taskCnt').textContent=d.tasks.length+' 个字段'+(state.taskField?' · 已筛 1 项':'');
+    var taskClear=$('#taskClear');
+    if(taskClear){
+      taskClear.hidden=!state.taskField;
+      taskClear.textContent=activeTask?('清除字段筛选：'+activeTask.label+' ×'):'清除字段筛选 ×';
+      taskClear.onclick=function(){ state.taskField=''; toast('已清除字段筛选，显示全部人员'); render(); };
+    }
+    if(!d.tasks.length){
+      $('#tasks').innerHTML='<div class="empty-note" style="grid-column:1/5">当前筛选下没有缺项，全部已齐。</div>';
+    }else{
+      var max=d.tasks[0].count||1;
+      $('#tasks').innerHTML=d.tasks.slice(0,8).map(function(x){
+        var on=state.taskField===x.field;
+        return '<div class="task'+(on?' on':'')+'" data-field="'+esc(x.field)+'" role="button" tabindex="0" aria-pressed="'+(on?'true':'false')+'" title="点击只看缺「'+esc(x.label)+'」的人员">'
+          +'<div class="tl"><b>'+esc(x.label)+'</b><em>'+x.count+'</em></div>'
+          +'<p>'+esc(x.stage)+' · '+esc(x.sample.join('、'))+(x.count>x.sample.length?' 等':'')+'</p>'
+          +'<div class="bar"><i style="width:'+Math.max(10,Math.round(x.count*100/max))+'%"></i></div></div>';
+      }).join('');
+      $('#tasks').querySelectorAll('.task').forEach(function(el){
+        function toggleTask(){
+          var f=el.getAttribute('data-field');
+          state.taskField=(state.taskField===f?'':f);
+          var t=state.taskField?d.tasks.filter(function(x){return x.field===state.taskField;})[0]:null;
+          toast(state.taskField?('只看缺「'+(t?t.label:state.taskField)+'」的人员'):'已显示全部人员');
+          render();
+        }
+        el.addEventListener('click',toggleTask);
+        el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleTask(); } });
+      });
+    }
+
+    // 人员（若选了缺项字段，只保留当前阶段缺该字段的人）
+    var people=d.gaps.filter(function(p){
+      if(!state.taskField) return true;
+      return (p.missing||[]).some(function(m){return m.field===state.taskField;});
+    });
+    if(!people.length){
+      $('#rows').innerHTML='<div class="empty-note" style="margin:14px">'+(state.taskField?'没有缺「'+esc(activeTask?activeTask.label:state.taskField)+'」的人员。':'没有符合条件的人员。')+'</div>';
+    }else{
+      $('#rows').innerHTML=people.map(function(p){
+        var low=p.completeness<100;
+        return '<div class="lrow" data-no="'+esc(p.student_no)+'">'
+          +'<span class="av" style="background:'+av(p.name)+'">'+esc(p.name.slice(0,1))+'</span>'
+          +'<div class="nm"><b>'+esc(p.name)+'</b><small>'+esc(p.student_no)+' · '+esc(p.class_name||'')+'</small></div>'
+          +'<div class="st">'+esc(p.stage)+'</div>'
+          +'<div class="pct"><span class="pb"><i class="'+(low?'low':'')+'" style="width:'+p.completeness+'%"></i></span><b>'+p.completeness+'%</b></div>'
+          +'<div class="num">'+p.missing_count+'<small>项</small></div>'
+          +'<div><span class="tg '+(p.status_label==='待审核'?'gold':p.status_label==='审核中'?'violet':p.status_label==='已归档'?'gray':p.status_label==='需修改'?'red':'blue')+'">'+esc(p.status_label)+'</span></div>'
+          +'<div class="act"><button class="mini '+(p.missing_count>0?'pri':'')+'">补录</button></div>'
+          +'</div>';
+      }).join('');
+      $('#rows').querySelectorAll('.lrow').forEach(function(el){
+        el.onclick=function(){openDrawer(el.getAttribute('data-no'));};
+      });
+    }
+    $('#listNote').textContent='共 '+people.length+' 人'+(activeTask?' · 仅看缺「'+activeTask.label+'」的人员':'')+' · 点任意一行打开补录 · 截止日与口径以支部通知为准';
+
+    // 下拉
+    if($('#branchSel').options.length<=1){
+      d.branches.forEach(function(b){var o=document.createElement('option');o.value=b;o.textContent=b;$('#branchSel').appendChild(o);});
+      d.statuses.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;$('#statusSel').appendChild(o);});
+    }
+  }
+
+  function findPerson(no){
+    if(!state.data) return null;
+    return state.data.gaps.filter(function(x){return x.student_no===no;})[0]||null;
+  }
+
+  function dirtyKeys(){
+    return Object.keys(state.dirty).filter(function(k){return state.dirty[k]!=='';});
+  }
+
+  function openDrawer(no){
+    if(!state.data)return;
+    var p=findPerson(no);
+    if(!p)return;
+    state.person=p;state.dirty={};state.locked=!!p.locked;
+    $('#drAv').textContent=p.name.slice(0,1);
+    $('#drName').textContent=p.name;
+    $('#drMeta').textContent=p.student_no+' · '+p.stage+' · '+p.class_name;
+    var body='';
+    if(state.locked){
+      body+='<div class="dr-sec"><div class="empty-note" style="border-style:solid;background:#FFF7F2;border-color:#F6D7CF;color:#9B453C">该人员已提交审核，暂时不能修改；如果被退回，会自动解锁，可以重新补录。</div></div>';
+    }
+    body+='<div class="dr-sec"><h5>规则自动校验</h5><div class="empty-note" id="ruleBox">正在校验该人员的日期与要件…</div></div>';
+    body+='<div class="dr-sec"><h5>已确认信息</h5><div class="grid2">'
+      +'<div class="fld"><label>所属支部</label><div class="ro">'+esc(p.branch)+'</div></div>'
+      +'<div class="fld"><label>当前状态</label><div class="ro">'+esc(p.status_label)+'</div></div>'
+      +'</div></div>';
+    if(p.missing_count>0){
+      body+='<div class="dr-sec"><h5>当前阶段缺项 <em>必补 '+p.missing_count+' 项</em></h5><div class="grid2 curbox">'
+        +p.missing.map(function(m){return fieldHtml(m,'cur');}).join('')+'</div></div>';
+    }else{
+      body+='<div class="dr-sec"><div class="empty-note" style="border-style:solid;background:#F4FBF8;border-color:#D8EFE7;color:#1C7D60">当前阶段字段已齐，可以直接点右下角「提交审核」。</div></div>';
+    }
+    if(!state.locked && p.next_missing_count>0){
+      body+='<details class="nextbox"><summary>下一阶段提前备（选填）<em>'+p.next_missing_count+' 项 · 不算缺项</em></summary>'
+        +'<div class="next-tip">这些字段到「'+esc(p.next_stage||'下一阶段')+'」才用到，现在不补也能直接提交审核。</div>'
+        +'<div class="grid2">'+p.next_missing.map(function(m){return fieldHtml(m,'next');}).join('')+'</div></details>';
+    }
+    $('#drBody').innerHTML=body;
+    var saveBtn=$('#saveBtn'), subBtn=$('#submitReviewBtn');
+    if(state.locked){
+      $('#drBody').querySelectorAll('input').forEach(function(inp){inp.disabled=true;inp.placeholder='已锁定，暂不可改';});
+      saveBtn.disabled=true;
+    }else{
+      $('#drBody').querySelectorAll('input').forEach(function(inp){
+        inp.oninput=function(){
+          state.dirty[inp.getAttribute('data-field')]=inp.value;
+          inp.classList.toggle('filled', !!inp.value);
+          saveBtn.disabled=!dirtyKeys().length;
+        };
+      });
+      saveBtn.disabled=true;
+    }
+    saveBtn.style.display=state.locked?'none':'';
+    saveBtn.textContent='保存补录';
+    if(subBtn){
+      subBtn.style.display=state.locked?'none':'';
+      subBtn.disabled=false;
+      subBtn.title='已填的缺项会先自动保存，再提交审核；未补完会提示还缺几项';
+      subBtn.textContent='提交审核';
+    }
+    var tip=document.querySelector('.dr-foot .tip');
+    if(tip) tip.textContent=state.locked?'已锁定：审核中不可改。':'直接点「提交审核」会先自动保存已填内容；只想暂存可点「保存补录」。';
+    $('#drawer').classList.add('on');$('#mask').classList.add('on');
+    fetch('/api/rules/check/'+encodeURIComponent(p.student_no)).then(function(r){return r.json();}).then(function(j){
+      var box=$('#ruleBox'); if(!box)return;
+      if(state.person!==p)return;
+      if(!j.ok){box.textContent='规则校验暂时不可用';return;}
+      var d=j.data,s=d.summary;
+      var html='<div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tg '+((s.blocking>0)?'red':'teal')+'">阻断 '+s.blocking+'</span><span class="tg '+(s.reminders>0?'gold':'gray')+'">提醒 '+s.reminders+'</span><span class="tg gray">通过 '+s.passed+'</span><span class="tg violet">人工核对 '+s.manual+'</span></div>';
+      var show=(d.blockers||[]).concat(d.reminders||[]);
+      if(show.length){
+        html+='<div style="margin-top:6px;font-size:10.5px;line-height:1.65;color:#5B5E74">'+show.slice(0,4).map(function(x){
+          return '<div style="'+(x.blocking?'color:#C92B22;font-weight:600':'')+'">'+esc(x.rule_id)+'：'+esc(x.message)+(x.blocking?'':'（仅提醒）')+'</div>';
+        }).join('')+'</div>';
+      }else{
+        html+='<div style="margin-top:6px;font-size:10.5px;color:#5B5E74">已签规则校验通过；还有 '+s.manual+' 条人工核对规则需线下确认。</div>';
+      }
+      box.style.borderStyle='solid';box.style.background='#FAFAFD';box.style.borderColor='#EFEFF6';box.style.color='';box.innerHTML=html;
+    }).catch(function(){var box=$('#ruleBox'); if(box) box.textContent='规则校验暂时不可用';});
+  }
+
+  function saveDirtyFields(){
+    return new Promise(function(resolve,reject){
+      var keys=dirtyKeys();
+      if(!keys.length){resolve(0);return;}
+      var i=0;
+      function step(){
+        if(i>=keys.length){resolve(keys.length);return;}
+        var f=keys[i];
+        fetch('/api/collect/update',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({student_no:state.person.student_no,field:f,value:state.dirty[f]})})
+          .then(function(r){return r.json();}).then(function(j){
+            if(!j.ok){reject(new Error((j.error&&j.error.message)||'保存失败'));return;}
+            i++;step();
+          }).catch(function(){reject(new Error('保存失败，请检查本地服务'));});
+      }
+      step();
+    });
+  }
+
+  function submitReview(){
+    if(!state.person||state.submitting)return;
+    var no=state.person.student_no;
+    var btn=$('#submitReviewBtn'); if(!btn)return;
+    state.submitting=true; btn.disabled=true; btn.textContent='提交中…';
+    var savedN=0;
+    saveDirtyFields().then(function(n){
+      savedN=n;
+      return new Promise(function(resolve,reject){
+        load(function(){
+          var np=findPerson(no);
+          if(!np){reject(new Error('没有找到该人员，请刷新后重试'));return;}
+          state.person=np;
+          if(np.missing_count>0){
+            openDrawer(no);
+            toast((savedN>0?('已保存 '+savedN+' 项，'):'')+'当前阶段还缺 '+np.missing_count+' 项必填，补齐后再点提交审核');
+            resolve(null);return;
+          }
+          fetch('/api/review/'+encodeURIComponent(no)+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_version:np.version})})
+          .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(res){
+            if(!res.ok||!res.j.ok){reject(new Error((res.j.error&&res.j.error.message)||'提交失败'));return;}
+            resolve(res.j.data||{});
+          }).catch(function(){reject(new Error('网络异常，请稍后重试'));});
+        });
+      });
+    }).then(function(data){
+      state.submitting=false; btn.disabled=false; btn.textContent='提交审核';
+      if(!data)return;
+      toast('已提交审核并锁定，进入「'+(data.step_label||data.status||'待审核')+'」');
+      closeDrawer(); state.dirty={}; load();
+    }).catch(function(err){
+      state.submitting=false; btn.disabled=false; btn.textContent='提交审核';
+      toast((err&&err.message)||'网络异常，请稍后重试');
+    });
+  }
+
+  function fieldHtml(m,kind){
+    var DATES={apply_date:1,talk_date:1,recommend_date:1,activist_date:1,filing_date:1,committee_date:1,superior_agree_date:1,training_start:1,training_end:1,pre_review_date:1,congress_date:1,superior_talk_date:1,admission_approval_date:1,oath_date:1,regular_apply_date:1,regular_congress_date:1,regular_approval_date:1};
+    var isDate=!!DATES[m.field];
+    return '<div class="fld"><label>'+esc(m.label)+'</label>'
+      +'<input data-field="'+esc(m.field)+'" '+(isDate?'type="date"':'type="text"')+' placeholder="'+(isDate?'选择日期':'填写内容')+'">'
+      +'</div>';
+  }
+
+  function closeDrawer(){$('#drawer').classList.remove('on');$('#mask').classList.remove('on');}
+  $('#mask').addEventListener('click',closeDrawer);
+  $('#drClose').addEventListener('click',closeDrawer);
+  $('#drCancel').addEventListener('click',closeDrawer);
+  $('#submitReviewBtn').addEventListener('click',submitReview);
+  $('#saveBtn').addEventListener('click',saveDrawer);
+
+  function saveDrawer(){
+    if(!state.person||state.saving)return;
+    var no=state.person.student_no;
+    var keys=dirtyKeys();
+    if(!keys.length){toast('还没有填写内容');return;}
+    var btn=$('#saveBtn');btn.disabled=true;btn.textContent='保存中…';state.saving=true;
+    saveDirtyFields().then(function(n){
+      state.saving=false;btn.textContent='保存补录';state.dirty={};
+      load(function(){
+        openDrawer(no);
+        toast('已保存 '+n+' 项并留痕，可继续补录或直接提交审核');
+      });
+    }).catch(function(err){
+      state.saving=false;btn.textContent='保存补录';btn.disabled=false;
+      toast((err&&err.message)||'保存失败，请检查本地服务');
+    });
+  }
+
+  $('#q').addEventListener('input',function(){clearTimeout(window._qt);window._qt=setTimeout(function(){state.q=this.value.trim();state.taskField='';load();}.bind(this),260);});
+  $('#branchSel').onchange=function(){state.branch=this.value;state.taskField='';load();};
+  $('#statusSel').onchange=function(){state.status=this.value;state.taskField='';load();};
+  $('#exportBtn').onclick=function(){
+    if(!state.data)return;
+    var p=new URLSearchParams();
+    if(state.stage)p.set('stage',state.stage);
+    if(state.branch)p.set('branch',state.branch);
+    if(state.status)p.set('status',state.status);
+    if(state.q)p.set('q',state.q);
+    var n=state.data.gaps.length;
+    fetch('/api/export/collect.xlsx?'+p.toString()).then(function(r){
+      if(!r.ok)throw new Error('bad');
+      return r.blob();
+    }).then(function(blob){
+      var d=new Date(),tag=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='采集缺项清单_'+tag+'.xlsx';a.click();URL.revokeObjectURL(a.href);
+      toast('已导出当前筛选的 '+n+' 人（Excel）');
+    }).catch(function(){toast('导出失败，请稍后重试');});
+  };
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+  load();
+})();
+</script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</body></html>

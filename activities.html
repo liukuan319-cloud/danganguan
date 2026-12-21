@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="wsp-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21">
+<title>党枢 · 活动与红色资源</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<link rel="stylesheet" href="assets/workspace.css?v=0.17.6">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page wsp-page">
+  <div class="win">
+    <div class="chrome"><div class="d"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><div class="url">党枢 · 活动与红色资源</div></div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/activities"></aside>
+      <main class="main">
+        <div class="mhead">
+          <div><h1>活动与红色资源</h1><p class="sub">党建活动、志愿服务、培训与党会：发布 → 报名 → 签到 → 活动记录 → 一键写入培养考察；内置闽西红色资源库。</p></div>
+          <div class="r"><span class="w-badge gray" id="actRole">读取权限中</span><button class="w-btn primary" id="newActBtn" type="button">＋ 新建党建活动</button></div>
+        </div>
+        <div class="w-tabs" id="actTabs">
+          <div class="w-tab on" data-tab="acts">党建活动</div>
+          <div class="w-tab" data-tab="reds">闽西红色资源库</div>
+        </div>
+        <section id="tabActs">
+          <div class="w-stats" id="actStats"></div>
+          <div class="w-card" style="padding:12px 14px"><div class="w-inline">
+            <div class="w-seg" id="actStatusSeg"><button type="button" data-st="" class="on">全部</button><button type="button" data-st="已发布">已发布</button><button type="button" data-st="报名截止">报名截止</button><button type="button" data-st="进行中">进行中</button><button type="button" data-st="已结束">已结束</button><button type="button" data-st="草稿">草稿</button></div>
+            <input class="w-input" id="actSearch" placeholder="搜索活动名称、主题、地点…" style="max-width:230px;margin-left:auto">
+          </div></div>
+          <div id="actList"><div class="w-empty"><span class="w-spin"></span>加载中…</div></div>
+        </section>
+        <section id="tabReds" hidden>
+          <div class="w-card" style="padding:12px 14px"><div class="w-inline">
+            <input class="w-input" id="redQ" placeholder="搜索红色资源：古田、才溪、长汀、永定、长征…" style="max-width:280px">
+            <button class="w-btn primary sm" id="redGo" type="button">搜索</button>
+            <button class="w-btn sm" id="redClear" type="button">清空筛选</button>
+          </div><div class="w-chips" id="redTags" style="margin-top:8px"></div></div>
+          <div id="redList"><div class="w-empty"><span class="w-spin"></span>加载中…</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/controls.js?v=0.17.6"></script>
+<script src="assets/activities.js?v=0.17.6"></script>
+</body>
+</html>

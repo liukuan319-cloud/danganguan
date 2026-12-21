@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 名册</title>
+<link rel="stylesheet" href="assets/shell.css?v=0.17.6">
+<style>
+.tabs{flex:none;margin-top:13px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #E7E8F0}
+#stageTabs{flex:1 1 auto;min-width:0;overflow-x:auto;display:flex;align-items:center;gap:15px;scrollbar-width:none}
+#stageTabs::-webkit-scrollbar{display:none}
+#stageTabs button{position:relative;padding:0 0 11px;font-size:12px;color:#7B7E92;letter-spacing:.2px;background:none;border:none;white-space:nowrap;flex:none;cursor:pointer}
+#stageTabs button b{font-family:Georgia,serif;font-weight:400;color:#B0B3C4;margin-left:4px;font-size:11px}
+#stageTabs button.on{color:#D23429;font-weight:700}
+#stageTabs button.on b{color:#C92B22}
+#stageTabs button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#D93A2E}
+.tabs .sp{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;padding-bottom:8px}
+.sel{height:28px;border-radius:8px;border:1px solid #E6E6F0;background:#fff;font-family:inherit;font-size:10.5px;color:#4F5268;padding:0 8px;outline:none;max-width:132px}
+.ghost{height:28px;border-radius:999px;padding:0 11px;border:1px solid #E6E6F0;background:#fff;font-size:10.5px;font-weight:600;color:#5C5F75;display:flex;align-items:center;gap:5px;white-space:nowrap;flex:none}
+.ghost:hover{color:#C92B22;border-color:#F3CDC7;background:#FFF7F5}
+.ghost svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.table{flex:1;min-height:0;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px -22px rgba(40,40,90,.34)}
+.thead,.trow{display:grid;grid-template-columns:36px 1fr 96px 108px 84px 96px 84px;gap:10px;align-items:center;padding:0 14px}
+.thead{flex:none;height:32px;background:#FAFAFD;border-bottom:1px solid #F1F1F7;font-size:10.5px;color:#9A9DAF;letter-spacing:.4px}
+.tbody{flex:1;min-height:0;overflow-y:auto}
+.trow{min-height:54px;border-bottom:1px solid #F4F4F9;cursor:pointer;transition:background .14s}
+.trow:hover{background:#FCFBFE}
+.trow .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff}
+.trow .nm b{display:block;font-size:12px;font-weight:700;color:#23243A}
+.trow .nm small{display:block;margin-top:2px;font-size:10.5px;color:#9A9DAF}
+.trow .cell{font-size:10.5px;color:#5E6175;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .cell small{display:block;margin-top:2px;font-size:10.5px;color:#A4A7BA}
+.pct{display:flex;align-items:center;gap:5px}
+.pct .pb{width:40px;height:4px;border-radius:3px;background:#EFEFF6;overflow:hidden}
+.pct .pb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5FC3B4,#1E9C74)}
+.pct .pb i.low{background:linear-gradient(90deg,#F2B36A,#D98A24)}
+.pct b{font-size:10.5px;font-weight:700;color:#4E5268}
+.tfoot{flex:none;height:30px;display:flex;align-items:center;padding:0 14px;border-top:1px solid #F1F1F7;background:#FCFCFE;font-size:10.5px;color:#9A9DAF}
+.tfoot span{margin-left:auto}
+
+/* 右侧 */
+.dwrap{display:flex;justify-content:center;margin:12px 0 10px;position:relative}
+.donut{width:132px;height:132px;border-radius:50%;position:relative}
+.donut:after{content:"";position:absolute;inset:22px;background:#fff;border-radius:50%}
+.din{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+.din b{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px;line-height:1;color:#1B1C2B}
+.din small{margin-top:4px;font-size:10.5px;color:#8D90A4;letter-spacing:1px}
+.lg{display:flex;align-items:center;padding:5px 0;font-size:10.5px;color:#66697E}
+.lg i{width:7px;height:7px;border-radius:50%;margin-right:7px;display:block}
+.lg b{margin-left:auto;font-size:10.5px;font-weight:700;color:#2A2B3D}
+.cls{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.clrow{display:flex;align-items:center;font-size:10.5px;color:#5E6175}
+.clrow b{margin-left:auto;font-family:Georgia,serif;font-size:11px;font-weight:400;color:#2A2B3D}
+.clrow .cb{width:56px;height:3px;border-radius:3px;background:#F0F0F7;margin-left:8px;overflow:hidden}
+.clrow .cb i{display:block;height:100%;background:linear-gradient(90deg,#A9B7F0,#5B79D8)}
+.recent{margin-top:6px;max-height:150px;overflow-y:auto}
+.rline{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid #F3F3F8}
+.rline:first-child{border-top:none}
+.rline .rd{width:5px;height:5px;border-radius:50%;background:#7C6CE0;margin-top:5px;flex:none}
+.rline .rt b{display:block;font-size:10.5px;font-weight:600;color:#3A3C50}
+.rline .rt small{display:block;margin-top:2px;font-size:10.5px;color:#A0A3B6}
+
+/* 详情抽屉 */
+.mask{position:fixed;inset:0;background:rgba(24,26,42,.24);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:486px;background:#fff;box-shadow:-18px 0 48px -26px rgba(20,22,44,.42);z-index:61;
+        transform:translateX(26px);opacity:0;pointer-events:none;transition:all .22s;display:flex;flex-direction:column}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.dr-hd{flex:none;padding:16px 18px 13px;border-bottom:1px solid #F0F0F7;display:flex;align-items:center;gap:10px}
+.dr-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#FFB05C,#E8812B);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.dr-hd .dt b{display:block;font-size:15.5px;font-weight:800;color:#1B1C2B}
+.dr-hd .dt small{display:block;margin-top:3px;font-size:10.5px;color:#8D90A4}
+.dr-x{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#F5F5FA;display:flex;align-items:center;justify-content:center}
+.dr-x svg{width:13px;height:13px;stroke:#6E7186;fill:none;stroke-width:2;stroke-linecap:round}
+.dr-body{flex:1;min-height:0;overflow-y:auto;padding:14px 18px 20px}
+.sum{display:flex;gap:8px;margin-bottom:6px}
+.sumc{flex:1;border-radius:11px;background:#FAFAFD;border:1px solid #F0F0F7;padding:8px 9px}
+.sumc small{display:block;font-size:10.5px;color:#A0A3B6}
+.sumc b{display:block;margin-top:3px;font-size:12px;color:#2A2B3D}
+.sumc b em{font-style:normal;font-family:Georgia,serif;font-weight:400;font-size:16px;margin-right:2px}
+.sec{margin-top:14px}
+.sec h5{display:flex;align-items:center;font-size:10.5px;font-weight:700;color:#8D90A4;letter-spacing:.6px}
+.sec h5 .tagline{margin-left:7px;font-size:10.5px;font-weight:700;color:#C92B22;background:#FDECEA;border-radius:5px;padding:1px 5px}
+.sec h5 .tagline.nx{color:#6E52D9;background:#F3F1FD}
+.kv{margin-top:7px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kv .it{padding:7px 9px;border-radius:9px;background:#FAFAFD;border:1px solid #F1F1F7;min-width:0}
+.kv .it small{display:block;font-size:10.5px;color:#A4A7BA}
+.kv .it b{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:#2C2E44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv .it b.miss{color:#C0C2D2;font-weight:600}
+.kv .it.full{grid-column:1/3}
+.trail{margin-top:6px}
+.trline{display:flex;gap:8px;padding:6px 0;border-top:1px solid #F3F3F8;font-size:10.5px;color:#7C7F94}
+.trline:first-child{border-top:none}
+.trline .tt{flex:none;width:92px;color:#A0A3B6}
+.trline .tx{min-width:0;word-break:break-all}
+.dr-foot{flex:none;padding:12px 18px 13px;border-top:1px solid #F0F0F7;display:flex;align-items:center;gap:8px;background:#FCFCFE}
+.dr-foot .tip{font-size:10.5px;color:#9A9DAF}
+.dr-foot a{margin-left:auto;height:32px;border-radius:999px;padding:0 14px;background:#D93A2E;color:#fff;font-size:11.5px;font-weight:700;text-decoration:none;display:flex;align-items:center}
+.dr-foot .sec2{height:32px;border-radius:999px;padding:0 13px;border:1px solid #E6E6F0;background:#fff;font-size:11px;color:#5C5F75;display:flex;align-items:center;text-decoration:none}
+</style><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/assistant.css"><link rel="stylesheet" href="assets/responsive.css"><link rel="stylesheet" href="assets/controls.css?v=0.17.6">
+</head>
+<body>
+<div class="page">
+  <div class="f f1"></div><div class="f f2"></div><div class="f f3"></div><div class="f f4"></div>
+  <div class="win">
+    <div class="chrome">
+      <div class="d"><i style="background:#F26B5E"></i><i style="background:#F2BE4E"></i><i style="background:#4CC38A"></i></div>
+      <div class="url">党案馆 · 名册</div>
+    </div>
+    <div class="app">
+      <aside class="side" id="side" data-active="/roster"></aside>
+
+      <main class="main">
+        <div class="mhead">
+          <div>
+            <h1>名册</h1>
+            <div class="sub">一人一条底账：阶段、日期、完整度、变更留痕，点开就能看全。</div>
+          </div>
+          <div class="r"><span class="mav"><span>刘</span></span></div>
+        </div>
+
+        <div class="tabs">
+          <div id="stageTabs"></div>
+          <div class="sp">
+            <select class="sel" id="branchSel"><option value="">全部支部</option></select>
+            <select class="sel" id="classSel"><option value="">全部班级</option></select>
+            <button class="ghost" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m8 11 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>导出名册</button>
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="thead"><span></span><span>姓名 / 档案号</span><span>阶段</span><span>班级</span><span>申请日期</span><span>最近节点</span><span style="text-align:right">完整度</span></div>
+          <div class="tbody thin" id="rows"></div>
+          <div class="tfoot"><span id="footNote">—</span></div>
+        </div>
+      </main>
+
+      <aside class="right">
+        <div class="rc">
+          <div class="rc-hd"><b>阶段结构</b><span class="tag">在册</span></div>
+          <div class="dwrap">
+            <div class="donut" id="donut"><div class="din"><b id="dTotal">24</b><small>在册人员</small></div></div>
+          </div>
+          <div id="legend"></div>
+        </div>
+        <div class="rc">
+          <div class="rc-hd"><b>班级分布</b><span class="tag">人</span></div>
+          <div class="cls" id="classes"></div>
+        </div>
+        <div class="rc" style="flex:1;min-height:0;display:flex;flex-direction:column">
+          <div class="rc-hd"><b>变更轨迹</b><span class="tag" id="trailCnt">0 条</span></div>
+          <div class="recent thin" id="recent" style="max-height:none;flex:1"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="dr-hd">
+    <div class="dr-av" id="drAv">—</div>
+    <div class="dt"><b id="drName">—</b><small id="drMeta">—</small></div>
+    <button class="dr-x" type="button" aria-label="关闭" title="关闭" onclick="closeDrawer()"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dr-body thin" id="drBody"></div>
+  <div class="dr-foot">
+    <div class="tip" id="drTip">—</div>
+    <a class="sec2" id="drMaterials" href="/materials">去生成党建活动</a>
+    <a id="drCollect" href="/collect">去补录</a>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/workspace.js?v=0.17.6"></script>
+<script>
+(function(){
+  var state={stage:'',branch:'',klass:'',q:'',data:null};
+  var $=function(s){return document.querySelector(s);};
+  var AV=['#F2695C','#F0A24A','#4FB5AE','#6E8FE8','#8B75E0','#E97C9A'];
+  var STAGE_COLORS=['#D93A2E','#F08A3C','#E0A93B','#2FA7A0','#7C5CE0'];
+  function av(n){var c=0;for(var i=0;i<n.length;i++)c+=n.charCodeAt(i);return AV[c%AV.length];}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1900);}
+  function fmt(s){if(!s)return '—';var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?m[1]+'.'+m[2]+'.'+m[3]:s;}
+
+  function load(){
+    var p=new URLSearchParams();
+    if(state.stage)p.set('stage',state.stage);
+    if(state.branch)p.set('branch',state.branch);
+    if(state.q)p.set('q',state.q);
+    fetch('/api/roster?'+p.toString()).then(function(r){return r.json();}).then(function(j){
+      if(!j.ok){toast('读取失败');return;}
+      state.data=j.data;render();
+      if(!state.booted){
+        state.booted=true;
+        var no=new URLSearchParams(location.search).get('no');
+        if(no)setTimeout(function(){openDrawer(no);},140);
+      }
+    }).catch(function(){toast('连不上本地服务');});
+  }
+
+  function render(){
+    var d=state.data,t=d.totals;
+    $('#navPersons').textContent=t.persons;
+    $('#dTotal').textContent=t.persons;
+    $('#alertNote').textContent=t.persons+' 人在册，'+d.classes.length+' 个班级，五个阶段各归其位。';
+    $('#alertBar').style.width=Math.max(6,Math.round((t.stages['正式党员']||0)*100/(t.persons||1)))+'%';
+    $('#alertSub').textContent='正式党员 '+(t.stages['正式党员']||0)+' 人';
+
+    // tabs
+    var tabs='<button class="'+(state.stage===''?'on':'')+'" data-s="">全部<b>'+t.persons+'</b></button>';
+    d.stage_order.forEach(function(s){
+      tabs+='<button class="'+(state.stage===s?'on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'<b>'+(t.stages[s]||0)+'</b></button>';
+    });
+    $('#stageTabs').innerHTML=tabs;
+    $('#stageTabs').querySelectorAll('button[data-s]').forEach(function(b){
+      b.onclick=function(){state.stage=b.getAttribute('data-s');load();};
+    });
+    bindControls();
+
+    // rows
+    var rows=d.rows.filter(function(r){return !state.klass||r.class_name===state.klass;});
+    if(!rows.length){$('#rows').innerHTML='<div class="empty-note" style="margin:14px">没有符合条件的人员。</div>';}
+    else{
+      $('#rows').innerHTML=rows.map(function(r){
+        var node=r.stage==='入党申请'?r.apply_date:(r.stage==='入党积极分子'?r.activist_date:(r.stage==='发展对象'?r.committee_date:(r.stage==='预备党员'?r.congress_date:r.regular_approval_date)));
+        var low=r.completeness<100;
+        return '<div class="trow" data-no="'+esc(r.student_no)+'">'
+          +'<span class="av" style="background:'+av(r.name)+'">'+esc(r.name.slice(0,1))+'</span>'
+          +'<div class="nm"><b>'+esc(r.name)+'</b><small>'+esc(r.student_no)+'</small></div>'
+          +'<div><span class="tg '+(r.stage==='正式党员'?'violet':r.stage==='预备党员'?'teal':r.stage==='发展对象'?'gold':r.stage==='入党积极分子'?'blue':'red')+'">'+esc(r.stage)+'</span></div>'
+          +'<div class="cell">'+esc(r.class_name||'—')+'</div>'
+          +'<div class="cell">'+fmt(r.apply_date)+'</div>'
+          +'<div class="cell">'+fmt(node)+'<small>'+esc(r.status_label)+'</small></div>'
+          +'<div class="pct" style="justify-content:flex-end"><span class="pb"><i class="'+(low?'low':'')+'" style="width:'+r.completeness+'%"></i></span><b>'+r.completeness+'%</b></div>'
+          +'</div>';
+      }).join('');
+      $('#rows').querySelectorAll('.trow').forEach(function(el){el.onclick=function(){openDrawer(el.getAttribute('data-no'));};});
+    }
+    $('#footNote').textContent='共 '+rows.length+' 人 · 点任意一行看详情 · 完整度按当前阶段应备字段计算';
+
+    // donut
+    var total=t.persons||1,acc=0,segs=[];
+    d.stage_order.forEach(function(s,i){
+      var n=t.stages[s]||0;var a=n*360/total;segs.push(STAGE_COLORS[i]+' '+acc+'deg '+(acc+a-1.2)+'deg');segs.push('#F3F3F9 '+(acc+a-1.2)+'deg '+(acc+a)+'deg');acc+=a;
+    });
+    $('#donut').style.background='conic-gradient('+segs.join(',')+')';
+    $('#legend').innerHTML=d.stage_order.map(function(s,i){
+      return '<div class="lg"><i style="background:'+STAGE_COLORS[i]+'"></i>'+esc(s)+'<b>'+(t.stages[s]||0)+' 人</b></div>';
+    }).join('');
+
+    // classes
+    var max=Math.max.apply(null,d.classes.map(function(c){return c.count;}))||1;
+    $('#classes').innerHTML=d.classes.map(function(c){
+      return '<div class="clrow">'+esc(c.name)+'<b>'+c.count+'</b><span class="cb"><i style="width:'+Math.round(c.count*100/max)+'%"></i></span></div>';
+    }).join('');
+
+    // 变更轨迹
+    var rc=(d.recent||[]).length;
+    $('#trailCnt').textContent=rc+' 条';
+    if(!rc){
+      $('#recent').innerHTML='<div class="empty-note" style="margin-top:8px">还没有变更记录。补录一次就会出现在这里。</div>';
+    }else{
+      $('#recent').innerHTML=d.recent.map(function(r){
+        var name=r.table==='person'?'人员信息':(r.table==='rule_card'?'规则卡':r.table);
+        return '<div class="rline"><i class="rd"></i><div class="rt"><b>'+esc(name)+' · '+esc(r.record)+'</b>'
+          +'<small>'+esc(r.operator)+' · '+esc((r.at||'').replace('T',' ').slice(0,16))+'</small></div></div>';
+      }).join('');
+    }
+  }
+
+  function bindControls(){
+    var bs=$('#branchSel'),cs=$('#classSel');
+    if(bs&&bs.options.length<=1&&state.data){
+      state.data.branches.forEach(function(b){var o=document.createElement('option');o.value=b;o.textContent=b;bs.appendChild(o);});
+      bs.onchange=function(){state.branch=this.value;load();};
+    }
+    if(cs&&cs.options.length<=1&&state.data){
+      state.data.classes.forEach(function(c){var o=document.createElement('option');o.value=c.name;o.textContent=c.name;cs.appendChild(o);});
+      cs.onchange=function(){state.klass=this.value;render();};
+    }
+  }
+
+  function openDrawer(no){
+    fetch('/api/roster/'+encodeURIComponent(no)).then(function(r){return r.json();}).then(function(j){
+      if(!j.ok){toast('读不到这个人的详情');return;}
+      var d=j.data,p=d.person;
+      $('#drAv').textContent=p.name.slice(0,1);
+      $('#drName').textContent=p.name;
+      $('#drMeta').textContent=p.student_no+' · '+p.stage+' · '+p.class_name;
+      var body='<div class="sum">'
+        +'<div class="sumc"><small>本阶段完整度</small><b><em>'+p.completeness+'</em>%</b></div>'
+        +'<div class="sumc"><small>当前缺项</small><b><em>'+p.missing_count+'</em>项</b></div>'
+        +'<div class="sumc"><small>下一阶段待备</small><b><em>'+p.next_missing_count+'</em>项</b></div>'
+        +'</div>';
+      body+='<div class="sec"><h5>身份信息</h5><div class="kv">'
+        +d.identity.map(function(f){return '<div class="it"><small>'+esc(f.label)+'</small><b>'+esc(f.value==null||f.value===''?'—':f.value)+'</b></div>';}).join('')
+        +'</div></div>';
+      d.groups.forEach(function(g){
+        body+='<div class="sec"><h5>'+esc(g.stage)+(g.current?'<span class="tagline">当前阶段</span>':'')+(p.next_stage===g.stage?'<span class="tagline nx">下一阶段</span>':'')+'</h5><div class="kv">'
+          +g.fields.map(function(f){return '<div class="it"><small>'+esc(f.label)+'</small><b class="'+(f.empty?'miss':'')+'">'+esc(f.empty?'待录':f.value)+'</b></div>';}).join('')
+          +'</div></div>';
+      });
+      if(d.trail.length){
+        body+='<div class="sec"><h5>变更轨迹</h5><div class="trail">'+d.trail.map(function(t){
+          return '<div class="trline"><span class="tt">'+esc((t.at||'').replace('T',' ').slice(0,16))+'</span><span class="tx">'+esc(t.operator)+' · '+esc(t.action)+' · '+esc(t.after||'')+'</span></div>';
+        }).join('')+'</div></div>';
+      }
+      $('#drBody').innerHTML=body;
+      $('#drTip').textContent='状态：'+p.status_label+' · 变更留痕 '+d.trail.length+' 条';
+      $('#drCollect').href='/collect?q='+encodeURIComponent(p.name);
+      $('#drMaterials').href='/materials';
+      $('#drawer').classList.add('on');$('#mask').classList.add('on');
+    }).catch(function(){toast('连不上本地服务');});
+  }
+  function closeDrawer(){$('#drawer').classList.remove('on');$('#mask').classList.remove('on');}
+  window.closeDrawer=closeDrawer;
+  $('#mask').addEventListener('click',closeDrawer);
+  var _drX=document.querySelector('#drawer .dr-x'); if(_drX) _drX.addEventListener('click',closeDrawer);
+
+  $('#q').addEventListener('input',function(){clearTimeout(window._qt);var v=this.value;window._qt=setTimeout(function(){state.q=v.trim();load();},260);});
+  $('#exportBtn').onclick=function(){
+    if(!state.data)return;
+    var p=new URLSearchParams();
+    if(state.stage)p.set('stage',state.stage);
+    if(state.branch)p.set('branch',state.branch);
+    if(state.q)p.set('q',state.q);
+    var n=state.data.rows.length;
+    fetch('/api/export/roster.xlsx?'+p.toString()).then(function(r){
+      if(!r.ok)throw new Error('bad');
+      return r.blob();
+    }).then(function(blob){
+      var d=new Date(),tag=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='名册_'+tag+'.xlsx';a.click();URL.revokeObjectURL(a.href);
+      toast('已导出 '+n+' 人（Excel）');
+    }).catch(function(){toast('导出失败，请稍后重试');});
+  };
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+  load();
+
+  // /detail/xxx 直接打开对应人员
+  var m=/^\/detail\/(\d{10})$/.exec(location.pathname);
+  if(m){setTimeout(function(){openDrawer(m[1]);},420);}
+})();
+</script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/assistant.js?v=0.17.6" defer></script><script src="assets/controls.js?v=0.17.6" defer></script>
+</body></html>

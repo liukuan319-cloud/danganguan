@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#C22A21"><title>党案馆 · 账号登录</title>
+<style>
+@font-face{font-family:"ZhiMang";src:url("assets/fonts/ZhiMangXing-title.woff2") format("woff2")}
+@font-face{font-family:"NotoSansSC";src:url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"NotoSerifSC";src:url("assets/fonts/NotoSerifSC-subset.woff2") format("truetype");font-weight:200 900}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#141312;--paper:#FBFAF7}
+html,body{width:100%;height:100%;background:#FBFAF7}
+body{font-family:"NotoSansSC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+/* 流体画布：铺满真实浏览器视口，不设固定设计稿宽高，也不再整页缩放 */
+.page{position:relative;width:100%;min-height:100vh;background:var(--paper);overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column}
+
+.aur{position:absolute;border-radius:50%;filter:blur(56px);z-index:1;pointer-events:none}
+.a1{right:-140px;top:-160px;width:640px;height:540px;background:radial-gradient(closest-side,rgba(255,138,66,.40),rgba(255,138,66,0))}
+.a2{right:120px;top:420px;width:520px;height:480px;background:radial-gradient(closest-side,rgba(244,118,164,.26),rgba(244,118,164,0))}
+.a3{left:-200px;bottom:-220px;width:600px;height:480px;background:radial-gradient(closest-side,rgba(62,190,182,.24),rgba(62,190,182,0))}
+.a4{left:-40px;top:-140px;width:520px;height:400px;background:radial-gradient(closest-side,rgba(140,110,232,.18),rgba(140,110,230,0))}
+.a5{left:470px;top:-120px;width:420px;height:320px;background:radial-gradient(closest-side,rgba(246,192,92,.26),rgba(246,192,92,0))}
+
+/* 顶栏 */
+.topbar{position:relative;z-index:5;flex:none;height:96px;padding:0 clamp(28px,5.8vw,100px);display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-ico{width:46px;height:46px;border-radius:12px;display:block;flex:none;filter:drop-shadow(0 8px 14px rgba(176,36,26,.24))}
+.logo{font-family:"ZhiMang";font-size:38px;line-height:1;letter-spacing:2px;color:#16130F}
+.vline{width:1px;height:18px;background:#D5CEC1;margin:0 15px}
+.sub{font-size:11.5px;letter-spacing:5px;color:#8C8377;padding-top:3px}
+.back{text-decoration:none;cursor:pointer;margin-left:auto;height:44px;padding:0 21px;border-radius:22px;display:flex;align-items:center;gap:8px;
+  font-family:"NotoSerifSC",serif;font-weight:600;font-size:15px;color:#3F3A33;letter-spacing:1.5px;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 8px 20px -12px rgba(90,60,30,.22)}
+.back i{font-style:normal;font-family:Georgia,serif;color:#C92B22;font-weight:400;font-size:15px}
+
+/* 左列 */
+.left{position:relative;z-index:5;padding:clamp(12px,4vh,38px) 0 32px clamp(28px,5.8vw,100px);width:auto;max-width:680px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 19px;border-radius:999px;
+  font-size:14px;font-weight:500;letter-spacing:2.5px;color:#4E473F;
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 8px 18px -12px rgba(90,60,30,.20)}
+.pill em{width:6px;height:6px;border-radius:50%;background:#D93A2E;display:block}
+h1{margin-top:clamp(10px,2vh,18px);font-weight:900;font-size:clamp(52px,8.2vh,84px);line-height:1.02;letter-spacing:3px;color:#141210}
+.desc{margin-top:clamp(6px,1.3vh,12px);font-size:15px;line-height:1.8;color:#6B6459}
+
+/* 登录卡 */
+.login{position:relative;margin-top:clamp(10px,2vh,18px);width:478px;max-width:100%;padding:22px 24px 20px;border-radius:28px;z-index:5;
+  font-family:"NotoSerifSC","NotoSansSC",serif;
+  background:rgba(255,255,255,.70);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 24px 48px -28px rgba(90,55,25,.30), 0 2px 6px rgba(90,60,30,.04)}
+.fld-h{display:flex;align-items:baseline;font-size:13.5px;font-weight:600;letter-spacing:3px;color:#6E665B;margin-bottom:9px}
+.fld-h b{margin-left:auto;font-family:"NotoSansSC",sans-serif;font-weight:400;font-size:12px;color:#A99E8D;letter-spacing:.4px}
+.seg{display:flex;gap:8px}
+.seg span{flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+  font-size:16.5px;font-weight:600;letter-spacing:4px;text-indent:4px;color:#635B50;
+  background:rgba(243,239,232,.92)}
+.seg .on{color:#fff;font-weight:700;
+  background:linear-gradient(180deg,#E9564A 0%,#D2392D 100%);
+  box-shadow:0 8px 18px -10px rgba(185,45,35,.42)}
+.field{margin-top:14px}
+.inp{height:52px;border-radius:16px;display:flex;align-items:center;padding:0 11px 0 17px;
+  font-size:17px;font-weight:600;letter-spacing:1px;color:#211D19;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 6px 14px -12px rgba(90,60,30,.24);
+  cursor:text;transition:background-color .22s var(--ease-soft),box-shadow .28s var(--ease-out),transform .28s var(--ease-spring)}
+.inp:focus-within{background:#fff;box-shadow:0 0 0 3px rgba(217,58,46,.10),0 10px 20px -14px rgba(217,58,46,.32);transform:translateY(-1px)}
+.iic{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex:none;margin-right:12px}
+.iic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iic.blue{color:#3E7BE8}
+.iic.violet{color:#6E52D9}
+.inp input{flex:1;min-width:0;width:100%;height:100%;border:none;outline:none;padding:0;background:transparent;font:inherit;color:#211D19;letter-spacing:1px;caret-color:#D93A2E;box-shadow:none !important}
+.inp input::placeholder{color:#B5AA98;font-weight:400;letter-spacing:.4px}
+.inp input[type="password"]{font-family:Georgia,serif;font-weight:400;letter-spacing:2px}
+.inp input:-webkit-autofill{-webkit-text-fill-color:#211D19;-webkit-box-shadow:0 0 0 1000px #fff inset;transition:background-color 9999s ease-out 0s}
+.eye{cursor:pointer;margin-left:6px;width:34px;height:34px;border:none;background:transparent;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#8E8578;flex:none;transition:background-color .2s,color .2s,transform .24s var(--ease-spring)}
+.eye:hover{background:rgba(217,58,46,.08);color:#C92B22;transform:scale(.93)}
+.eye:active{transform:scale(.86)}
+.eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye:focus-visible{outline:2px solid rgba(217,58,46,.42);outline-offset:2px}
+.row2{display:flex;align-items:center;margin-top:14px}
+.chk{display:flex;align-items:center;gap:9px;font-size:14px;color:#5E574D;letter-spacing:.4px;cursor:pointer;user-select:none;}.chk:not(.on) i{background:rgba(120,104,88,.28)}
+.chk i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D93A2E;flex:none}
+.chk i:after{content:"";width:8px;height:4px;border-left:1.7px solid #fff;border-bottom:1.7px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.forget{margin-left:auto;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;font-size:14px;color:#1E8C85;text-decoration:none;letter-spacing:.5px;font-weight:600}
+.submit{position:relative;margin-top:16px;width:100%;height:56px;border:none;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  font-family:"NotoSerifSC",serif;font-size:21px;font-weight:700;letter-spacing:10px;padding-left:10px;color:#fff;text-decoration:none;
+  background:linear-gradient(180deg,#E9564A 0%,#D2392D 52%,#C03026 100%);
+  box-shadow:0 12px 24px -14px rgba(180,45,35,.42);
+  transition:transform .28s var(--ease-spring),box-shadow .28s var(--ease-out),filter .22s var(--ease-soft)}
+.submit:hover{filter:brightness(1.03);box-shadow:0 8px 18px -14px rgba(180,45,35,.38)}
+.submit .ar{font-family:Georgia,serif;font-weight:400;font-size:19px;letter-spacing:0}
+.submit:focus-visible{outline:2px solid rgba(217,58,46,.42);outline-offset:3px;border-radius:22px}
+.divider{display:flex;align-items:center;gap:12px;margin-top:16px;font-family:"NotoSansSC",sans-serif;font-size:12.5px;color:#A59B8C;letter-spacing:1.2px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:rgba(160,140,115,.22)}
+.quick{margin-top:12px;height:62px;border-radius:20px;display:flex;align-items:center;padding:0 14px 0 12px;text-decoration:none;
+  background:rgba(255,255,255,.66);
+  box-shadow:0 10px 20px -14px rgba(90,60,30,.24);
+  transition:transform .28s var(--ease-spring),box-shadow .28s var(--ease-out),background-color .22s var(--ease-soft)}
+.quick:hover{background:rgba(255,255,255,.84);box-shadow:0 12px 22px -16px rgba(90,60,30,.28)}
+.qav{width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,#FFB05C,#E8812B);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.qtxt{margin-left:12px}
+.qtxt b{display:block;font-size:15.5px;font-weight:700;color:#231F1B;letter-spacing:1px}
+.qtxt small{display:block;font-family:"NotoSansSC",sans-serif;font-size:11.5px;color:#8C8377;margin-top:2px;letter-spacing:.3px}
+.qgo{margin-left:auto;font-size:14px;font-weight:700;color:#C92B22;letter-spacing:1px;white-space:nowrap;flex:none}
+.qgo .ar{display:inline-block;font-family:Georgia,serif;font-weight:400;margin-left:4px}
+.tiny{margin-top:12px;font-size:12px;color:#A29888;letter-spacing:.5px}
+
+/* 右侧主视觉：固定 560×700 的构图盒，按视口高度整体缩放，锚在右侧 */
+.visual{position:absolute;right:clamp(24px,6vw,108px);top:50%;width:560px;height:700px;z-index:4;
+  transform:translateY(-46%) scale(var(--vs,1));transform-origin:100% 50%}
+@media (max-height:900px){.visual{--vs:.88;right:clamp(20px,4.6vw,76px)}}
+@media (max-height:820px){.visual{--vs:.78;right:clamp(16px,3.6vw,56px)}}
+@media (max-height:740px){.visual{--vs:.68;right:clamp(12px,3vw,44px)}}
+@media (max-width:1280px){.visual{--vs:.84}}
+@media (max-width:1120px){.visual{display:none}.left{max-width:none}}
+/* 矮视口（常见于 1366×768 / 1080p 125% 缩放）：登录卡收紧一档，避免上下滚动 */
+@media (max-height:820px){
+  .topbar{height:72px}
+  .left{padding-top:10px;padding-bottom:20px}
+  h1{font-size:clamp(44px,7.4vh,62px);margin-top:8px}
+  .desc{margin-top:6px}
+  .login{margin-top:10px;padding:16px 22px 15px}
+  .fld-h{font-size:12.5px;margin-bottom:7px}
+  .seg span{height:38px;font-size:15px}
+  .field{margin-top:9px}
+  .inp{height:44px;font-size:16px}
+  .row2{margin-top:10px}
+  .submit{margin-top:11px;height:48px;font-size:19px}
+  .divider{margin-top:11px}
+  .quick{margin-top:9px;height:54px}
+  .tiny{margin-top:9px}
+}
+.vglow{position:absolute;border-radius:50%;filter:blur(42px);z-index:1;pointer-events:none}
+.vg1{left:30px;top:120px;width:370px;height:370px;background:radial-gradient(closest-side,rgba(255,150,96,.30),rgba(255,150,96,0))}
+.vg2{left:300px;top:150px;width:300px;height:340px;background:radial-gradient(closest-side,rgba(150,168,255,.28),rgba(150,168,255,0))}
+.vg3{left:130px;bottom:80px;width:280px;height:240px;background:radial-gradient(closest-side,rgba(255,150,192,.24),rgba(255,150,192,0))}
+.vg4{left:250px;bottom:170px;width:230px;height:220px;background:radial-gradient(closest-side,rgba(120,205,200,.22),rgba(120,205,200,0))}
+.ribbon{position:absolute;right:-230px;top:-160px;width:820px;height:820px;object-fit:cover;mix-blend-mode:multiply;opacity:.66;transform:rotate(-14deg);z-index:2;filter:saturate(1.04);
+  -webkit-mask-image:radial-gradient(58% 58% at 50% 50%, #000 32%, rgba(0,0,0,0) 74%)}
+
+/* 身份卡（白玻璃） */
+.idcard{position:absolute;left:20px;top:58px;width:334px;padding:22px 22px 20px;border-radius:30px;z-index:5;
+  font-family:"NotoSerifSC",serif;
+  transform:perspective(1300px) rotate(-4.5deg) rotateY(-13.5deg) rotateX(4.5deg) translateZ(10px);transform-origin:56% 48%;
+  background:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.78) 100%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 34px 60px -26px rgba(90,55,25,.40), -16px 10px 30px -22px rgba(90,55,25,.25)}
+.ic-top{display:flex;align-items:center;gap:8px}
+.ic-logo{width:26px;height:26px;border-radius:8px;display:block;flex:none}
+.ic-top b{font-size:13.5px;font-weight:700;color:#3B352E;letter-spacing:1.2px}
+.ic-top .role{margin-left:auto;font-size:12px;font-weight:700;color:#C92B22;background:#FDECE9;border-radius:999px;padding:4px 12px;letter-spacing:1.5px}
+.ic-person{display:flex;align-items:center;gap:14px;margin-top:16px}
+.ring{width:66px;height:66px;border-radius:50%;padding:2.5px;background:conic-gradient(#F4511E,#F2B33D,#2FA7A0,#3E7BE8,#7C5CE0,#F06A8A,#F4511E);flex:none}
+.ring span{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:800;font-family:"NotoSansSC",sans-serif;
+  background:linear-gradient(160deg,#FFB05C,#E8812B)}
+.ic-name b{display:block;font-size:24px;font-weight:800;color:#1B1814;letter-spacing:2px}
+.ic-name p{font-size:14px;color:#4C453C;margin-top:4px;letter-spacing:.5px;font-weight:600}
+.ic-name small{display:block;font-family:"NotoSansSC",sans-serif;font-size:12px;color:#877D6E;margin-top:4px}
+.ic-line{margin:15px 0 12px;height:1px;background:repeating-linear-gradient(90deg,#E6DDCE 0 5px, transparent 5px 10px)}
+.ic-sub{font-family:"NotoSansSC",sans-serif;font-size:12px;letter-spacing:4px;color:#A29888;margin-bottom:4px}
+.perm{display:flex;align-items:center;gap:10px;padding:8px 0}
+.perm + .perm{border-top:1px solid rgba(235,226,212,.7)}
+.perm i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.perm i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pi1{background:#FEECE9;color:#D93A2E}.pi2{background:#FFF1E1;color:#E3812A}.pi3{background:#E9F0FE;color:#3E7BE8}
+.perm b{font-size:14px;font-weight:700;color:#221E1A}
+.perm em{margin-left:auto;font-style:normal;font-family:"NotoSansSC",sans-serif;font-size:12px;color:#8C8377;letter-spacing:.3px}
+.perm em.ok{color:#16877D;font-weight:700}
+.perm em.vio{color:#5B43CF;font-weight:700}
+.ic-chips{display:flex;gap:9px;margin-top:12px}
+.ic-chips div{flex:1;border-radius:14px;background:rgba(255,255,255,.56);padding:9px 0 8px;text-align:center}
+.ic-chips b{display:block;font-family:Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;color:#1F1B18}
+.ic-chips small{display:block;font-family:"NotoSansSC",sans-serif;font-size:11px;color:#8C8377;margin-top:3px;letter-spacing:.5px}
+
+/* 角色权限卡（墨色烟熏玻璃） */
+.rolect{position:absolute;left:364px;top:314px;width:204px;padding:16px 13px 14px;border-radius:26px;z-index:4;
+  font-family:"NotoSerifSC",serif;
+  transform:perspective(1300px) rotate(6.5deg) rotateY(13.5deg) rotateX(-3.5deg);transform-origin:44% 50%;
+  background:linear-gradient(180deg,rgba(52,47,43,.82) 0%,rgba(25,22,19,.78) 100%);color:#F5F0E8;
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:0 32px 56px -26px rgba(50,30,15,.48)}
+.rc-top{display:flex;align-items:center}
+.rc-top b{font-size:14.5px;font-weight:700;letter-spacing:2px}
+.rc-top span{margin-left:auto;font-family:"NotoSansSC",sans-serif;font-size:11.5px;color:rgba(245,240,232,.68);letter-spacing:1px}
+.rrow{display:flex;align-items:center;gap:7px;padding:9px 8px;border-radius:12px;margin-top:7px}
+.rrow b{font-size:14px;font-weight:700;letter-spacing:1px;width:34px;flex:none}
+.rrow p{font-family:"NotoSansSC",sans-serif;font-size:11.5px;color:rgba(245,240,232,.72);line-height:1.55}
+.rrow.on{background:rgba(239,91,75,.26);margin-top:10px}
+.rrow.on p{color:rgba(255,236,222,.92)}
+.rfoot{margin-top:11px;font-family:"NotoSansSC",sans-serif;font-size:11px;color:rgba(245,240,232,.48);letter-spacing:.5px}
+
+.orb{position:absolute;left:194px;bottom:34px;width:106px;height:106px;border-radius:50%;z-index:6;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.34) 13%, rgba(255,255,255,0) 32%),
+    radial-gradient(circle at 34% 30%, rgba(255,222,184,.74) 0%, rgba(255,172,122,.46) 26%, rgba(242,134,118,.36) 48%, rgba(188,130,222,.34) 72%, rgba(124,140,240,.32) 100%);
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+  border:1px solid rgba(255,255,255,.66);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.62), inset -12px -14px 26px rgba(110,84,164,.22), inset 9px 10px 20px rgba(255,204,156,.20),
+    0 0 24px rgba(255,172,122,.20), 0 0 52px rgba(156,156,255,.09), 0 18px 36px -18px rgba(120,84,74,.26)}
+.orb:after{content:"";position:absolute;left:21%;top:15%;width:28px;height:14px;border-radius:50%;background:rgba(255,255,255,.78);filter:blur(3px);transform:rotate(-24deg)}
+
+.cf{position:absolute;z-index:3;border-radius:50%;opacity:.86;
+  background-image:radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.28) 24%, rgba(255,255,255,0) 48%);
+  -webkit-backdrop-filter:blur(6px) saturate(160%);backdrop-filter:blur(6px) saturate(160%);
+  border:1px solid rgba(255,255,255,.72)}
+.bar{position:absolute;z-index:3;border-radius:4px;opacity:.86;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.10));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45), 0 4px 12px rgba(80,60,40,.14)}
+.toast{position:fixed;left:50%;bottom:46px;transform:translateX(-50%) translateY(10px);background:rgba(36,32,28,.86);color:#F7F3EC;font-size:13px;letter-spacing:.5px;padding:11px 20px;border-radius:14px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;font-family:"NotoSansSC",sans-serif}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.seg span{cursor:pointer;transition:transform .24s var(--ease-spring),box-shadow .24s var(--ease-out),background .24s,color .24s}
+.seg span:hover{transform:translateY(-1px)}
+.seg span:active{transform:scale(.97)}
+.chk{transition:opacity .2s}
+.chk:hover{opacity:.86}
+</style><link rel="stylesheet" href="assets/motion.css"><link rel="stylesheet" href="assets/responsive.css">
+</head>
+<body>
+<div class="page">
+  <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="aur a5"></div>
+
+  <div class="topbar">
+    <div class="brand"><img class="brand-ico" src="/assets/img/brand/dangan-icon.svg" alt="党案馆图标"><span class="logo">党案馆</span><span class="vline"></span><span class="sub">支部事务工作台</span></div>
+    <a class="back" href="/"><i>←</i>返回入口</a>
+  </div>
+
+  <div class="left">
+    <div class="pill"><em></em>账号登录</div>
+    <h1>欢迎回来</h1>
+    <p class="desc">登录后进入党案馆工作台，今天 3 件事等你处理。</p>
+
+    <div class="login">
+      <div class="fld-h">当前账号<b>统筹管理员 · 全功能权限</b></div>
+      <div class="seg">
+        <span class="on">统筹管理员</span>
+      </div>
+
+      <div class="field">
+        <div class="fld-h">账号</div>
+        <div class="inp" id="acctBox"><span class="iic blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg></span><input id="acctInput" type="text" value="longyan" placeholder="请输入账号" autocomplete="username" spellcheck="false" aria-label="账号"></div>
+      </div>
+      <div class="field">
+        <div class="fld-h">密码</div>
+        <div class="inp" id="pwdBox"><span class="iic violet"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><input id="pwdInput" type="password" value="123456" placeholder="请输入密码" autocomplete="current-password" aria-label="密码"><button class="eye" id="eye" type="button" title="显示密码" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path id="eyeSlash" d="M4 4l16 16" style="display:none"/></svg></button></div>
+      </div>
+
+      <div class="row2">
+        <span class="chk on" id="remember"><i></i>记住此账号和密码</span>
+        <button class="forget" id="forget" type="button">忘记密码？</button>
+      </div>
+
+      <button class="submit" id="loginBtn" type="button">登录<span class="ar">→</span></button>
+
+      <div class="divider">或使用快捷体验账号</div>
+      <a class="quick" id="quickBtn" href="/workbench">
+        <span class="qav">党</span>
+        <span class="qtxt"><b>longyan</b><small>统筹管理员　·　全功能账号</small></span>
+        <span class="qgo">一键进入<span class="ar">→</span></span>
+      </a>
+    </div>
+
+    <div class="tiny">仅限支部内部使用　·　人名均为代称</div>
+  </div>
+
+  <div class="visual">
+    <div class="vglow vg1"></div><div class="vglow vg2"></div><div class="vglow vg3"></div><div class="vglow vg4"></div>
+    <img class="ribbon" src="assets/img/ribbon_full.jpg" alt="装饰彩带">
+
+    <div class="rolect">
+      <div class="rc-top"><b>账号权限</b><span>全功能</span></div>
+      <div class="rrow on"><b style="color:#FF9B8E">采集</b><p>任务发布 · 填报收齐 · 规则校验</p></div>
+      <div class="rrow"><b style="color:#F5C36B">审核</b><p>审核中心 · 通知 · 归档</p></div>
+      <div class="rrow"><b style="color:#C5B6FF">出口</b><p>党建活动 · 公文导出 · 数据出口</p></div>
+      <div class="rfoot">统一账号已启用，无需注册</div>
+    </div>
+
+    <div class="idcard">
+      <div class="ic-top"><img class="ic-logo" src="/assets/img/brand/dangan-icon.svg" alt=""><b>党案馆 · 身份卡</b><span class="role">统筹管理员</span></div>
+      <div class="ic-person">
+        <div class="ring"><span>党</span></div>
+        <div class="ic-name"><b>党务管理员</b><p>党务部 · 统筹管理员</p><small>账号 longyan · 全功能权限</small></div>
+      </div>
+      <div class="ic-line"></div>
+      <div class="ic-sub">可办事项</div>
+      <div class="perm"><i class="pi1"><svg viewBox="0 0 24 24"><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/></svg></i><b>信息采集与台账</b><em class="ok">已授权</em></div>
+      <div class="perm"><i class="pi2"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></i><b>生成党建活动与公文</b><em class="ok">已授权</em></div>
+      <div class="perm"><i class="pi3"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5"/></svg></i><b>审核 · 归档 · 数据出口</b><em class="ok">已授权</em></div>
+      <div class="ic-chips">
+        <div><b style="color:#D93A2E">3</b><small>学生党支部</small></div>
+        <div><b style="color:#C08A2E">5</b><small>发展阶段</small></div>
+        <div><b style="color:#3E7BE8">25</b><small>规则卡</small></div>
+      </div>
+    </div>
+
+    <div class="orb"></div>
+
+    <span class="cf" style="left:58px;top:4px;width:13px;height:13px;background-color:rgba(244,81,30,.48);box-shadow:0 0 9px rgba(244,81,30,.45),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:442px;top:24px;width:11px;height:11px;background-color:rgba(242,179,61,.56);box-shadow:0 0 9px rgba(242,179,61,.5),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:528px;top:128px;width:15px;height:15px;background-color:rgba(47,167,160,.48);box-shadow:0 0 10px rgba(47,167,160,.45),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:506px;top:326px;width:12px;height:12px;background-color:rgba(124,92,224,.44);box-shadow:0 0 9px rgba(124,92,224,.45),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:34px;top:322px;width:11px;height:11px;background-color:rgba(62,123,232,.46);box-shadow:0 0 9px rgba(62,123,232,.45),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:122px;top:576px;width:13px;height:13px;background-color:rgba(240,106,138,.48);box-shadow:0 0 9px rgba(240,106,138,.45),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:478px;top:556px;width:10px;height:10px;background-color:rgba(242,179,61,.58);box-shadow:0 0 8px rgba(242,179,61,.5),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="cf" style="left:344px;top:618px;width:12px;height:12px;background-color:rgba(244,81,30,.46);box-shadow:0 0 9px rgba(244,81,30,.45),inset 0 0 4px rgba(255,255,255,.6)"></span>
+    <span class="bar" style="left:400px;top:-2px;width:20px;height:6px;background-color:rgba(62,123,232,.46);transform:rotate(24deg);box-shadow:0 0 8px rgba(62,123,232,.42),inset 0 0 0 1px rgba(255,255,255,.5)"></span>
+    <span class="bar" style="left:84px;top:420px;width:18px;height:6px;background-color:rgba(242,179,61,.56);transform:rotate(-30deg);box-shadow:0 0 8px rgba(242,179,61,.42),inset 0 0 0 1px rgba(255,255,255,.5)"></span>
+    <span class="bar" style="left:528px;top:440px;width:16px;height:6px;background-color:rgba(240,106,138,.46);transform:rotate(40deg);box-shadow:0 0 8px rgba(240,106,138,.42),inset 0 0 0 1px rgba(255,255,255,.5)"></span>
+    <span class="bar" style="left:214px;top:610px;width:17px;height:6px;background-color:rgba(124,92,224,.42);transform:rotate(-22deg);box-shadow:0 0 8px rgba(124,92,224,.42),inset 0 0 0 1px rgba(255,255,255,.5)"></span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* 账号页交互：真实账号/密码输入 · 身份联动身份卡 · 密码可见 · 记住账号持久化 · 登录软跳转 */
+(function(){
+  var qs=new URLSearchParams(location.search);
+  var next=qs.get('next')||'/workbench';
+  if(next.charAt(0)!=='/'||next.charAt(1)==='/'||next.charAt(1)==='\\') next='/workbench';
+  var loginBtn=document.getElementById('loginBtn');
+  var quickBtn=document.getElementById('quickBtn');
+  if(quickBtn) quickBtn.setAttribute('href',next);
+
+  var toast=document.getElementById('toast'), timer=null;
+  function tip(t, ms){
+    if(!toast) return;
+    toast.textContent=t; toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){ toast.classList.remove('show'); }, ms||2600);
+  }
+
+  var acctInput=document.getElementById('acctInput');
+  var pwdInput=document.getElementById('pwdInput');
+  ['acctBox','pwdBox'].forEach(function(id){
+    var box=document.getElementById(id);
+    if(!box) return;
+    box.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.eye')) return;
+      var inp=box.querySelector('input');
+      if(inp) inp.focus();
+    });
+  });
+
+  var REM_KEY='dangan_login_remember', ACCT_KEY='dangan_login_account', PWD_KEY='dangan_login_password';
+  var DEFAULT_ACCOUNT='longyan', DEFAULT_PASSWORD='123456';
+  function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function safeSet(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+  var rem=document.getElementById('remember');
+  if(rem){
+    rem.setAttribute('role','checkbox');
+    rem.setAttribute('tabindex','0');
+    var savedFlag=safeGet(REM_KEY);
+    var rememberOn=(savedFlag!=='0');
+    rem.classList.toggle('on',rememberOn);
+    rem.setAttribute('aria-checked',rememberOn?'true':'false');
+    if(rememberOn){
+      if(acctInput) acctInput.value=DEFAULT_ACCOUNT;
+      if(pwdInput) pwdInput.value=DEFAULT_PASSWORD;
+      safeSet(ACCT_KEY,DEFAULT_ACCOUNT); safeSet(PWD_KEY,DEFAULT_PASSWORD);
+    }else{
+      if(acctInput) acctInput.value=DEFAULT_ACCOUNT;
+      if(pwdInput) pwdInput.value='';
+    }
+    function toggleRem(){
+      var on=rem.classList.toggle('on');
+      rem.setAttribute('aria-checked',on?'true':'false');
+      safeSet(REM_KEY,on?'1':'0');
+      if(on){
+        if(acctInput && acctInput.value.trim()) safeSet(ACCT_KEY,acctInput.value.trim());
+        if(pwdInput && pwdInput.value) safeSet(PWD_KEY,pwdInput.value);
+      }else{
+        safeSet(PWD_KEY,null);
+      }
+      tip(on?'已记住此账号和密码，下次打开自动填入':'已取消记住，下次需要重新输入密码');
+    }
+    rem.addEventListener('click',toggleRem);
+    rem.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleRem(); } });
+  }
+
+  var eye=document.getElementById('eye'), slash=document.getElementById('eyeSlash'), shown=false;
+  if(eye && pwdInput){
+    function setShown(v){
+      shown=v;
+      pwdInput.type=shown?'text':'password';
+      if(slash) slash.style.display=shown?'block':'none';
+      eye.title=shown?'隐藏密码':'显示密码';
+      eye.setAttribute('aria-label',eye.title);
+      eye.setAttribute('aria-pressed',shown?'true':'false');
+    }
+    eye.addEventListener('click',function(e){
+      e.preventDefault();
+      setShown(!shown);
+      pwdInput.focus();
+      try{ pwdInput.setSelectionRange(pwdInput.value.length,pwdInput.value.length); }catch(err){}
+    });
+  }
+
+  var logging=false;
+  function attemptLogin(){
+    if(logging) return;
+    var a=acctInput?acctInput.value.trim():'';
+    var p=pwdInput?pwdInput.value:'';
+    if(!a){ tip('请输入账号'); if(acctInput) acctInput.focus(); return; }
+    if(a.length<3){ tip('账号至少 3 位，请检查工号是否输完整'); if(acctInput) acctInput.focus(); return; }
+    if(!p){ tip('请输入密码'); if(pwdInput) pwdInput.focus(); return; }
+    var rememberOn=rem && rem.classList.contains('on');
+    if(rememberOn){
+      safeSet(REM_KEY,'1'); safeSet(ACCT_KEY,a); safeSet(PWD_KEY,p);
+    }else{
+      safeSet(REM_KEY,'0'); safeSet(ACCT_KEY,a); safeSet(PWD_KEY,null);
+    }
+    logging=true;
+    if(loginBtn){ loginBtn.disabled=true; loginBtn.classList.add('loading'); }
+    tip('正在核验账号…');
+    fetch('/api/auth/login',{
+      method:'POST', credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({account:a,password:p,remember:!!rememberOn})
+    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); }).then(function(res){
+      var j=res.j||{};
+      if(res.ok && j.ok){
+        tip('登录成功，正在进入工作台…',900);
+        var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if(reduce){ location.href=next; return; }
+        document.documentElement.classList.add('leaving');
+        setTimeout(function(){ location.href=next; }, 170);
+        return;
+      }
+      logging=false;
+      if(loginBtn){ loginBtn.disabled=false; loginBtn.classList.remove('loading'); }
+      tip((j.error&&j.error.message)||'登录失败，请检查账号和密码');
+      var box=document.querySelector('.login'); if(box){ box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
+    }).catch(function(){
+      logging=false;
+      if(loginBtn){ loginBtn.disabled=false; loginBtn.classList.remove('loading'); }
+      tip('连不上本地服务，请确认党案馆已启动');
+    });
+  }
+  if(loginBtn) loginBtn.addEventListener('click',attemptLogin);
+  [acctInput,pwdInput].forEach(function(inp){
+    if(!inp) return;
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); attemptLogin(); }
+    });
+  });
+
+  /* 快捷体验账号：自动填入统一账号并走真实登录接口 */
+  if(quickBtn){
+    quickBtn.setAttribute('href', next);
+    quickBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      if(acctInput) acctInput.value=DEFAULT_ACCOUNT;
+      if(pwdInput) pwdInput.value=DEFAULT_PASSWORD;
+      attemptLogin();
+    });
+  }
+
+  var fg=document.getElementById('forget');
+  if(fg) fg.addEventListener('click',function(e){ e.preventDefault(); tip('账号由部长统一开通，忘记密码请联系支部部长重置'); });
+})();
+</script>
+<script src="assets/motion.js" defer></script>
+</body></html>
