@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8">
+<head>
+<script src="assets/demo-data.js"></script>
+<script src="assets/static-demo.js"></script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#C22A21"><title>党案馆 · 设置</title>
 <link rel="stylesheet" href="assets/shell.css?v=0.17.6">
 <style>
@@ -92,7 +95,7 @@
       <div class="url">党案馆 · 设置</div>
     </div>
     <div class="app">
-      <aside class="side" id="side" data-active="/settings"></aside>
+      <aside class="side" id="side" data-active="settings.html"></aside>
 
       <main class="main">
         <div class="mhead">
@@ -189,7 +192,7 @@
     $('#acctBtn').setAttribute('aria-expanded','false');
   }
   $('#acctBtn').addEventListener('click', openAcct);
-  var hb=$('#historyBtn'); if(hb) hb.addEventListener('click', function(){ location.href='/history'; });
+  var hb=$('#historyBtn'); if(hb) hb.addEventListener('click', function(){ location.href='history.html'; });
   $('#acctClose').addEventListener('click', closeAcct);
   $('#acctMask').addEventListener('click', closeAcct);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAcct(); });
@@ -249,7 +252,7 @@
         if(!j.ok){btn.disabled=false;btn.textContent='修改密码';fail((j.error&&j.error.message)||'修改失败，请重试');return;}
         hint.textContent='密码已修改，正在返回登录页…';
         toast('密码已修改，请重新登录');
-        setTimeout(function(){location.href='/login';},900);
+        setTimeout(function(){location.href='login.html';},900);
       }).catch(function(){btn.disabled=false;btn.textContent='修改密码';fail('网络异常，请稍后重试');});
   });
 

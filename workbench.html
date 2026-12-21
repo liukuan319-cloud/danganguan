@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8">
+<head>
+<script src="assets/demo-data.js"></script>
+<script src="assets/static-demo.js"></script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#C22A21"><title>党案馆 · 工作台</title>
 <style>
 @font-face{font-family:"ZhiMang";src:url("assets/fonts/ZhiMangXing-title.woff2") format("woff2")}
@@ -292,15 +295,15 @@ body{font-family:"NotoSansSC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
 
     <div class="app">
       <!-- 侧栏 -->
-      <aside class="side" id="side" data-active="/workbench"></aside>
+      <aside class="side" id="side" data-active="workbench.html"></aside>
 
       <!-- 主区 -->
       <main class="main">
         <div class="mhead">
           <h1>工作台</h1>
           <div class="r">
-            <a class="newbtn" href="/materials">＋ 新建党建活动</a>
-            <a class="mav" href="/login" title="切换账号"><span>刘</span></a>
+            <a class="newbtn" href="materials.html">＋ 新建党建活动</a>
+            <a class="mav" href="login.html" title="切换账号"><span>刘</span></a>
           </div>
         </div>
 
@@ -317,7 +320,7 @@ body{font-family:"NotoSansSC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
       <!-- 右列 -->
       <aside class="right">
         <div class="rc">
-          <div class="rc-hd"><b>党员结构</b><a class="more" href="/roster" title="查看名册" aria-label="查看名册">···</a></div>
+          <div class="rc-hd"><b>党员结构</b><a class="more" href="roster.html" title="查看名册" aria-label="查看名册">···</a></div>
           <div class="dwrap">
             <div class="donut" id="donut">
               <div class="din"><b>—</b><small>在册党员</small></div>
@@ -331,11 +334,11 @@ body{font-family:"NotoSansSC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
         </div>
 
         <div class="rc">
-          <div class="rc-hd"><b>最近生成</b><a class="more" href="/materials" title="查看全部生成" aria-label="查看全部生成">···</a></div>
+          <div class="rc-hd"><b>最近生成</b><a class="more" href="materials.html" title="查看全部生成" aria-label="查看全部生成">···</a></div>
           <div id="recentGenBox" style="margin-top:8px">
             <div class="gen-empty"><span class="ge-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div class="ge-t"><b>正在读取生成记录…</b></div></div>
           </div>
-          <div class="rc-foot"><a href="/materials">查看全部生成 →</a></div>
+          <div class="rc-foot"><a href="materials.html">查看全部生成 →</a></div>
         </div>
       </aside>
     </div>
@@ -346,8 +349,8 @@ body{font-family:"NotoSansSC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
 (function(){
   function toast(msg){ if(window.dzToast) window.dzToast(msg); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
-  var brand=document.querySelector('.side .brand'); if(brand){ brand.style.cursor='pointer'; brand.title='回到工作台'; brand.addEventListener('click',function(){ location.href='/workbench'; }); }
-  var out=document.querySelector('.user svg'); if(out){ out.style.cursor='pointer'; out.addEventListener('click',function(){ location.href='/login'; }); }
+  var brand=document.querySelector('.side .brand'); if(brand){ brand.style.cursor='pointer'; brand.title='回到工作台'; brand.addEventListener('click',function(){ location.href='workbench.html'; }); }
+  var out=document.querySelector('.user svg'); if(out){ out.style.cursor='pointer'; out.addEventListener('click',function(){ location.href='login.html'; }); }
 
   /* 本月该办：只渲染后端由真实台账、审核、信息采集、通知状态算出的待办 */
   var ICONS={
@@ -420,13 +423,13 @@ body{font-family:"NotoSansSC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
     var box=document.getElementById('recentGenBox'); if(!box) return;
     var items=(data&&data.items)||[];
     if(!items.length){
-      box.innerHTML='<div class="gen-empty"><span class="ge-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div class="ge-t"><b>还没有生成记录</b><small>用一句话说清活动后，党建活动整稿会出现在这里</small></div><a class="ge-go" href="/materials">去生成党建活动</a></div>';
+      box.innerHTML='<div class="gen-empty"><span class="ge-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><div class="ge-t"><b>还没有生成记录</b><small>用一句话说清活动后，党建活动整稿会出现在这里</small></div><a class="ge-go" href="materials.html">去生成党建活动</a></div>';
       return;
     }
     box.innerHTML=items.map(function(it,i){
       var title=it.title||'党建活动';
       var meta=(it.doc_count?it.doc_count+' 份':'1 份')+' · '+(fmtWhen(it.created_at)||'刚刚');
-      return '<a class="ai" href="/materials">'
+      return '<a class="ai" href="materials.html">'
         +'<span class="aic '+(i%2?'red':'violet')+'"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>'
         +'<div class="at"><b>'+esc(title)+'</b><small>'+esc(meta)+'</small></div></a>';
     }).join('');

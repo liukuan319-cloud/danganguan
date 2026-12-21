@@ -1,0 +1,168 @@
+/* 党案馆 · 全站软着陆动效层
+   只负责动效、按压回弹、聚焦与进出场；不改任何业务版式。
+   所有页面在 </head> 末尾引入本文件，CSS 级联顺序在页面自有样式之后。 */
+
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --ease-spring:cubic-bezier(.34,1.5,.64,1);
+  --ease-land:cubic-bezier(.22,1.12,.36,1);
+}
+
+/* 真正让 hidden 属性生效：页面里 .bdg 的 display:flex 会盖过浏览器默认样式 */
+[hidden]{display:none !important}
+
+/* 页面进入：整页淡入，主体上浮；不把 transform 留在 body 上，避免影响 fixed 抽屉与提示条 */
+@keyframes dzPageFade{from{opacity:0}to{opacity:1}}
+@keyframes dzRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dzRiseSm{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dzPop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+@keyframes dzUnderline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dzSpin{to{transform:rotate(360deg)}}
+@keyframes dzPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+/* 从下方滑上来并柔和过冲落位 */
+@keyframes dzSlideUp{0%{opacity:0;transform:translateY(28px) scale(.965)}55%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+/* 独立 translate/scale 属性：不覆盖卡片原有的 3D 旋转 transform */
+@keyframes dzFloatUp{0%{opacity:0;translate:0 30px;scale:.95}55%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes dzCardPop{0%{opacity:.55;translate:0 8px;scale:.972}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes dzCardInRot{0%{opacity:0;transform:translateY(34px) scale(.94) rotate(0deg)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--dz-rot,0deg))}}
+
+body{animation:dzPageFade .36s var(--ease-out)}
+.main,.left{animation:dzRise .48s var(--ease-out) backwards}
+.visual{animation:dzPageFade .6s var(--ease-out) backwards}
+.side,.right{animation:dzPageFade .5s var(--ease-out) backwards}
+.topbar{animation:dzRiseSm .44s var(--ease-out) backwards}
+.login,.alert{animation:dzSlideUp .68s var(--ease-land) backwards}
+.login{animation-delay:.04s}
+.alert{animation-delay:.12s}
+.visual .idcard{animation:dzFloatUp .82s .12s var(--ease-land) backwards}
+.visual .rolect{animation:dzFloatUp .82s .24s var(--ease-land) backwards}
+.visual .card-f{--dz-rot:-5deg;animation:dzCardInRot .78s .16s var(--ease-land) backwards}
+.visual .card-b{--dz-rot:6deg;animation:dzCardInRot .78s .26s var(--ease-land) backwards}
+.visual .orb{animation:dzFloatUp .8s .36s var(--ease-land) backwards}
+
+/* 卡片逐个从下方滑入 */
+.fc,.rc,.step,.qa,.kpi,.taskwrap,.tcard,.table,.list,.card,.nrow,.qgrid a{animation:dzSlideUp .54s var(--ease-land) backwards}
+.cards .card{animation:dzSlideUp .52s var(--ease-land) backwards}
+.cards .card:nth-child(1){animation-delay:.01s}
+.cards .card:nth-child(2){animation-delay:.035s}
+.cards .card:nth-child(3){animation-delay:.06s}
+.cards .card:nth-child(4){animation-delay:.085s}
+.cards .card:nth-child(5){animation-delay:.11s}
+.cards .card:nth-child(6){animation-delay:.135s}
+.cards .card:nth-child(7){animation-delay:.16s}
+.cards .card:nth-child(8){animation-delay:.185s}
+.right > .rc:nth-child(1){animation-delay:.05s}
+.right > .rc:nth-child(2){animation-delay:.12s}
+.right > .rc:nth-child(3){animation-delay:.19s}
+.right > .rc:nth-child(4){animation-delay:.26s}
+.cards .fc:nth-child(2),.right .rc:nth-child(2),.steps .step:nth-child(2),.qgrid a:nth-child(2),.kpis .kpi:nth-child(2),.tasks .task:nth-child(2){animation-delay:.05s}
+.cards .fc:nth-child(3),.right .rc:nth-child(3),.steps .step:nth-child(3),.qgrid a:nth-child(3),.kpis .kpi:nth-child(3),.tasks .task:nth-child(3){animation-delay:.1s}
+.steps .step:nth-child(4),.qgrid a:nth-child(4),.kpis .kpi:nth-child(4),.tasks .task:nth-child(4){animation-delay:.15s}
+.steps .step:nth-child(5),.tasks .task:nth-child(5){animation-delay:.2s}
+.tasks .task:nth-child(6){animation-delay:.24s}
+.tasks .task:nth-child(7){animation-delay:.28s}
+.tasks .task:nth-child(8){animation-delay:.32s}
+
+/* 列表换页/筛选后重新浮现 */
+.tbody > .trow,.lbody > .lrow,.nlist > .nrow{animation:dzRiseSm .34s var(--ease-out) backwards}
+
+/* 通用交互反馈：按压回弹 + 聚焦环 */
+button,a,.ck,.seg span,.chip,.tabs a,.tabs button,.more,.go,.ar,.sbtn,.newbtn,.fc,.step,.qgrid a,.card,.task,.nrow,.ai,.search,.drop,.inp,.sel,.fbtn,.genbtn,.abtn,.fb-btn,.mini,.ghost,.copy,.send,.savebtn,.cancelbtn,.dr-x,.submit,.back,.quick,.btn,.who,.fchips button,.stages button,.chips button,.dtab{
+  -webkit-tap-highlight-color:transparent;
+}
+button,.btn,.mini,.ghost,.genbtn,.abtn,.fb-btn,.newbtn,.sbtn,.fbtn,.savebtn,.send,.copy,.cancelbtn,.dr-x,.submit,.back,.quick,.cancelbtn,.stages button,.chips button,.fchips button,.dtab{
+  transition:transform .24s var(--ease-spring),box-shadow .26s var(--ease-out),background-color .2s var(--ease-soft),border-color .2s var(--ease-soft),color .18s var(--ease-soft),opacity .2s ease;
+}
+.fc,.step,.qgrid a,.card,.task,.nrow,.ai,.more{
+  transition:transform .26s var(--ease-spring),box-shadow .28s var(--ease-out),background-color .22s var(--ease-soft),border-color .22s var(--ease-soft),color .18s ease;
+}
+:focus-visible{outline:2px solid rgba(217,58,46,.42);outline-offset:2px;border-radius:10px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+
+button:not(:disabled):active,.btn:active,.mini:active,.ghost:active,.genbtn:active,.abtn:active,.fb-btn:active,.newbtn:active,.sbtn:active,.fbtn:active,.savebtn:active,.send:active,.copy:active,.cancelbtn:active,.dr-x:active,.submit:active,.back:active,.quick:active,.seg span:active,.ck:active,.chips button:active,.stages button:active,.fchips button:active,.dtab:active,.tabs button:active,.tabs a:active,.more:active,.go:active,[role="button"]:active{
+  transform:scale(.955) !important;
+  transition-duration:.08s !important;
+}
+/* 主按钮悬停轻缩、按压更深，松手由弹簧曲线软着陆 */
+.submit:hover,.btn:hover,.newbtn:hover,.genbtn:hover,.savebtn:hover{transform:scale(.97)}
+.btn.ghost:hover,.quick:hover,.back:hover{transform:scale(.975)}
+.submit:active,.btn:active,.newbtn:active,.genbtn:active,.savebtn:active{transform:scale(.945) !important;transition-duration:.08s !important}
+.step:active,.card:active,.fc:active,.task:active,.qgrid a:active,.nrow:active,.ai:active{transform:scale(.985) !important;transition-duration:.08s !important}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none !important}
+
+/* 按钮里的箭头轻推、图标轻抬 */
+.ar{display:inline-block;transition:transform .24s var(--ease-out)}
+.btn:hover .ar,.submit:hover .ar,.quick:hover .ar,.qgo:hover .ar,.back:hover i{transform:translateX(3px)}
+.btn.ghost:hover .ar{transform:translateX(3px)}
+.nav a{transition:background-color .2s var(--ease-soft),color .2s var(--ease-soft)}
+.nav a svg{transition:transform .24s var(--ease-spring)}
+.nav a:hover{background:#F5F3F9;color:#2B2D44}
+.nav a:hover svg{transform:scale(1.08)}
+.nav a.on:hover{background:var(--redsoft)}
+
+/* 标签页下划线滑入 */
+.tabs a.on:after,.tabs button.on:after{transform-origin:left center;animation:dzUnderline .3s var(--ease-out) backwards}
+.seg span{transition:transform .22s var(--ease-spring),background-color .22s var(--ease-soft),color .2s ease,box-shadow .25s var(--ease-out)}
+.seg span:hover{transform:translateY(-1px)}
+
+/* 卡片悬停轻浮 */
+.fc:hover{transform:translateY(-2px);border-color:#F3D7D2;box-shadow:0 16px 30px -20px rgba(180,60,50,.38)}
+.qgrid a:hover{transform:translateY(-1px);border-color:#F1D8D3;background:#FFF9F7;color:#C92B22}
+.step:hover{transform:translateY(-2px)}
+.card:hover{transform:translateY(-2px)}
+.task:hover{transform:translateY(-1px);box-shadow:0 12px 22px -18px rgba(80,70,150,.35)}
+.nrow:hover{transform:translateY(-1px)}
+.ai[href]:hover{background:#FBF8FD;transform:translateX(2px)}
+.more{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:8px;cursor:pointer;text-decoration:none}
+.more:hover{background:#F3F2F8;color:#C92B22 !important}
+
+/* 搜索与输入聚焦 */
+.search{cursor:text}
+.search input{flex:1;min-width:0;border:none;outline:none;background:transparent;font:inherit;color:#3A3C50;letter-spacing:inherit;box-shadow:none !important}
+.search input::placeholder{color:#9A9DAF;opacity:1}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.nav a.search-hide{display:none !important}
+.tcard > .trow{animation:dzRiseSm .36s var(--ease-out) backwards}
+.tcard > .trow:nth-of-type(2){animation-delay:.04s}
+.tcard > .trow:nth-of-type(3){animation-delay:.08s}
+.tcard > .trow:nth-of-type(4){animation-delay:.12s}
+.tcard > .trow:nth-of-type(5){animation-delay:.16s}
+.search{transition:border-color .2s,box-shadow .2s,background-color .2s}
+.search:focus-within{border-color:#F0BDB6;background:#fff;box-shadow:0 0 0 3px rgba(217,58,46,.08)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#F0BDB6;box-shadow:0 0 0 3px rgba(217,58,46,.08)}
+.search input:focus,.search input:focus-visible{border:none;box-shadow:none;background:transparent}
+textarea{transition:border-color .2s,box-shadow .2s,background-color .2s}
+
+/* 抽屉：更慢的落位与背景柔化 */
+.mask{transition:opacity .28s var(--ease-soft) !important;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.drawer{transition:transform .42s var(--ease-soft),opacity .32s var(--ease-soft) !important;will-change:transform}
+.drawer.on{transform:none !important;opacity:1 !important}
+.drawer.on .dr-body,.drawer.on .dr-foot{animation:dzRiseSm .4s .05s var(--ease-out) backwards}
+
+/* 提示条：软弹落位 */
+.toast{transform:translate(-50%,14px) scale(.94) !important;transition:opacity .24s ease,transform .34s var(--ease-spring) !important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);max-width:min(560px,80vw);text-align:center;line-height:1.5}
+.toast.show{opacity:1 !important;transform:translate(-50%,0) scale(1) !important}
+
+/* 工作台局部小动效：勾选、上传进度、筛选菜单 */
+.ck{transition:transform .24s var(--ease-spring),background-color .18s,border-color .18s !important}
+.ck svg{transition:transform .24s var(--ease-spring),opacity .16s}
+.ck:not(.on) svg{transform:scale(.4);opacity:0}
+.ck.on svg{transform:scale(1);opacity:1}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(217,58,46,.25);border-top-color:#D93A2E;border-radius:50%;animation:dzSpin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+
+/* 链接离场：配合 motion.js 的 150ms 延迟，切换页面不再生硬 */
+html.leaving body{opacity:0 !important;transition:opacity .16s ease !important}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html.leaving body{opacity:1 !important}
+}
+/* v10：登录失败轻震、按钮提交态、通用按钮软着陆 */
+@keyframes dzShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.login.shake{animation:dzShake .38s cubic-bezier(.36,.07,.19,.97) both}
+button:disabled{cursor:not-allowed}
+.submit.loading,.pbtn.loading,.bsubmit.loading{opacity:.72;pointer-events:none}
+.submit.loading .ar{display:inline-block;animation:dzSpin .8s linear infinite}
+.forget{background:none;border:none;padding:0;cursor:pointer;font-family:inherit}

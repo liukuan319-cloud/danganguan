@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<head>
+<script src="assets/demo-data.js"></script>
+<script src="assets/static-demo.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#C22A21"><title>党案馆 · 账号登录</title>
 <style>
 @font-face{font-family:"ZhiMang";src:url("assets/fonts/ZhiMangXing-title.woff2") format("woff2")}
@@ -227,8 +230,8 @@ h1{margin-top:clamp(10px,2vh,18px);font-weight:900;font-size:clamp(52px,8.2vh,84
   <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="aur a5"></div>
 
   <div class="topbar">
-    <div class="brand"><img class="brand-ico" src="/assets/img/brand/dangan-icon.svg" alt="党案馆图标"><span class="logo">党案馆</span><span class="vline"></span><span class="sub">支部事务工作台</span></div>
-    <a class="back" href="/"><i>←</i>返回入口</a>
+    <div class="brand"><img class="brand-ico" src="assets/img/brand/dangan-icon.svg" alt="党案馆图标"><span class="logo">党案馆</span><span class="vline"></span><span class="sub">支部事务工作台</span></div>
+    <a class="back" href="index.html"><i>←</i>返回入口</a>
   </div>
 
   <div class="left">
@@ -259,7 +262,7 @@ h1{margin-top:clamp(10px,2vh,18px);font-weight:900;font-size:clamp(52px,8.2vh,84
       <button class="submit" id="loginBtn" type="button">登录<span class="ar">→</span></button>
 
       <div class="divider">或使用快捷体验账号</div>
-      <a class="quick" id="quickBtn" href="/workbench">
+      <a class="quick" id="quickBtn" href="workbench.html">
         <span class="qav">党</span>
         <span class="qtxt"><b>longyan</b><small>统筹管理员　·　全功能账号</small></span>
         <span class="qgo">一键进入<span class="ar">→</span></span>
@@ -282,7 +285,7 @@ h1{margin-top:clamp(10px,2vh,18px);font-weight:900;font-size:clamp(52px,8.2vh,84
     </div>
 
     <div class="idcard">
-      <div class="ic-top"><img class="ic-logo" src="/assets/img/brand/dangan-icon.svg" alt=""><b>党案馆 · 身份卡</b><span class="role">统筹管理员</span></div>
+      <div class="ic-top"><img class="ic-logo" src="assets/img/brand/dangan-icon.svg" alt=""><b>党案馆 · 身份卡</b><span class="role">统筹管理员</span></div>
       <div class="ic-person">
         <div class="ring"><span>党</span></div>
         <div class="ic-name"><b>党务管理员</b><p>党务部 · 统筹管理员</p><small>账号 longyan · 全功能权限</small></div>
@@ -320,8 +323,8 @@ h1{margin-top:clamp(10px,2vh,18px);font-weight:900;font-size:clamp(52px,8.2vh,84
 /* 账号页交互：真实账号/密码输入 · 身份联动身份卡 · 密码可见 · 记住账号持久化 · 登录软跳转 */
 (function(){
   var qs=new URLSearchParams(location.search);
-  var next=qs.get('next')||'/workbench';
-  if(next.charAt(0)!=='/'||next.charAt(1)==='/'||next.charAt(1)==='\\') next='/workbench';
+  var next=qs.get('next')||'workbench.html';
+  if(next.charAt(0)!=='/'||next.charAt(1)==='/'||next.charAt(1)==='\\') next='workbench.html';
   var loginBtn=document.getElementById('loginBtn');
   var quickBtn=document.getElementById('quickBtn');
   if(quickBtn) quickBtn.setAttribute('href',next);

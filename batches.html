@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8">
+<head>
+<script src="assets/demo-data.js"></script>
+<script src="assets/static-demo.js"></script>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#C22A21"><title>党案馆 · 批次排期</title>
 <link rel="stylesheet" href="assets/shell.css?v=0.17.6">
 <style>
@@ -88,7 +91,7 @@
       <div class="url">党案馆 · 批次排期</div>
     </div>
     <div class="app">
-      <aside class="side" id="side" data-active="/collect-center"></aside>
+      <aside class="side" id="side" data-active="collect_center.html"></aside>
 
       <main class="main">
         <div class="mhead">
@@ -127,7 +130,7 @@
             二、截止日期早于今天且仍「进行中」的批次自动标为已逾期，不自动改状态。<br>
             三、干事可以建单与改排期；删除批次仅部长、书记可操作，删除会写入留痕。
           </div>
-          <div class="rc-foot"><a href="/review">去审核中心看进度 →</a></div>
+          <div class="rc-foot"><a href="review.html">去审核中心看进度 →</a></div>
         </div>
         <div class="rc">
           <div class="rc-hd"><b>提示</b><span class="tag">联动</span></div>
@@ -165,7 +168,7 @@
   function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},2300);}
   function api(url,opts){
     return fetch(url,Object.assign({credentials:'same-origin'},opts||{})).then(function(r){
-      if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname);throw new Error('401');}
+      if(r.status===401){location.href='login.html?next='+encodeURIComponent(location.pathname);throw new Error('401');}
       return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};});
     });
   }

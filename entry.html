@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/img/brand/dangan-icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<head>
+<script src="assets/demo-data.js"></script>
+<script src="assets/static-demo.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/brand/dangan-icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#C22A21"><title>党案馆 · 入口</title>
 <style>
 @font-face{font-family:"ZhiMang";src:url("assets/fonts/ZhiMangXing-title.woff2") format("woff2")}
@@ -178,11 +181,11 @@ h1 span{display:block}
   <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="aur a5"></div>
 
   <div class="topbar">
-    <div class="brand"><img class="brand-ico" src="/assets/img/brand/dangan-icon.svg" alt="党案馆图标"><span class="logo">党案馆</span><span class="vline"></span><span class="sub">支部事务工作台</span></div>
-    <div class="nav"><a class="on" href="/workbench">工作台</a><a href="/collect">采集填报</a><a href="/materials">生成党建活动</a><a href="/roster">名册</a></div>
+    <div class="brand"><img class="brand-ico" src="assets/img/brand/dangan-icon.svg" alt="党案馆图标"><span class="logo">党案馆</span><span class="vline"></span><span class="sub">支部事务工作台</span></div>
+    <div class="nav"><a class="on" href="workbench.html">工作台</a><a href="collect.html">采集填报</a><a href="materials.html">生成党建活动</a><a href="roster.html">名册</a></div>
     <div class="top-r">
       <span class="who"><i></i>党务部 · 干事 刘某</span>
-      <a class="mini" href="/login?next=/workbench">进入工作台</a>
+      <a class="mini" href="login.html?next=workbench.html">进入工作台</a>
     </div>
   </div>
 
@@ -192,8 +195,8 @@ h1 span{display:block}
     <p class="desc">面向学生党支部的党群事务工作台。采集、生成、归档一条线走完，25 张规则卡自动校验，缺哪一项直接标在页面上。</p>
     <div class="acts">
       <span class="glow"></span>
-      <a class="btn" href="/login?next=/workbench">进入工作台<span class="ar">→</span></a>
-      <a class="btn ghost" href="/login?next=/roster">直接看名册<span class="ar">→</span></a>
+      <a class="btn" href="login.html?next=workbench.html">进入工作台<span class="ar">→</span></a>
+      <a class="btn ghost" href="login.html?next=roster.html">直接看名册<span class="ar">→</span></a>
     </div>
     <div class="stats">
       <div class="s"><b data-stat="persons">—</b><small>台账人员</small></div>
@@ -220,7 +223,7 @@ h1 span{display:block}
     </div>
 
     <div class="card-f">
-      <div class="cf-top"><img class="cf-logo" src="/assets/img/brand/dangan-icon.svg" alt=""><b>党案馆 · 工作台</b><span class="dot3">···</span></div>
+      <div class="cf-top"><img class="cf-logo" src="assets/img/brand/dangan-icon.svg" alt=""><b>党案馆 · 工作台</b><span class="dot3">···</span></div>
       <div class="cf-title"><b>本月该办</b><span>台账清单</span></div>
       <div class="task"><div class="d"><b>12</b><small>月</small></div><div class="t"><b>党费收缴情况汇总</b><p>按支部核对收缴名单</p></div><span class="tg t1">待核对</span></div>
       <div class="task"><div class="d"><b>Q4</b><small>季度</small></div><div class="t"><b>第四季度思想汇报收齐</b><p>按季度收齐思想汇报</p></div><span class="tg t2">待收齐</span></div>
